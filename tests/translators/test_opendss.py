@@ -56,36 +56,62 @@ def network():
         objs += [tn[n], cn[n]]
 
     def term(eq, i, n):
-        t = Terminal(mrid=f"{eq.mrid}.t{i}", sequence_number=i, phases=PhaseCode.ABC,
-                     conducting_equipment=eq, connectivity_node=cn[n], topological_node=tn[n])
+        t = Terminal(
+            mrid=f"{eq.mrid}.t{i}",
+            sequence_number=i,
+            phases=PhaseCode.ABC,
+            conducting_equipment=eq,
+            connectivity_node=cn[n],
+            topological_node=tn[n],
+        )
         objs.append(t)
 
-    src = EnergySource(mrid="src", base_voltage=bv, nominal_voltage=V_LL, voltage_magnitude=V_LL,
-                       voltage_angle=0.0, r=Z1.real, x=Z1.imag, r0=Z0.real, x0=Z0.imag)
+    src = EnergySource(
+        mrid="src",
+        base_voltage=bv,
+        nominal_voltage=V_LL,
+        voltage_magnitude=V_LL,
+        voltage_angle=0.0,
+        r=Z1.real,
+        x=Z1.imag,
+        r0=Z0.real,
+        x0=Z0.imag,
+    )
     objs.append(src)
     term(src, 1, "S")
     pli = PerLengthPhaseImpedance(mrid="pli", conductor_count=3)
     objs.append(pli)
     for i in range(3):
         for j in range(i + 1):
-            objs.append(PhaseImpedanceData(phase_impedance=pli, row=i + 1, column=j + 1,
-                                           r=R[i][j], x=X[i][j], b=B[i][j]))
+            objs.append(
+                PhaseImpedanceData(
+                    phase_impedance=pli, row=i + 1, column=j + 1, r=R[i][j], x=X[i][j], b=B[i][j]
+                )
+            )
     for name, (a, b) in {"L1": ("S", "N1"), "L2": ("N1", "N2")}.items():
-        ln = ACLineSegment(mrid=name, base_voltage=bv, length=LENGTHS[name],
-                           per_length_impedance=pli)
+        ln = ACLineSegment(
+            mrid=name, base_voltage=bv, length=LENGTHS[name], per_length_impedance=pli
+        )
         objs.append(ln)
         for k, ph in enumerate("ABC"):
-            objs.append(ACLineSegmentPhase(ac_line_segment=ln, phase=SinglePhaseKind(ph),
-                                           sequence_number=k + 1))
+            objs.append(
+                ACLineSegmentPhase(
+                    ac_line_segment=ln, phase=SinglePhaseKind(ph), sequence_number=k + 1
+                )
+            )
         term(ln, 1, a)
         term(ln, 2, b)
     for bus, (conn, parts) in LOADS.items():
-        ec = EnergyConsumer(mrid=f"load-{bus}", base_voltage=bv,
-                            phase_connection=PhaseShuntConnectionKind(conn))
+        ec = EnergyConsumer(
+            mrid=f"load-{bus}", base_voltage=bv, phase_connection=PhaseShuntConnectionKind(conn)
+        )
         objs.append(ec)
         for ph, s in parts.items():
-            objs.append(EnergyConsumerPhase(energy_consumer=ec, phase=SinglePhaseKind(ph),
-                                            p=s.real, q=s.imag))
+            objs.append(
+                EnergyConsumerPhase(
+                    energy_consumer=ec, phase=SinglePhaseKind(ph), p=s.real, q=s.imag
+                )
+            )
         term(ec, 1, bus)
     return objs
 
@@ -140,8 +166,11 @@ def independent_solve():
         v = v_new
     else:  # pragma: no cover
         raise AssertionError("independent solver did not converge")
-    return {(f"tn-{bus}", ph): v[3 * i + idx[ph]] for i, bus in enumerate(("S", "N1", "N2"))
-            for ph in "ABC"}
+    return {
+        (f"tn-{bus}", ph): v[3 * i + idx[ph]]
+        for i, bus in enumerate(("S", "N1", "N2"))
+        for ph in "ABC"
+    }
 
 
 def test_opendss_matches_independent_solver():
@@ -162,8 +191,9 @@ def test_kcl_and_delta_currents():
     # Every bus balances: the powers into all equipment at a node sum to zero, per phase.
     for node in idx.nodes:
         for ph in "ABC":
-            s = sum(p for (t, q), p in res.powers.items()
-                    if q == ph and idx.terminal_nodes[t] == node)
+            s = sum(
+                p for (t, q), p in res.powers.items() if q == ph and idx.terminal_nodes[t] == node
+            )
             assert abs(s) < 1e-3, (node, ph, s)
     # The delta load at N2 (branches AB and CA): line currents from the per-conductor powers.
     from cim100.translators.results import terminal_currents

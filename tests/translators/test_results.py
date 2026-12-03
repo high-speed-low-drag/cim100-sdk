@@ -31,9 +31,14 @@ def network():
     cn = [ConnectivityNode(mrid=f"cn{i}", topological_node=tn[i - 1]) for i in (1, 2)]
     line = ACLineSegment(mrid="line", base_voltage=bv, r=1.0, x=2.0)
     ts = [
-        Terminal(mrid=f"line.t{i}", sequence_number=i, phases=PhaseCode.ABC,
-                 conducting_equipment=line, connectivity_node=cn[i - 1],
-                 topological_node=tn[i - 1])
+        Terminal(
+            mrid=f"line.t{i}",
+            sequence_number=i,
+            phases=PhaseCode.ABC,
+            conducting_equipment=line,
+            connectivity_node=cn[i - 1],
+            topological_node=tn[i - 1],
+        )
         for i in (1, 2)
     ]
     return [bv, *tn, *cn, line, *ts]
@@ -98,7 +103,10 @@ def test_sv_objects_deterministic_and_phased():
     svs = to_sv_objects(results(), idx.nodes, idx.terminals)
     volts = [o for o in svs if isinstance(o, SvVoltage)]
     assert [(o.topological_node.mrid, o.phase.value) for o in volts][:3] == [
-        ("tn1", "A"), ("tn1", "B"), ("tn1", "C")]
+        ("tn1", "A"),
+        ("tn1", "B"),
+        ("tn1", "C"),
+    ]
     assert volts[1].angle == pytest.approx(-120.0)
     with pytest.raises(ValueError, match="unknown phase"):
         to_sv_objects(LoadFlowResults(voltages={("tn1", "X"): 1}), idx.nodes, idx.terminals)
@@ -142,13 +150,16 @@ def test_incomplete_and_duplicate_state_variables():
 
     objs = network()
     tn1, t1 = objs[1], objs[-2]
-    res = from_sv_objects([
-        SvVoltage(v=1.0, phase=SinglePhaseKind.A, topological_node=tn1),  # no angle
-        SvPowerFlow(p=1.0, phase=SinglePhaseKind.A, terminal=t1),  # no q
-    ])
+    res = from_sv_objects(
+        [
+            SvVoltage(v=1.0, phase=SinglePhaseKind.A, topological_node=tn1),  # no angle
+            SvPowerFlow(p=1.0, phase=SinglePhaseKind.A, terminal=t1),  # no q
+        ]
+    )
     assert res.voltages == {} and res.powers == {}
-    dup = [SvVoltage(v=1.0, angle=0.0, phase=SinglePhaseKind.A, topological_node=tn1)
-           for _ in range(2)]
+    dup = [
+        SvVoltage(v=1.0, angle=0.0, phase=SinglePhaseKind.A, topological_node=tn1) for _ in range(2)
+    ]
     with pytest.raises(ValueError, match="two SvVoltage"):
         from_sv_objects(dup)
 

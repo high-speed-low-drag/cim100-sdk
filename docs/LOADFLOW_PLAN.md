@@ -60,11 +60,14 @@ interoperability: read the CIM network, solve, write the results as CIM, and com
 - **Three-phase transformers:** `PowerTransformer` + `PowerTransformerEnd` (ratedU, ratedS, r, x,
   connectionKind, phaseAngleClock, grounding), as in CGMES.
 - **Single-phase / per-phase-regulated transformers** (IEEE 13 regulators, SWER isolating and
-  distribution transformers): `PowerTransformer` + `TransformerTank` + `TransformerTankEnd` (`phases`)
-  with impedance from `TransformerTankInfo`/`TransformerEndInfo`/`ShortCircuitTest`. Decided in M3 once
-  the SDK classes have been checked.
-- **Regulators:** `RatioTapChanger` with **fixed** taps given by `SvTapStep` and control disabled, so every
-  solver solves the same network. Tap control behaviour is out of scope.
+  distribution transformers): one `PowerTransformer` per phase unit with `PowerTransformerEnd`s
+  (`connectionKind = I`, ratedU = the winding's own voltage), with the terminal carrying one phase
+  (phase-to-ground winding) or two phases (phase-to-phase winding). This stays within CGMES classes;
+  CDPSM `TransformerTank` modelling can be added later.
+- **Regulators:** `RatioTapChanger` with **fixed** taps given by `step` (SSH) and control disabled, so
+  every solver solves the same network. Tap control behaviour is out of scope.
+- **Frequency:** `BaseFrequency` (50 Hz if absent).
+- **Load models:** constant P, I or Z (pure `LoadResponseCharacteristic`), as IEEE 13 needs.
 - **Capacitors:** `LinearShuntCompensator` (+ `LinearShuntCompensatorPhase` when per phase).
 - **Switches:** `Switch`/`Breaker` with `normalOpen`; closed switches merge into one TopologicalNode.
 

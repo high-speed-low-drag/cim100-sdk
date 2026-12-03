@@ -19,7 +19,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 |---|---|---|---|
 | L0 | Plan, progress log, scaffold | done (self-reviewed: scaffold only) | see git log "L0:" |
 | L1 | Results schema + comparator + NetworkIndex | done (review: FAIL, 1 blocker + 7 minor; all fixed with regression tests) | 6cf6948, 0d769ee, see git log "L1:" |
-| L2 | B1 + OpenDSS translators + reference | todo | |
+| L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | todo | |
 | L4 | pandapower translator + runner | todo | |
 | L5 | Power Grid Model translator | todo | |
@@ -41,3 +41,16 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   missing base voltage reported; voltage angle gated at |V| > 0.01 pu; incomplete/duplicate SV
   handled; external refs warn/raise. Open: warn when a <3-phase node uses the default nominal/sqrt(3)
   base; handle in L7 (SWER) with explicit v_base overrides.
+- L2 review (opus): verified units, cmatrix, kvar, Vsource, B1 Dyn11 angle. Fixed: (1) OpenDSS LeadLag
+  depends on which winding is HV, not on order; it is now chosen from rated voltages. A new numpy
+  three-unit transformer test (Dyn11/Dyn1 x HV-first/LV-first) fails with the old rule.
+  (2) build_view now raises for magnetising g/b, r0/x0 != r/x, Yn grounded=false, grounding
+  impedance, ungrounded unbalanced loads, connected=false, PhaseTapChanger, tap control enabled.
+  (3) A closed switch must have both terminals in one TopologicalNode, and every bus must be
+  connected to the source. (4) ACLineSegmentPhase sequence numbers are validated and diagonal
+  entries required. Also: missing source r/x and line r0/x0 now raise; p/q vs pfixed/qfixed
+  resolved per object; duplicate EnergyConsumerPhase rejected.
+- Design change (for L3): single-phase transformers and regulators are PowerTransformer +
+  PowerTransformerEnd with connectionKind=I and 1- or 2-phase terminals (CGMES classes) instead of
+  TransformerTank/asset info. Fixed taps come from RatioTapChanger.step (SSH). Constant Z and I loads
+  are supported (pure LoadResponseCharacteristic). Frequency comes from BaseFrequency.

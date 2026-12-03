@@ -11,10 +11,11 @@ Mapping (SI in the view; OpenDSS takes kV, kW, kvar, nF):
 * EnergySource -> ``Vsource`` (``Z1``/``Z0`` in ohm, ``pu`` = v_mag / v_nom).
 * ACLineSegment -> ``Line`` with full ``rmatrix``/``xmatrix``/``cmatrix``, ``length=1 units=none``
   (the matrices are totals).
-* PowerTransformer (2 windings, 3-phase) -> ``Transformer``. The vector group is set by the
-  winding connections and ``LeadLag`` (clock 1 = Lag, clock 11 = Lead), and %R/%X come from the
-  ohmic values.
-* EnergyConsumer -> one ``Load`` per part (model 1, constant power; ``vminpu``/``vlowpu`` low enough
+* PowerTransformer (2 windings) -> ``Transformer``. Three-phase: the vector group comes from the
+  winding connections plus ``LeadLag``, which depends on which winding is HV (see `_leadlag`).
+  Single-phase (connection I): ``phases=1``. %R/%X come from the ohmic values; fixed taps go to
+  ``taps``.
+* EnergyConsumer -> one ``Load`` per part (model 1 / 2 / 5 for constant P / Z / I; ``vminpu``/``vlowpu`` low enough
   that OpenDSS never switches to constant impedance).
 * LinearShuntCompensator -> ``Capacitor`` per part.
 
@@ -28,7 +29,7 @@ import math
 from dataclasses import dataclass, field
 
 from cim100.translators import Unsupported
-from cim100.translators.network import Matrix, NetworkView
+from cim100.translators.network import Matrix, NetworkView, Transformer
 from cim100.translators.results import LoadFlowResults
 
 NODE = {"A": 1, "B": 2, "C": 3}
@@ -57,6 +58,64 @@ def _lower(m: Matrix, part: str, scale: float = 1.0) -> str:
 
 def _num(v: float) -> str:
     return repr(float(v))
+
+
+_LOAD_MODEL = {"PQ": 1, "Z": 2, "I": 5}  # OpenDSS 5 = constant current magnitude
+
+
+def _leadlag(tx: Transformer) -> str:
+    """OpenDSS ``LeadLag`` for a 3-phase transformer.
+
+    OpenDSS's ``Lag`` makes the *lower-voltage* winding lag the higher-voltage one by 30 deg (for
+    delta-wye), whichever winding comes first. CIM's phaseAngleClock gives winding 2 relative to
+    winding 1 (in 30 deg lag steps), so the mapping depends on which winding is HV.
+    """
+    w1, w2 = tx.windings
+    shift = (w2.clock - w1.clock) % 12
+    delta_wye = (w1.connection == "D") != (w2.connection == "D")
+    if not delta_wye and shift == 0:
+        return "Lag"  # no shift; LeadLag has no effect
+    if not delta_wye or shift not in (1, 11):
+        raise Unsupported(
+            f"transformer {tx.id!r}: {w1.connection}{w2.connection} clock {shift} not supported"
+        )
+    lv_lags = shift == 1 if w1.rated_u >= w2.rated_u else shift == 11
+    return "Lag" if lv_lags else "Lead"
+
+
+def _transformer(name: str, tx: Transformer, bus: dict[str, str]) -> str:
+    w1, w2 = tx.windings
+    s = w1.rated_s
+    pr = [w.r / (w.rated_u**2 / s) * 100 for w in tx.windings]
+    xhl = sum(w.x / (w.rated_u**2 / s) for w in tx.windings) * 100
+    kvs = f"kvs=[{_num(w1.rated_u / 1000)}, {_num(w2.rated_u / 1000)}]"
+    common = (
+        f"kvas=[{_num(s / 1000)}, {_num(s / 1000)}] %rs=[{_num(pr[0])}, {_num(pr[1])}] "
+        f"xhl={_num(xhl)} taps=[{_num(w1.tap)}, {_num(w2.tap)}] %noloadloss=0 %imag=0"
+    )
+    if tx.single_phase:
+        # One-phase winding: bus.n (other end to ground) or bus.n1.n2 (between phases); kv is
+        # the winding voltage.
+        buses = [_nodes(bus[w.bus], w.phases) for w in tx.windings]
+        return (
+            f"New Transformer.{name} phases=1 windings=2 buses=[{buses[0]}, {buses[1]}] "
+            f"conns=[wye, wye] {kvs} {common}"
+        )
+    conns, buses = [], []
+    for w in tx.windings:
+        if w.connection == "D":
+            conns.append("delta")
+            buses.append(_nodes(bus[w.bus], w.phases))
+        elif w.connection == "Yn":
+            conns.append("wye")
+            buses.append(_nodes(bus[w.bus], w.phases))  # neutral -> node 0 (solid ground)
+        else:  # "Y": floating neutral on a spare node
+            conns.append("wye")
+            buses.append(_nodes(bus[w.bus], w.phases) + ".4")
+    return (
+        f"New Transformer.{name} phases=3 windings=2 buses=[{buses[0]}, {buses[1]}] "
+        f"conns=[{conns[0]}, {conns[1]}] {kvs} {common} LeadLag={_leadlag(tx)}"
+    )
 
 
 def to_dss(view: NetworkView) -> DssModel:
@@ -91,43 +150,11 @@ def to_dss(view: NetworkView) -> DssModel:
         m.terminals[f"Line.{name}"] = [(0, ln.terminal1), (1, ln.terminal2)]
 
     for i, tx in enumerate(view.transformers):
-        name = f"t{i}"
-        w1, w2 = tx.windings
-        conns, buses = [], []
-        for w in tx.windings:
-            if w.connection == "D":
-                conns.append("delta")
-                buses.append(_nodes(bus[w.bus], w.phases))
-            elif w.connection == "Yn":
-                if w.z_ground != 0:
-                    raise Unsupported(f"transformer {tx.id!r}: neutral impedance not supported")
-                conns.append("wye")
-                buses.append(_nodes(bus[w.bus], w.phases))  # neutral -> node 0 (solid ground)
-            else:  # "Y": floating neutral on a spare node
-                conns.append("wye")
-                buses.append(_nodes(bus[w.bus], w.phases) + ".4")
-        shift = (w2.clock - w1.clock) % 12
-        delta_wye = (w1.connection == "D") != (w2.connection == "D")
-        if delta_wye and shift == 1:
-            leadlag = "Lag"
-        elif delta_wye and shift == 11:
-            leadlag = "Lead"
-        elif not delta_wye and shift == 0:
-            leadlag = "Lag"
-        else:
-            raise Unsupported(
-                f"transformer {tx.id!r}: {w1.connection}{w2.connection} clock {shift} not supported"
-            )
-        s = w1.rated_s
-        pr = [w.r / (w.rated_u**2 / s) * 100 for w in tx.windings]
-        xhl = sum(w.x / (w.rated_u**2 / s) for w in tx.windings) * 100
-        lines.append(
-            f"New Transformer.{name} phases=3 windings=2 buses=[{buses[0]}, {buses[1]}] "
-            f"conns=[{conns[0]}, {conns[1]}] kvs=[{_num(w1.rated_u / 1000)}, {_num(w2.rated_u / 1000)}] "
-            f"kvas=[{_num(s / 1000)}, {_num(s / 1000)}] %rs=[{_num(pr[0])}, {_num(pr[1])}] "
-            f"xhl={_num(xhl)} %noloadloss=0 %imag=0 LeadLag={leadlag}"
-        )
-        m.terminals[f"Transformer.{name}"] = [(0, w1.terminal), (1, w2.terminal)]
+        m.terminals[f"Transformer.t{i}"] = [
+            (0, tx.windings[0].terminal),
+            (1, tx.windings[1].terminal),
+        ]
+        lines.append(_transformer(f"t{i}", tx, bus))
 
     for i, ld in enumerate(view.loads):
         for k, part in enumerate(ld.parts):
@@ -150,7 +177,8 @@ def to_dss(view: NetworkView) -> DssModel:
             lines.append(
                 f"New Load.{name} phases={phases} bus1={_nodes(bus[ld.bus], part.phases)} "
                 f"conn={conn} kv={_num(kv)} kw={_num(part.s.real / 1000)} "
-                f"kvar={_num(part.s.imag / 1000)} model=1 vminpu=0.1 vlowpu=0.05 vmaxpu=10"
+                f"kvar={_num(part.s.imag / 1000)} model={_LOAD_MODEL[ld.model]} "
+                "vminpu=0.1 vlowpu=0.05 vmaxpu=10"
             )
             m.terminals.setdefault(f"Load.{name}", []).append((0, ld.terminal))
 

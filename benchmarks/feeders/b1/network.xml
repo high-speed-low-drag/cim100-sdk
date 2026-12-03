@@ -61,6 +61,10 @@
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_b9020649-2b8a-5123-88d7-288fb4253482" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_753bed84-3cce-55c5-87e7-76f6dc16cb7a" />
   </cim:ACLineSegment>
+  <cim:BaseFrequency rdf:ID="_32f895ec-c681-5c21-ba8c-e3a4accef499">
+    <cim:BaseFrequency.frequency>50.0</cim:BaseFrequency.frequency>
+    <cim:IdentifiedObject.name>50 Hz</cim:IdentifiedObject.name>
+  </cim:BaseFrequency>
   <cim:BaseVoltage rdf:ID="_83054070-72bc-5b81-8767-437a9e76fc5b">
     <cim:BaseVoltage.nominalVoltage>433.0</cim:BaseVoltage.nominalVoltage>
     <cim:IdentifiedObject.name>BV 0.433 kV</cim:IdentifiedObject.name>
