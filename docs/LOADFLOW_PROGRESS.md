@@ -17,7 +17,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 ## Milestones
 | # | Title | Status | Commits |
 |---|---|---|---|
-| L0 | Plan, progress log, scaffold | in-progress | |
+| L0 | Plan, progress log, scaffold | done (self-reviewed: scaffold only) | see git log "L0:" |
 | L1 | Results schema + comparator + NetworkView (B1) | todo | |
 | L2 | B1 + OpenDSS translators + reference | todo | |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | todo | |
@@ -30,3 +30,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 ## Notes
 - 2026-12-04: Solver versions checked on macOS arm64 / Python 3.12: OpenDSSDirect.py 0.9.4 (DSS-Python
   0.15.7), pandapower 3.5.6, power-grid-model 1.13.247 (has `asym_line`).
+- 2026-12-04: Resume scheduled task `trig_01CJNW3HFoqDVQ3UZ8Vurs6G` ("Resume CIM load flow benchmarks",
+  every 3 h at :17 Melbourne time, fires into session_015bssASUdfhbDSRPhvdVUMD). Delete it after L8.
+- L0: extras `opendss`, `pandapower`, `pgm`, `loadflow` added to the root pyproject; the
+  `benchmarks/` uv project depends on `cim100-sdk[loadflow]` (editable path source).

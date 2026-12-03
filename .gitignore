@@ -7,3 +7,4 @@ __pycache__/
 .ruff_cache/
 examples/mvlv-networks/out/
 examples/mvlv-networks/MV-LV-Networks/
+benchmarks/out/

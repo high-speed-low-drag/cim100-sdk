@@ -10,6 +10,13 @@ license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = []
 
+[project.optional-dependencies]
+# Load flow translators (cim100.translators). The core SDK stays dependency-free.
+opendss = ["opendssdirect.py>=0.9.4", "numpy>=1.26"]
+pandapower = ["pandapower>=3.5", "numpy>=1.26"]
+pgm = ["power-grid-model>=1.13", "numpy>=1.26"]
+loadflow = ["cim100-sdk[opendss,pandapower,pgm]"]
+
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
