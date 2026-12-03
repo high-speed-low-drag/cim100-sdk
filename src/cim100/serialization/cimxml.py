@@ -31,6 +31,7 @@ from __future__ import annotations
 import io
 import os
 import re
+import warnings
 import xml.etree.ElementTree as ET
 
 from cim100._runtime import CimCompound, CimEnum, CimObject
@@ -58,6 +59,7 @@ from cim100.serialization._common import (
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
+    from collections.abc import Iterable
     from typing import Any, BinaryIO, TextIO
 
     PathOrFile = str | os.PathLike[str] | BinaryIO | TextIO
@@ -140,6 +142,7 @@ def _build(
     include_reachable: bool,
     write_both_ends: bool,
     header: dict[str, Any] | None,
+    external_references: bool = False,
 ) -> ET.Element:
     objs = collect(objects, include_reachable)
     ids = assign_ids(objs)
@@ -151,6 +154,7 @@ def _build(
     if header is not None:
         root.append(_header_element(header))
     refs = {o: _wire_ids(i) for o, i in ids.items()}
+    taken = {i: o for o, i in ids.items()}
     warned: set[str] = set()
     for obj in objs:
         plan = class_plan(type(obj))
@@ -168,16 +172,41 @@ def _build(
             v = e.desc.__get__(obj)  # type: ignore[attr-defined]
             if e.many:
                 targets = sorted((t for t in v if t in order), key=order.__getitem__)
+                if external_references:
+                    targets += sorted(_external_ids((t for t in v if t not in order), taken))
             else:
                 targets = [v] if v is not None and v in order else []
+                if external_references and v is not None and v not in order:
+                    targets = _external_ids([v], taken)
             tag = e.qname
             if targets:
                 warn_roleless(e, warned)
             for t in targets:
-                ET.SubElement(el, tag, {"rdf:resource": refs[t][1]})
+                ref = refs[t][1] if not isinstance(t, str) else _wire_ids(t)[1]
+                ET.SubElement(el, tag, {"rdf:resource": ref})
     _declare_extra_namespaces(root)
     ET.indent(root, space="  ")
     return root
+
+
+def _external_ids(targets: Any, taken: dict[str, Any]) -> list[str]:
+    """Mrids of association targets outside the written set.
+
+    A target without an mrid cannot be referenced and is skipped with a warning. An mrid that is
+    also the id of a written object would point at the wrong object, so it raises `ValueError`.
+    """
+    out = []
+    for t in targets:
+        m = getattr(t, "mrid", None)
+        if not (isinstance(m, str) and m):
+            warnings.warn(
+                f"external {type(t).__name__} has no mrid; reference not written", stacklevel=4
+            )
+            continue
+        if m in taken:
+            raise ValueError(f"external reference {m!r} clashes with the id of a written object")
+        out.append(m)
+    return out
 
 
 def _declare_extra_namespaces(root: ET.Element) -> None:
@@ -212,9 +241,12 @@ def to_cimxml_string(
     include_reachable: bool = True,
     write_both_ends: bool = False,
     header: dict[str, Any] | None = None,
+    external_references: bool = False,
 ) -> str:
     """The CIMXML document as a string (same content as `write_cimxml`)."""
-    root = _build(objects, namespace, include_reachable, write_both_ends, header)
+    root = _build(
+        objects, namespace, include_reachable, write_both_ends, header, external_references
+    )
     return _serialize(root).decode("utf-8")
 
 
@@ -226,6 +258,7 @@ def write_cimxml(
     include_reachable: bool = True,
     write_both_ends: bool = False,
     header: dict[str, Any] | None = None,
+    external_references: bool = False,
 ) -> None:
     """Write `objects` (and, by default, everything reachable from them) as CIMXML, UTF-8.
 
@@ -234,8 +267,15 @@ def write_cimxml(
     a list value repeats the element; ``DependentOn`` and ``Supersedes`` are written as
     resources; ``about`` sets ``rdf:about`` (default: a deterministic ``urn:uuid:``).
     A file object may be binary or text.
+
+    By default only links between written objects are written. ``external_references=True`` also
+    writes links to objects outside the written set (by their mrid), e.g. an SV document written
+    with ``include_reachable=False`` that refers to TopologicalNodes in a separate network
+    document; read it back with ``read_cimxml(..., context=network)``.
     """
-    data = _serialize(_build(objects, namespace, include_reachable, write_both_ends, header))
+    data = _serialize(
+        _build(objects, namespace, include_reachable, write_both_ends, header, external_references)
+    )
     if isinstance(path_or_file, str | os.PathLike):
         with open(path_or_file, "wb") as f:
             f.write(data)
@@ -258,9 +298,10 @@ def _split(tag: str) -> tuple[str, str]:
 
 
 class _Reader(ReaderBase):
-    def __init__(self, strict: bool) -> None:
+    def __init__(self, strict: bool, context: dict[str, CimObject] | None = None) -> None:
         super().__init__(strict, CimXmlError)
         self._class_cache: dict[str, type | None] = {}
+        self._context = context or {}
 
     # -- pass 1 ---------------------------------------------------------------------
 
@@ -286,6 +327,15 @@ class _Reader(ReaderBase):
                 continue
             key = normalize_id(ref)
             obj = doc.by_id.get(key)
+            ctx = self._context.get(key)
+            if obj is None and ctx is not None and type(ctx) is cls:
+                obj = doc.by_id[key] = ctx  # described again: merge into the context object
+                doc.objects.append(obj)
+            elif obj is None and ctx is not None:
+                self.warn(
+                    f"id {key!r} is a {type(ctx).__name__} in the context and a {local} here; "
+                    "read as a new object"
+                )
             if obj is None:
                 plan = class_plan(cls)  # type: ignore[arg-type]
                 obj = cls(mrid=key) if plan.mrid_name else cls()  # type: ignore[operator]
@@ -361,7 +411,10 @@ class _Reader(ReaderBase):
         if ref is None:
             self.warn(f"{spec.prop} has no rdf:resource (nested objects are not supported)")
             return
-        target = self.doc.by_id.get(normalize_id(ref))
+        key = normalize_id(ref)
+        target = self.doc.by_id.get(key)
+        if target is None:
+            target = self._context.get(key)
         if target is None:
             self.doc.dangling.append((src, spec.prop, ref))
             self.warn(f"dangling reference in {spec.prop}")
@@ -415,7 +468,12 @@ class _Reader(ReaderBase):
         return comp
 
 
-def read_cimxml(path_or_file: PathOrFile, *, strict: bool = False) -> CimDocument:
+def read_cimxml(
+    path_or_file: PathOrFile,
+    *,
+    strict: bool = False,
+    context: CimDocument | Iterable[CimObject] | None = None,
+) -> CimDocument:
     """Read a CIMXML document into SDK objects.
 
     Pass 1 creates every object (ids ``_x``, ``#_x``, ``urn:uuid:x`` give mrid ``x``; classes
@@ -424,9 +482,29 @@ def read_cimxml(path_or_file: PathOrFile, *, strict: bool = False) -> CimDocumen
     classes/properties, unparsable literals and references to objects not in the document are
     collected in ``warnings`` (references also in ``dangling``); ``strict=True`` raises
     `CimXmlError` instead.
+
+    `context` (a `CimDocument` or objects with mrids) lets references resolve to objects read
+    earlier, e.g. a state variable (SV) document that points into a network (EQ/TP) document.
+    Links to context objects update both ends, so the context objects see the new objects. A context
+    object described again in this document is merged (its attributes are set again) and listed in
+    ``objects``; context objects that are only referenced are not listed.
     """
     try:
         tree = ET.parse(path_or_file)  # type: ignore[arg-type]
     except ET.ParseError as e:
         raise CimXmlError(f"not well-formed XML: {e}") from e
-    return _Reader(strict).read(tree.getroot())
+    return _Reader(strict, _context_ids(context)).read(tree.getroot())
+
+
+def _context_ids(context: CimDocument | Iterable[CimObject] | None) -> dict[str, CimObject]:
+    if context is None:
+        return {}
+    # Only real mrids: objects without one get generated ids (gen0, ...) that are local to each
+    # document and must never match across documents.
+    objs = context.objects if isinstance(context, CimDocument) else context
+    ids: dict[str, CimObject] = {}
+    for obj in objs:
+        mrid = getattr(obj, "mrid", None)
+        if isinstance(mrid, str) and mrid:
+            ids[mrid] = obj  # the writer's id is the mrid itself (see `assign_ids`)
+    return ids

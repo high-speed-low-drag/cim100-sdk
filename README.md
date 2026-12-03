@@ -298,6 +298,40 @@ print(doc.headers["demo_EQ.xml"].modeling_authority_set)  # http://example.org/m
   into memory (no size limit). With `EQBD` selected and no `boundary=`, the EQBD file has no
   objects.
 
+## Load flow translators and benchmarks
+
+`cim100.translators` turns a CIM network into a solver-neutral view and runs unbalanced
+(per-phase) load flows. Results are written back to CIM as per-phase `SvVoltage` / `SvPowerFlow`.
+
+```
+pip install cim100-sdk[loadflow]    # or [opendss], [pandapower], [pgm]
+```
+
+```python
+from cim100.serialization import read_cimxml
+from cim100.translators import opendss, pgm
+from cim100.translators.compare import compare
+from cim100.translators.network import build_view
+from cim100.translators.results import write_results
+from cim100.translators.topology import index_network
+
+net = read_cimxml("benchmarks/feeders/b3/network.xml")
+ref = opendss.solve(build_view(net))           # raises Unsupported for what a solver cannot model
+res = pgm.solve(build_view(net))
+print(compare(ref, res, index_network(net)).summary())
+write_results(res, net, "b3_pgm.xml")          # SV document referring into the network by mRID
+```
+
+[`benchmarks/`](benchmarks/README.md) has four feeders defined in CIM:
+- B1, balanced, 10 buses;
+- B2, the IEEE 13 node feeder;
+- B3, an unbalanced MV-LV feeder with 102 buses;
+- B4, a rural feeder with SWER systems.
+
+Each comes with OpenDSS reference results in CIM, so solvers can be tested for interoperability
+(pandapower and Power Grid Model are included). The benchmarks README lists where the files
+deviate from CGMES.
+
 ## Naming
 
 - Members, methods and modules are snake_case (`sequence_number`, `voltage_levels`).

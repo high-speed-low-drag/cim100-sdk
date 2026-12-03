@@ -1,0 +1,859 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:cim="http://iec.ch/TC57/CIM100#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
+  <md:FullModel rdf:about="urn:uuid:b93a7bb9-09e8-5701-ab23-10f032db7eee">
+    <md:Model.description>Per-phase load flow results; solver=power-grid-model 1.13.247 (asymmetric NR) + three-phase equivalent; approximation=exact equivalent; fixed_point_iterations=1</md:Model.description>
+    <md:Model.created>2026-12-04T00:00:00Z</md:Model.created>
+    <md:Model.DependentOn rdf:resource="urn:uuid:3bd275de-214f-568b-9807-3fd0ea2e5e1d" />
+  </md:FullModel>
+  <cim:SvPowerFlow rdf:ID="_gen0">
+    <cim:SvPowerFlow.p>-1043246.8744310259</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-408379.830393421</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f68a0872-e030-5c29-8bc2-330c8b050d34" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen1">
+    <cim:SvPowerFlow.p>-1043246.8744310733</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-408379.83039348986</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f68a0872-e030-5c29-8bc2-330c8b050d34" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen2">
+    <cim:SvPowerFlow.p>-1043246.8744312237</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-408379.83039345156</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f68a0872-e030-5c29-8bc2-330c8b050d34" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen3">
+    <cim:SvPowerFlow.p>-1050968.5178135554</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-418424.6798500409</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_4da31771-bb5a-500f-8c17-31925d794d1e" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen4">
+    <cim:SvPowerFlow.p>-1050968.5178135827</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-418424.67985010333</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_4da31771-bb5a-500f-8c17-31925d794d1e" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen5">
+    <cim:SvPowerFlow.p>-1050968.5178137312</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-418424.679850037</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_4da31771-bb5a-500f-8c17-31925d794d1e" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen6">
+    <cim:SvPowerFlow.p>-1100897.282240391</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-450759.90119447536</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_67dc1eac-d815-5734-9cf9-7f77f580f526" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen7">
+    <cim:SvPowerFlow.p>-116666.66666666599</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-39999.99999999979</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_51f17bcf-aec8-52b2-94ed-fdea9a7a0367" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen8">
+    <cim:SvPowerFlow.p>-116666.66666666647</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-40000.00000000019</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_51f17bcf-aec8-52b2-94ed-fdea9a7a0367" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen9">
+    <cim:SvPowerFlow.p>-116666.66666666651</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-40000.00000000014</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_51f17bcf-aec8-52b2-94ed-fdea9a7a0367" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen10">
+    <cim:SvPowerFlow.p>-117421.20959451483</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-43772.71463932777</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_722598c1-a7cc-5a45-85c0-735588701ba5" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen11">
+    <cim:SvPowerFlow.p>-117421.20959453596</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-43772.71463933105</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_722598c1-a7cc-5a45-85c0-735588701ba5" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen12">
+    <cim:SvPowerFlow.p>-117421.20959456467</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-43772.7146393209</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_722598c1-a7cc-5a45-85c0-735588701ba5" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen13">
+    <cim:SvPowerFlow.p>-150000.00000001115</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-59999.99999998533</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_ee273090-8b28-5fd6-ac32-2fa25be56c26" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen14">
+    <cim:SvPowerFlow.p>-150000.0000000142</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-59999.99999999981</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_ee273090-8b28-5fd6-ac32-2fa25be56c26" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen15">
+    <cim:SvPowerFlow.p>-150000.00000001988</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-60000.00000002632</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_ee273090-8b28-5fd6-ac32-2fa25be56c26" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen16">
+    <cim:SvPowerFlow.p>-1655106.3921152947</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-664176.8470467925</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_55ef64f2-d07c-5678-aaef-6b10b0e68c7b" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen17">
+    <cim:SvPowerFlow.p>-199999.9999999819</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-83333.33333333755</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_28537988-1a77-5f20-9953-504c7e7e17a3" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen18">
+    <cim:SvPowerFlow.p>-199999.9999999972</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-83333.33333334848</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_28537988-1a77-5f20-9953-504c7e7e17a3" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen19">
+    <cim:SvPowerFlow.p>-200000.00000000853</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-83333.33333334974</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_28537988-1a77-5f20-9953-504c7e7e17a3" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen20">
+    <cim:SvPowerFlow.p>-250147.4010023478</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-93398.69118804457</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_60116f3f-71a2-52c8-90c1-89e5c3f3efda" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen21">
+    <cim:SvPowerFlow.p>-250147.4010023635</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-93398.69118809143</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_60116f3f-71a2-52c8-90c1-89e5c3f3efda" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen22">
+    <cim:SvPowerFlow.p>-250147.4010023671</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-93398.69118808152</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_60116f3f-71a2-52c8-90c1-89e5c3f3efda" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen23">
+    <cim:SvPowerFlow.p>-2814525.9108140757</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-1105404.6842869683</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_9a912ce5-014f-533a-8a90-90c64ff80492" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen24">
+    <cim:SvPowerFlow.p>-3129740.623293323</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-1225139.4911803624</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f68a0872-e030-5c29-8bc2-330c8b050d34" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen25">
+    <cim:SvPowerFlow.p>-3152905.5534408693</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-1255274.0395501812</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_4da31771-bb5a-500f-8c17-31925d794d1e" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen26">
+    <cim:SvPowerFlow.p>-349999.99999999895</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-120000.00000000012</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_51f17bcf-aec8-52b2-94ed-fdea9a7a0367" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen27">
+    <cim:SvPowerFlow.p>-352263.6287836155</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-131318.14391797973</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_722598c1-a7cc-5a45-85c0-735588701ba5" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen28">
+    <cim:SvPowerFlow.p>-366965.7607467682</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-150253.30039818346</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_67dc1eac-d815-5734-9cf9-7f77f580f526" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen29">
+    <cim:SvPowerFlow.p>-366965.76074677095</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-150253.3003981137</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_67dc1eac-d815-5734-9cf9-7f77f580f526" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen30">
+    <cim:SvPowerFlow.p>-366965.76074685185</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-150253.30039817817</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_67dc1eac-d815-5734-9cf9-7f77f580f526" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen31">
+    <cim:SvPowerFlow.p>-450000.0000000452</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-180000.00000001147</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_ee273090-8b28-5fd6-ac32-2fa25be56c26" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen32">
+    <cim:SvPowerFlow.p>-551702.1307050466</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-221392.28234897184</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_55ef64f2-d07c-5678-aaef-6b10b0e68c7b" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen33">
+    <cim:SvPowerFlow.p>-551702.1307050526</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-221392.28234894783</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_55ef64f2-d07c-5678-aaef-6b10b0e68c7b" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen34">
+    <cim:SvPowerFlow.p>-551702.1307051955</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-221392.2823488729</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_55ef64f2-d07c-5678-aaef-6b10b0e68c7b" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen35">
+    <cim:SvPowerFlow.p>-599999.9999999877</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-250000.00000003577</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_28537988-1a77-5f20-9953-504c7e7e17a3" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen36">
+    <cim:SvPowerFlow.p>-750442.2030070784</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>-280196.07356421754</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_60116f3f-71a2-52c8-90c1-89e5c3f3efda" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen37">
+    <cim:SvPowerFlow.p>-938175.3036046497</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>-368468.228095661</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_9a912ce5-014f-533a-8a90-90c64ff80492" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen38">
+    <cim:SvPowerFlow.p>-938175.3036046519</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>-368468.2280956835</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_9a912ce5-014f-533a-8a90-90c64ff80492" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen39">
+    <cim:SvPowerFlow.p>-938175.3036047742</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>-368468.22809562396</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_9a912ce5-014f-533a-8a90-90c64ff80492" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen40">
+    <cim:SvPowerFlow.p>1050968.5178135545</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>418424.6798500505</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d4f7b262-9eb6-5f7d-b523-64c62b0f1e35" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen41">
+    <cim:SvPowerFlow.p>1050968.5178135778</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>418424.6798501117</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d4f7b262-9eb6-5f7d-b523-64c62b0f1e35" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen42">
+    <cim:SvPowerFlow.p>1050968.5178137422</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>418424.67985008616</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d4f7b262-9eb6-5f7d-b523-64c62b0f1e35" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen43">
+    <cim:SvPowerFlow.p>1102693.7447342211</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>452875.47193994105</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_7f5e978a-6f16-59ac-ad92-816da3165e15" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen44">
+    <cim:SvPowerFlow.p>116666.66666666667</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>40000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_59819ded-7df8-53d9-8a79-860f60599f89" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen45">
+    <cim:SvPowerFlow.p>116666.66666666667</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>40000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_59819ded-7df8-53d9-8a79-860f60599f89" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen46">
+    <cim:SvPowerFlow.p>116666.66666666667</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>40000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_59819ded-7df8-53d9-8a79-860f60599f89" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen47">
+    <cim:SvPowerFlow.p>117421.20959453235</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>43772.71463933584</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d1b664a6-c604-56e8-88ec-36f065d2a682" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen48">
+    <cim:SvPowerFlow.p>117421.20959453238</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>43772.71463933596</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d1b664a6-c604-56e8-88ec-36f065d2a682" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen49">
+    <cim:SvPowerFlow.p>117421.20959453259</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>43772.71463933302</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d1b664a6-c604-56e8-88ec-36f065d2a682" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen50">
+    <cim:SvPowerFlow.p>117470.88246031415</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>43767.125035642544</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_937729b2-bdc7-5fa4-8020-a17351523317" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen51">
+    <cim:SvPowerFlow.p>117470.88246034786</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>43767.12503562691</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_937729b2-bdc7-5fa4-8020-a17351523317" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen52">
+    <cim:SvPowerFlow.p>117470.8824603662</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>43767.12503564249</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_937729b2-bdc7-5fa4-8020-a17351523317" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen53">
+    <cim:SvPowerFlow.p>133333.33333333334</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>49999.99999999999</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f627cef9-c186-5c69-9759-b3a6d9ce9e45" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen54">
+    <cim:SvPowerFlow.p>133333.33333333334</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>49999.99999999999</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f627cef9-c186-5c69-9759-b3a6d9ce9e45" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen55">
+    <cim:SvPowerFlow.p>133333.33333333334</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>49999.99999999999</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f627cef9-c186-5c69-9759-b3a6d9ce9e45" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen56">
+    <cim:SvPowerFlow.p>150000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>59999.99999999999</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f3c483e4-4058-5388-83e7-7422eba40e65" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen57">
+    <cim:SvPowerFlow.p>150000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>59999.99999999999</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f3c483e4-4058-5388-83e7-7422eba40e65" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen58">
+    <cim:SvPowerFlow.p>150000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>59999.99999999999</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f3c483e4-4058-5388-83e7-7422eba40e65" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen59">
+    <cim:SvPowerFlow.p>150147.40100239788</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>60065.35785471643</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_bc2e4bca-4fa3-5fb0-98b0-f654a97c6bd2" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen60">
+    <cim:SvPowerFlow.p>150147.40100240076</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>60065.35785474548</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_bc2e4bca-4fa3-5fb0-98b0-f654a97c6bd2" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen61">
+    <cim:SvPowerFlow.p>150147.4010024074</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>60065.357854720336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_bc2e4bca-4fa3-5fb0-98b0-f654a97c6bd2" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen62">
+    <cim:SvPowerFlow.p>1663146.4566643022</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>674273.8172403174</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_1d7408f9-6e61-51d0-8132-ca1a4ee60ffc" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen63">
+    <cim:SvPowerFlow.p>166666.66666666666</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>66666.66666666667</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_8b4c1b77-2adc-5baf-a9ad-3583c5b788d7" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen64">
+    <cim:SvPowerFlow.p>166666.66666666666</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>66666.66666666667</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_8b4c1b77-2adc-5baf-a9ad-3583c5b788d7" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen65">
+    <cim:SvPowerFlow.p>166666.66666666666</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>66666.66666666667</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_8b4c1b77-2adc-5baf-a9ad-3583c5b788d7" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen66">
+    <cim:SvPowerFlow.p>199999.99999999997</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>83333.33333333333</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3e15b747-96a2-539b-a916-ca9197a3d107" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen67">
+    <cim:SvPowerFlow.p>199999.99999999997</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>83333.33333333333</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3e15b747-96a2-539b-a916-ca9197a3d107" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen68">
+    <cim:SvPowerFlow.p>199999.99999999997</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>83333.33333333333</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3e15b747-96a2-539b-a916-ca9197a3d107" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen69">
+    <cim:SvPowerFlow.p>200000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>80000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_2454c7b7-a924-5463-98f5-cd3db42a98bf" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen70">
+    <cim:SvPowerFlow.p>200299.0940801449</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>83586.6337314961</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_138aa05b-7cb3-534e-bfcd-d30b1033071d" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen71">
+    <cim:SvPowerFlow.p>200299.09408014725</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>83586.633731486</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_138aa05b-7cb3-534e-bfcd-d30b1033071d" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen72">
+    <cim:SvPowerFlow.p>200299.09408015004</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>83586.63373149444</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_138aa05b-7cb3-534e-bfcd-d30b1033071d" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen73">
+    <cim:SvPowerFlow.p>250459.81804992256</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>93710.289015502</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3bce4b07-ab62-586b-9ac2-f435e4f1e085" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen74">
+    <cim:SvPowerFlow.p>250459.81804993603</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>93710.28901554087</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3bce4b07-ab62-586b-9ac2-f435e4f1e085" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen75">
+    <cim:SvPowerFlow.p>250459.81804996697</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>93710.2890155279</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3bce4b07-ab62-586b-9ac2-f435e4f1e085" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen76">
+    <cim:SvPowerFlow.p>2829740.623293286</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>1125139.4911802453</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_fa80ada1-5591-5876-96df-44baa7614e23" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen77">
+    <cim:SvPowerFlow.p>299999.99999999994</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>100000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b522caa6-7a4d-5331-9b46-cfd0f10e0042" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen78">
+    <cim:SvPowerFlow.p>299999.99999999994</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>100000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b9ad6382-ea4a-52dd-b6ed-3ff692e73667" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen79">
+    <cim:SvPowerFlow.p>3152905.5534408744</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>1255274.0395502483</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d4f7b262-9eb6-5f7d-b523-64c62b0f1e35" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen80">
+    <cim:SvPowerFlow.p>350000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>120000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_59819ded-7df8-53d9-8a79-860f60599f89" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen81">
+    <cim:SvPowerFlow.p>352263.6287835973</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>131318.14391800482</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_d1b664a6-c604-56e8-88ec-36f065d2a682" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen82">
+    <cim:SvPowerFlow.p>352412.6473810282</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>131301.37510691193</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_937729b2-bdc7-5fa4-8020-a17351523317" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen83">
+    <cim:SvPowerFlow.p>367564.58157804323</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>150958.49064666542</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_7f5e978a-6f16-59ac-ad92-816da3165e15" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen84">
+    <cim:SvPowerFlow.p>367564.58157805685</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>150958.4906466086</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_7f5e978a-6f16-59ac-ad92-816da3165e15" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen85">
+    <cim:SvPowerFlow.p>367564.58157812105</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>150958.49064666702</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_7f5e978a-6f16-59ac-ad92-816da3165e15" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen86">
+    <cim:SvPowerFlow.p>400000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>149999.99999999997</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f627cef9-c186-5c69-9759-b3a6d9ce9e45" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen87">
+    <cim:SvPowerFlow.p>450000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>179999.99999999997</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_f3c483e4-4058-5388-83e7-7422eba40e65" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen88">
+    <cim:SvPowerFlow.p>450442.20300720603</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>180196.07356418224</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_bc2e4bca-4fa3-5fb0-98b0-f654a97c6bd2" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen89">
+    <cim:SvPowerFlow.p>500000.0</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>200000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_8b4c1b77-2adc-5baf-a9ad-3583c5b788d7" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen90">
+    <cim:SvPowerFlow.p>554382.1522213836</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>224757.93908011957</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_1d7408f9-6e61-51d0-8132-ca1a4ee60ffc" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen91">
+    <cim:SvPowerFlow.p>554382.1522213895</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>224757.93908015144</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_1d7408f9-6e61-51d0-8132-ca1a4ee60ffc" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen92">
+    <cim:SvPowerFlow.p>554382.152221529</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>224757.9390800464</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_1d7408f9-6e61-51d0-8132-ca1a4ee60ffc" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen93">
+    <cim:SvPowerFlow.p>599999.9999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>250000.0</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3e15b747-96a2-539b-a916-ca9197a3d107" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen94">
+    <cim:SvPowerFlow.p>600897.2822404422</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>250759.90119447652</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_138aa05b-7cb3-534e-bfcd-d30b1033071d" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen95">
+    <cim:SvPowerFlow.p>66666.66666666667</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>26666.666666666664</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_2454c7b7-a924-5463-98f5-cd3db42a98bf" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen96">
+    <cim:SvPowerFlow.p>66666.66666666667</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>26666.666666666664</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_2454c7b7-a924-5463-98f5-cd3db42a98bf" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen97">
+    <cim:SvPowerFlow.p>66666.66666666667</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>26666.666666666664</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_2454c7b7-a924-5463-98f5-cd3db42a98bf" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen98">
+    <cim:SvPowerFlow.p>751379.4541498255</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.q>281130.86704657075</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_3bce4b07-ab62-586b-9ac2-f435e4f1e085" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen99">
+    <cim:SvPowerFlow.p>943246.8744310518</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>375046.4970601091</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_fa80ada1-5591-5876-96df-44baa7614e23" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen100">
+    <cim:SvPowerFlow.p>943246.8744310584</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>375046.497060098</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_fa80ada1-5591-5876-96df-44baa7614e23" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen101">
+    <cim:SvPowerFlow.p>943246.874431176</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>375046.4970600382</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_fa80ada1-5591-5876-96df-44baa7614e23" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen102">
+    <cim:SvPowerFlow.p>99999.99999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>33333.333333333336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b522caa6-7a4d-5331-9b46-cfd0f10e0042" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen103">
+    <cim:SvPowerFlow.p>99999.99999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvPowerFlow.q>33333.333333333336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b9ad6382-ea4a-52dd-b6ed-3ff692e73667" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen104">
+    <cim:SvPowerFlow.p>99999.99999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>33333.333333333336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b522caa6-7a4d-5331-9b46-cfd0f10e0042" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen105">
+    <cim:SvPowerFlow.p>99999.99999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvPowerFlow.q>33333.333333333336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b9ad6382-ea4a-52dd-b6ed-3ff692e73667" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen106">
+    <cim:SvPowerFlow.p>99999.99999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>33333.333333333336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b522caa6-7a4d-5331-9b46-cfd0f10e0042" />
+  </cim:SvPowerFlow>
+  <cim:SvPowerFlow rdf:ID="_gen107">
+    <cim:SvPowerFlow.p>99999.99999999999</cim:SvPowerFlow.p>
+    <cim:SvPowerFlow.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvPowerFlow.q>33333.333333333336</cim:SvPowerFlow.q>
+    <cim:SvPowerFlow.Terminal rdf:resource="#_b9ad6382-ea4a-52dd-b6ed-3ff692e73667" />
+  </cim:SvPowerFlow>
+  <cim:SvVoltage rdf:ID="_gen108">
+    <cim:SvVoltage.angle>-0.6933478937227223</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6436.728982094311</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_73d7f36f-3876-5fb7-9a5a-36a2a4564217" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen109">
+    <cim:SvVoltage.angle>-0.6933478937227908</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>11148.741631538447</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_73d7f36f-3876-5fb7-9a5a-36a2a4564217" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen110">
+    <cim:SvVoltage.angle>-1.0315483419953921</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6374.565097277607</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_2f38d444-a242-5d79-ad2e-6547bdd58387" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen111">
+    <cim:SvVoltage.angle>-1.0315483419955278</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>11041.07062464005</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_2f38d444-a242-5d79-ad2e-6547bdd58387" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen112">
+    <cim:SvVoltage.angle>-1.2786320147191663</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6329.49505400805</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_89343490-2268-559e-97f7-11c09df7bf30" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen113">
+    <cim:SvVoltage.angle>-1.2786320147193493</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10963.007019797857</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_89343490-2268-559e-97f7-11c09df7bf30" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen114">
+    <cim:SvVoltage.angle>-1.3380064256788673</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6319.151775584464</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_93d90be1-4f77-5782-8f38-6e3ea655b081" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen115">
+    <cim:SvVoltage.angle>-1.3380064256790585</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10945.09193605137</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_93d90be1-4f77-5782-8f38-6e3ea655b081" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen116">
+    <cim:SvVoltage.angle>-1.3826369100423994</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6310.981424209215</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_cf2623c7-74f2-5ce1-b002-77a2f982d7c3" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen117">
+    <cim:SvVoltage.angle>-1.3826369100425966</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10930.94047235375</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_cf2623c7-74f2-5ce1-b002-77a2f982d7c3" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen118">
+    <cim:SvVoltage.angle>-1.4975276847837087</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6289.197598358382</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_335febce-d2f0-5996-927a-9e69555e87cf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen119">
+    <cim:SvVoltage.angle>-1.4975276847839443</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10893.209779196888</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_335febce-d2f0-5996-927a-9e69555e87cf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen120">
+    <cim:SvVoltage.angle>-1.5176842871344614</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6285.714027828377</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_425a9c21-1709-5b74-b55b-160c69575fbf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen121">
+    <cim:SvVoltage.angle>-1.5176842871347056</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10887.176058047175</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_425a9c21-1709-5b74-b55b-160c69575fbf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen122">
+    <cim:SvVoltage.angle>-1.5702962026984355</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6275.682186735319</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_16f09191-399d-5f26-ae55-a6bc60931781" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen123">
+    <cim:SvVoltage.angle>-1.570296202698674</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10869.800399580541</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_16f09191-399d-5f26-ae55-a6bc60931781" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen124">
+    <cim:SvVoltage.angle>-1.6361598471590875</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>6263.3081078685145</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_640e8039-8fb1-50d1-84b8-8983b4c05cb6" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen125">
+    <cim:SvVoltage.angle>-1.636159847159327</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>10848.367866286368</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_640e8039-8fb1-50d1-84b8-8983b4c05cb6" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen126">
+    <cim:SvVoltage.angle>-120.69334789372289</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6436.728982094311</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_73d7f36f-3876-5fb7-9a5a-36a2a4564217" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen127">
+    <cim:SvVoltage.angle>-121.03154834199573</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6374.565097277598</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_2f38d444-a242-5d79-ad2e-6547bdd58387" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen128">
+    <cim:SvVoltage.angle>-121.27863201471963</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6329.495054008043</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_89343490-2268-559e-97f7-11c09df7bf30" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen129">
+    <cim:SvVoltage.angle>-121.33800642567934</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6319.151775584451</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_93d90be1-4f77-5782-8f38-6e3ea655b081" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen130">
+    <cim:SvVoltage.angle>-121.38263691004288</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6310.981424209201</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_cf2623c7-74f2-5ce1-b002-77a2f982d7c3" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen131">
+    <cim:SvVoltage.angle>-121.49752768478439</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6289.197598358382</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_335febce-d2f0-5996-927a-9e69555e87cf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen132">
+    <cim:SvVoltage.angle>-121.51768428713515</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6285.714027828379</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_425a9c21-1709-5b74-b55b-160c69575fbf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen133">
+    <cim:SvVoltage.angle>-121.57029620269911</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6275.682186735319</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_16f09191-399d-5f26-ae55-a6bc60931781" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen134">
+    <cim:SvVoltage.angle>-121.63615984715976</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>6263.308107868512</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_640e8039-8fb1-50d1-84b8-8983b4c05cb6" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen135">
+    <cim:SvVoltage.angle>-93.03767577105978</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:SvVoltage.v>243.51630520976516</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_add0dcd0-0eba-5a0d-b9df-248e1f736468" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen136">
+    <cim:SvVoltage.angle>118.36384015284091</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6263.30810786854</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_640e8039-8fb1-50d1-84b8-8983b4c05cb6" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen137">
+    <cim:SvVoltage.angle>118.42970379730156</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6275.682186735347</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_16f09191-399d-5f26-ae55-a6bc60931781" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen138">
+    <cim:SvVoltage.angle>118.48231571286553</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6285.714027828402</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_425a9c21-1709-5b74-b55b-160c69575fbf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen139">
+    <cim:SvVoltage.angle>118.50247231521628</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6289.197598358403</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_335febce-d2f0-5996-927a-9e69555e87cf" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen140">
+    <cim:SvVoltage.angle>118.61736308995752</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6310.981424209225</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_cf2623c7-74f2-5ce1-b002-77a2f982d7c3" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen141">
+    <cim:SvVoltage.angle>118.66199357432107</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6319.15177558447</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_93d90be1-4f77-5782-8f38-6e3ea655b081" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen142">
+    <cim:SvVoltage.angle>118.72136798528078</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6329.495054008059</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_89343490-2268-559e-97f7-11c09df7bf30" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen143">
+    <cim:SvVoltage.angle>118.96845165800457</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6374.5650972776075</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_2f38d444-a242-5d79-ad2e-6547bdd58387" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen144">
+    <cim:SvVoltage.angle>119.30665210627727</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>6436.728982094311</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_73d7f36f-3876-5fb7-9a5a-36a2a4564217" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen145">
+    <cim:SvVoltage.angle>146.96232422894045</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:SvVoltage.v>243.51630520976593</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_add0dcd0-0eba-5a0d-b9df-248e1f736468" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen146">
+    <cim:SvVoltage.angle>26.962324228940165</cim:SvVoltage.angle>
+    <cim:SvVoltage.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:SvVoltage.v>243.51630520976641</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_add0dcd0-0eba-5a0d-b9df-248e1f736468" />
+  </cim:SvVoltage>
+  <cim:SvVoltage rdf:ID="_gen147">
+    <cim:SvVoltage.angle>26.962324228940272</cim:SvVoltage.angle>
+    <cim:SvVoltage.v>421.7826130947641</cim:SvVoltage.v>
+    <cim:SvVoltage.TopologicalNode rdf:resource="#_add0dcd0-0eba-5a0d-b9df-248e1f736468" />
+  </cim:SvVoltage>
+</rdf:RDF>
