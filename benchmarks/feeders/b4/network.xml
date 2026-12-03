@@ -1,0 +1,1858 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:cim="http://iec.ch/TC57/CIM100#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
+  <md:FullModel rdf:about="urn:uuid:840a25b2-6b0f-5064-a9bf-5b73777cc83f">
+    <md:Model.created>2026-12-04T00:00:00Z</md:Model.created>
+    <md:Model.description>B4 artificial rural 22 kV feeder with 12.7 kV SWER systems. cim100-sdk load flow benchmark network.</md:Model.description>
+    <md:Model.modelingAuthoritySet>https://github.com/high-speed-low-drag/cim100-sdk/benchmarks</md:Model.modelingAuthoritySet>
+  </md:FullModel>
+  <cim:ACLineSegment rdf:ID="_149eccb1-e019-52a3-b6a2-39a945a960ac">
+    <cim:Conductor.length>8000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>ZS-B01</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_873a5cfe-4c78-5318-af8d-d08746efdda2" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_2531d10f-6717-53e7-9cd9-591bdcd6fec5">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.05.LV-S1.05.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_2564381b-9aaf-5815-8813-e7a8f487b59b">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.06.LV-S1.06.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_2ad33b92-cb6c-5b8a-9b5b-48487dc00c47">
+    <cim:Conductor.length>10000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>B02-B03</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_873a5cfe-4c78-5318-af8d-d08746efdda2" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_490dc09a-ea50-5a65-ad96-a3264ff38de3">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.02.LV-S1.02.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_573caff3-2418-55ec-bdcd-4433edf44791">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.03.LV-S1.03.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_62f6cfb8-9747-53be-afb3-2c2111ac92b9">
+    <cim:Conductor.length>7000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.05-S1.06</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_71e9b109-dfa2-5c7a-a367-6956e29a71e3">
+    <cim:Conductor.length>8000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.03-S1.04</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_8f346b7b-473c-5097-bbce-d64c1561f05a">
+    <cim:Conductor.length>15000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S2.00-S2.01</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_8fdf6f4c-2e49-59a7-b80f-2321ac44194f">
+    <cim:Conductor.length>9000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.01-S1.02</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_97800a9a-b6db-5c43-af40-198b8af982e1">
+    <cim:Conductor.length>11000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.02-S1.03</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_9d4e8ba7-9c44-5b34-97c4-335f83bb2834">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S2.02.LV-S2.02.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_a254f347-4ff7-5e1d-833e-1aa6035724a0">
+    <cim:Conductor.length>10000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.02-S1.05</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_ab799b1c-fe05-5057-930d-74d9df5ce193">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S2.01.LV-S2.01.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_abaeacd9-473f-5b82-98f6-3cfb744e087b">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.04.LV-S1.04.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_b4434389-d02e-52ce-a17d-980239b86bf6">
+    <cim:Conductor.length>12000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S2.01-S2.02</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_b86e5511-8785-57b4-bb0e-9e67c2d41313">
+    <cim:Conductor.length>12000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.00-S1.01</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_c4f6f924-beca-5b66-957c-059fe0095cc5">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>B05.LV-B05.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_cde91826-a584-57e4-8873-44263b86ba38">
+    <cim:Conductor.length>5000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>B02-B05</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_873a5cfe-4c78-5318-af8d-d08746efdda2" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_e17e3882-fe83-51df-a55a-af734c5927d4">
+    <cim:Conductor.length>60.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>S1.01.LV-S1.01.LV.C</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_e460e4ba-e992-58af-a40b-a658b527dfd6">
+    <cim:Conductor.length>7000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>B03-B04</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_873a5cfe-4c78-5318-af8d-d08746efdda2" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:ID="_fcd0fe40-28a5-5de8-bb07-a4df4e330266">
+    <cim:Conductor.length>6000.0</cim:Conductor.length>
+    <cim:IdentifiedObject.name>B01-B02</cim:IdentifiedObject.name>
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_873a5cfe-4c78-5318-af8d-d08746efdda2" />
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:ACLineSegment>
+  <cim:ACLineSegmentPhase rdf:ID="_0c24e111-79c0-56d2-b6e0-1c8be2f850b7">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05.LV-S1.05.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_2531d10f-6717-53e7-9cd9-591bdcd6fec5" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_1514af67-16b5-586c-a201-61efeb910e7e">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02-S1.03.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_97800a9a-b6db-5c43-af40-198b8af982e1" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_1ebb8184-7993-531e-95b2-7d8cdf820eb2">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01.LV-S1.01.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_e17e3882-fe83-51df-a55a-af734c5927d4" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_341d774c-1af2-53f0-9558-db1599dbb8ac">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01-S2.02.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_b4434389-d02e-52ce-a17d-980239b86bf6" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_430a1b0c-60e4-5ced-95eb-7ca09e8fce98">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03.LV-S1.03.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_573caff3-2418-55ec-bdcd-4433edf44791" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_58dc795e-724e-506b-bfe4-b8e5ed5c1a53">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>B05.LV-B05.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_c4f6f924-beca-5b66-957c-059fe0095cc5" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_5da700f5-bd54-5cb0-bcec-fa5440cbbaee">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02-S1.05.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_a254f347-4ff7-5e1d-833e-1aa6035724a0" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_5e358daa-5bfb-5c09-b808-862ec7f0eada">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03-S1.04.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_71e9b109-dfa2-5c7a-a367-6956e29a71e3" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_6e4f8912-21f0-5dba-b49c-887ed3545961">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.00-S1.01.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_b86e5511-8785-57b4-bb0e-9e67c2d41313" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_78accb57-e373-59a9-a196-72cd09e49688">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.04.LV-S1.04.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_abaeacd9-473f-5b82-98f6-3cfb744e087b" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_78b09247-6d42-5ad4-9cf3-d69ad3d49398">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02.LV-S1.02.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_490dc09a-ea50-5a65-ad96-a3264ff38de3" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_81ac8e57-3b54-57b3-a8f5-b3fb3fe7c32e">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.00-S2.01.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_8f346b7b-473c-5097-bbce-d64c1561f05a" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_8e8f0f0d-9d6d-5dd5-b137-0fcc16245220">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.06.LV-S1.06.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_2564381b-9aaf-5815-8813-e7a8f487b59b" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_a01e30dc-8e33-5b28-b794-ded924e7f533">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.02.LV-S2.02.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_9d4e8ba7-9c44-5b34-97c4-335f83bb2834" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_aa982952-8bc2-5db3-844a-fe80ce41a4b1">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01-S1.02.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_8fdf6f4c-2e49-59a7-b80f-2321ac44194f" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_d717572b-3751-5f43-b69e-abbb60084020">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01.LV-S2.01.LV.C.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_ab799b1c-fe05-5057-930d-74d9df5ce193" />
+  </cim:ACLineSegmentPhase>
+  <cim:ACLineSegmentPhase rdf:ID="_e9c97c47-34e6-5bb5-abb2-06fffc494651">
+    <cim:ACLineSegmentPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ACLineSegmentPhase.sequenceNumber>1</cim:ACLineSegmentPhase.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05-S1.06.A</cim:IdentifiedObject.name>
+    <cim:ACLineSegmentPhase.ACLineSegment rdf:resource="#_62f6cfb8-9747-53be-afb3-2c2111ac92b9" />
+  </cim:ACLineSegmentPhase>
+  <cim:BaseFrequency rdf:ID="_f056d908-2153-514c-98bb-86c40f0e0402">
+    <cim:BaseFrequency.frequency>50.0</cim:BaseFrequency.frequency>
+    <cim:IdentifiedObject.name>50 Hz</cim:IdentifiedObject.name>
+  </cim:BaseFrequency>
+  <cim:BaseVoltage rdf:ID="_59ce4973-e69d-5fd0-a483-5943ac8a3bd0">
+    <cim:BaseVoltage.nominalVoltage>22000.0</cim:BaseVoltage.nominalVoltage>
+    <cim:IdentifiedObject.name>BV 22 kV</cim:IdentifiedObject.name>
+  </cim:BaseVoltage>
+  <cim:BaseVoltage rdf:ID="_f067f3d0-62b1-574f-9fed-f907a7b47b86">
+    <cim:BaseVoltage.nominalVoltage>433.0</cim:BaseVoltage.nominalVoltage>
+    <cim:IdentifiedObject.name>BV 0.433 kV</cim:IdentifiedObject.name>
+  </cim:BaseVoltage>
+  <cim:ConnectivityNode rdf:ID="_024ac418-31b1-57b7-8906-5ab15f906bc6">
+    <cim:IdentifiedObject.name>B01.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_50efc9a5-d712-549f-bdd6-7cc366d0190f" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_0789fa79-f4a2-5846-8e19-3a30b3d326b2">
+    <cim:IdentifiedObject.name>B05.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_bafdf93e-5a37-5247-8096-81fdf6286909" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_07e97aa3-d651-52ab-ba00-6c93ba4942d0">
+    <cim:IdentifiedObject.name>B02.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_03242025-f9fc-5b7f-855e-1a81e997d93b" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_17dfdb5d-62b3-5249-aacf-300a80e05e67">
+    <cim:IdentifiedObject.name>B05.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_9222aff9-27d6-5c31-a5bb-75501a5ac781" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_27975567-8257-509c-9738-4e90a61059c2">
+    <cim:IdentifiedObject.name>S2.01.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_3b746b45-d266-5e67-bffa-9f612abc4731" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_27fc4514-9894-5924-be4e-152aca8c82cc">
+    <cim:IdentifiedObject.name>S1.01.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_c932e518-bee5-5949-b6ff-f2ab468ddb62" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_30b51d59-836d-58c0-9e28-689e468401f5">
+    <cim:IdentifiedObject.name>B05.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_cc8a2d12-cc16-5586-ac45-32ca4b283875" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_46fe6633-9b84-50de-ae70-8ab26ebe6442">
+    <cim:IdentifiedObject.name>S1.05.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_eef59715-c326-59d5-a47c-dde1d4135b39" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_57ed0de1-8df7-5b52-8b51-84be28d5acdb">
+    <cim:IdentifiedObject.name>S1.06.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_daea8b51-ee8b-5067-bc1b-e2184492050f" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_5f9fec56-29c2-5cd0-ad9e-8194d4b16ce0">
+    <cim:IdentifiedObject.name>S2.02.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_f1748a4c-8e8f-52a8-900b-c297ba841c46" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_68ad2869-f307-5044-8282-5a1154ca11e0">
+    <cim:IdentifiedObject.name>S1.01.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_88221c86-567a-5aae-bc08-9121799f6cbe" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_6bf1157f-22e7-53ca-a601-6fcde88a7b29">
+    <cim:IdentifiedObject.name>B04.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_7bfcf6c9-cce8-58c6-a540-8923505ce7ed" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_74921327-b45a-5905-807e-ac2b33e3e5c8">
+    <cim:IdentifiedObject.name>S2.02.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_18eaeaea-f5d4-52ed-a3c8-334127876547" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_8267a430-8cd0-5b74-bc5a-153787120e55">
+    <cim:IdentifiedObject.name>S1.04.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_c95fdb7d-efbb-5900-aa2f-bc64618942f8" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_88f63149-a635-5e8e-887e-12fdbc9373e8">
+    <cim:IdentifiedObject.name>S1.03.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_40d830e4-910d-54a2-82f2-8f9e8fad7961" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_897cfb90-31d2-5497-83f1-7131bf1941ed">
+    <cim:IdentifiedObject.name>S1.02.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_a645f7e5-72b4-5d1b-a39a-2b64ae77f558" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_8e26b82e-7670-5491-bcb9-76370a81a39d">
+    <cim:IdentifiedObject.name>B03.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_ec8932b6-d3c2-5c21-bb7e-4f38ff60e4f3" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_910955be-0137-52d7-b559-1e9c87f6a695">
+    <cim:IdentifiedObject.name>S1.03.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_9497e4e8-7adc-5553-9b78-d4e707d32f16" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_96eeff57-bdd8-517f-b474-21457c361cb0">
+    <cim:IdentifiedObject.name>S1.05.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_e3566ced-64f9-58f5-8b14-767dc6c831c5" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_97adf2c0-84e0-575f-aa7e-446facf0e3c5">
+    <cim:IdentifiedObject.name>S1.06.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_1b6e6048-134b-57e7-9e4d-3d00a7472ecd" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_9d7b6210-41d0-5894-8c03-a1bd44d547f0">
+    <cim:IdentifiedObject.name>S1.01.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_a69f1819-f7da-51a3-b9d1-0b79e0dee7fc" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_a3c83e9b-61cf-5141-a73c-60fc00b21428">
+    <cim:IdentifiedObject.name>S1.05.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_bfadfe46-22e7-528e-a3e6-47c5616d1968" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_a6d1b73e-114c-5b16-81ce-1819a1778a0d">
+    <cim:IdentifiedObject.name>S1.04.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_210fa9bb-aab3-5dd1-a8d3-6f5f7e49f055" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_b6f2b6f8-7a0b-50a9-bb0c-d732b338681e">
+    <cim:IdentifiedObject.name>S2.00.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_63844b9a-94e2-51f5-aec3-d1b258852155" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_c3bd3bf5-4680-59da-9b01-71ba501a2bcc">
+    <cim:IdentifiedObject.name>S1.00.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_564330ac-c744-52ab-830b-b8fd1bc0e383" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_c65fbf60-33d3-5d41-9cd7-7ae7cf7bd5c0">
+    <cim:IdentifiedObject.name>S1.04.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_85ff5ea3-140d-5703-8b88-2bba3ed1eefc" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_cd574330-1cf4-5871-b879-7dfae5f899d2">
+    <cim:IdentifiedObject.name>S2.01.LV.C.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_3773df98-0881-5a44-9fad-3a5225f5e5e6" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_d0545c81-c01a-548a-8238-9a92258a0241">
+    <cim:IdentifiedObject.name>S2.01.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_d5b479e0-a8ac-5e9c-a37d-eeda96047e6f" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_d5254054-8725-58a2-9bbe-879daf8b9f32">
+    <cim:IdentifiedObject.name>S1.02.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_4f0804ae-f313-52c6-87b7-809caef11fc5" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_db6ee8eb-c304-53f0-bab3-4a01c02ca150">
+    <cim:IdentifiedObject.name>S1.02.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_410b7a9a-78cf-567f-a10b-e50997fb6aae" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_e31e80c8-ba2b-5a5f-ac23-678edda43b6b">
+    <cim:IdentifiedObject.name>ZS.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_ab583738-2e2a-5801-ae9f-8ddafa21d753" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_e3aa319c-72a0-5365-8458-8f8bd879ccae">
+    <cim:IdentifiedObject.name>S1.06.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_55637961-2783-5d13-b12e-c37bf606f0cf" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_e418bace-4e20-5a0c-9783-ee9b3e57920f">
+    <cim:IdentifiedObject.name>S2.02.LV.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_8ebdd88f-698a-558d-9720-0faa6943b9fa" />
+  </cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:ID="_fa82b3b9-dbee-5f58-ab96-461340896ae5">
+    <cim:IdentifiedObject.name>S1.03.cn</cim:IdentifiedObject.name>
+    <cim:ConnectivityNode.ConnectivityNodeContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+    <cim:ConnectivityNode.TopologicalNode rdf:resource="#_b4b25097-4bac-570b-836c-db4f17c3e7c0" />
+  </cim:ConnectivityNode>
+  <cim:EnergyConsumer rdf:ID="_0a7d8067-b8ba-5299-ae69-42102fa4ae3d">
+    <cim:EnergyConsumer.p>12000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>3944.2092621463585</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S1.05.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_ac1428bf-0d48-5009-96cb-b3af1456f9c8" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_0afaa84f-4985-5983-91f8-6746a2cfdd3b">
+    <cim:EnergyConsumer.p>18000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>5916.313893219538</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S1.03.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_239373bc-6eea-5af8-ac93-c71f8c79704e">
+    <cim:EnergyConsumer.p>15000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>4930.261577682948</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer B05.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_3eb02851-6b14-5288-8aa7-38583dda9542">
+    <cim:EnergyConsumer.p>14000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>4601.577472504085</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S1.01.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_4ce68dc7-0932-537e-b8c4-dc32fb94f5b5">
+    <cim:EnergyConsumer.p>300000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>100000.0</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Load B02</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_9512b8d0-466a-5796-9123-e69be0832e1d">
+    <cim:EnergyConsumer.p>150000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>50000.0</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Load B04</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_99f4c610-5ff6-5b95-9d9f-f11f988b63e0">
+    <cim:EnergyConsumer.p>16000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>5258.945682861811</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S2.01.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_b4e6c353-e99a-551b-b95e-e236352b05fe">
+    <cim:EnergyConsumer.p>7000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>2300.7887362520423</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S1.04.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_bc11e998-0aa6-5357-bc57-f80c59fa9490">
+    <cim:EnergyConsumer.p>20000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>6573.682103577265</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S2.02.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_f8b4f914-3b36-5092-9c11-6f883702cb55">
+    <cim:EnergyConsumer.p>8000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>2629.4728414309056</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S1.06.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_a50055eb-c2e1-5621-b059-341263c25b29" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_f972af7b-d725-5ab2-8cb8-de35f0768392">
+    <cim:EnergyConsumer.p>6500.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>2136.4466836626107</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Customer S1.02.LV.C</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_59555cca-6f10-5154-ad68-c64b98d04d2c" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumerPhase rdf:ID="_251e23cf-99b0-52dd-8cf4-6b913b50bb26">
+    <cim:EnergyConsumerPhase.p>6500.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>2136.4466836626107</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S1.02.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_f972af7b-d725-5ab2-8cb8-de35f0768392" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_39e3eab6-6732-513d-a14a-97bf85bc99b0">
+    <cim:EnergyConsumerPhase.p>14000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>4601.577472504085</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S1.01.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_3eb02851-6b14-5288-8aa7-38583dda9542" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_7054cc03-3df8-5817-a464-95d79bc2c53a">
+    <cim:EnergyConsumerPhase.p>20000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>6573.682103577265</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S2.02.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_bc11e998-0aa6-5357-bc57-f80c59fa9490" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_7d927f41-0005-59f3-af73-009d6170ad2b">
+    <cim:EnergyConsumerPhase.p>12000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>3944.2092621463585</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S1.05.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_0a7d8067-b8ba-5299-ae69-42102fa4ae3d" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_8406fa21-633f-51ea-9ce1-8ef1dedc5e4b">
+    <cim:EnergyConsumerPhase.p>18000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>5916.313893219538</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S1.03.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_0afaa84f-4985-5983-91f8-6746a2cfdd3b" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_9479a23b-a36e-5a96-a506-15701c1e93ed">
+    <cim:EnergyConsumerPhase.p>7000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>2300.7887362520423</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S1.04.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_b4e6c353-e99a-551b-b95e-e236352b05fe" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_99102448-7e97-5596-9a79-6cbd8d0c2d62">
+    <cim:EnergyConsumerPhase.p>15000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>4930.261577682948</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer B05.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_239373bc-6eea-5af8-ac93-c71f8c79704e" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_c924260f-9aa6-5873-96c5-f839a6d182aa">
+    <cim:EnergyConsumerPhase.p>8000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>2629.4728414309056</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S1.06.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_f8b4f914-3b36-5092-9c11-6f883702cb55" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_f2781e8d-dc12-574c-948b-eb6bfcda2aa1">
+    <cim:EnergyConsumerPhase.p>16000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>5258.945682861811</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Customer S2.01.LV.C.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_99f4c610-5ff6-5b95-9d9f-f11f988b63e0" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergySource rdf:ID="_5b14c492-fea8-5123-8cd0-3c78cb02590e">
+    <cim:EnergySource.nominalVoltage>22000.0</cim:EnergySource.nominalVoltage>
+    <cim:EnergySource.r>1.5</cim:EnergySource.r>
+    <cim:EnergySource.r0>2.0</cim:EnergySource.r0>
+    <cim:EnergySource.voltageAngle>0.0</cim:EnergySource.voltageAngle>
+    <cim:EnergySource.voltageMagnitude>22660.0</cim:EnergySource.voltageMagnitude>
+    <cim:EnergySource.x>6.0</cim:EnergySource.x>
+    <cim:EnergySource.x0>8.0</cim:EnergySource.x0>
+    <cim:IdentifiedObject.name>Zone substation</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:EnergySource>
+  <cim:Feeder rdf:ID="_a0774c48-23cc-53f9-b236-3088b11a1867">
+    <cim:IdentifiedObject.name>feeder</cim:IdentifiedObject.name>
+    <cim:Feeder.NormalEnergizingSubstation rdf:resource="#_e23147a3-aed6-552f-a81c-ae93abf5397d" />
+  </cim:Feeder>
+  <cim:GeographicalRegion rdf:ID="_c0bafac0-8812-5f17-833d-c6c84c7d5270">
+    <cim:IdentifiedObject.name>region</cim:IdentifiedObject.name>
+  </cim:GeographicalRegion>
+  <cim:LinearShuntCompensator rdf:ID="_561597d6-7afe-52ba-a8de-fe105a6dd38f">
+    <cim:IdentifiedObject.name>Reactor S1.04</cim:IdentifiedObject.name>
+    <cim:LinearShuntCompensator.bPerSection>-9.297520661157023e-05</cim:LinearShuntCompensator.bPerSection>
+    <cim:LinearShuntCompensator.gPerSection>0.0</cim:LinearShuntCompensator.gPerSection>
+    <cim:ShuntCompensator.grounded>true</cim:ShuntCompensator.grounded>
+    <cim:ShuntCompensator.maximumSections>1</cim:ShuntCompensator.maximumSections>
+    <cim:ShuntCompensator.nomU>22000.0</cim:ShuntCompensator.nomU>
+    <cim:ShuntCompensator.normalSections>1</cim:ShuntCompensator.normalSections>
+    <cim:ShuntCompensator.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:ShuntCompensator.sections>1.0</cim:ShuntCompensator.sections>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:LinearShuntCompensator>
+  <cim:LoadResponseCharacteristic rdf:ID="_59555cca-6f10-5154-ad68-c64b98d04d2c">
+    <cim:IdentifiedObject.name>Constant impedance</cim:IdentifiedObject.name>
+    <cim:LoadResponseCharacteristic.exponentModel>false</cim:LoadResponseCharacteristic.exponentModel>
+    <cim:LoadResponseCharacteristic.pConstantCurrent>0.0</cim:LoadResponseCharacteristic.pConstantCurrent>
+    <cim:LoadResponseCharacteristic.pConstantImpedance>1.0</cim:LoadResponseCharacteristic.pConstantImpedance>
+    <cim:LoadResponseCharacteristic.pConstantPower>0.0</cim:LoadResponseCharacteristic.pConstantPower>
+    <cim:LoadResponseCharacteristic.qConstantCurrent>0.0</cim:LoadResponseCharacteristic.qConstantCurrent>
+    <cim:LoadResponseCharacteristic.qConstantImpedance>1.0</cim:LoadResponseCharacteristic.qConstantImpedance>
+    <cim:LoadResponseCharacteristic.qConstantPower>0.0</cim:LoadResponseCharacteristic.qConstantPower>
+  </cim:LoadResponseCharacteristic>
+  <cim:LoadResponseCharacteristic rdf:ID="_a50055eb-c2e1-5621-b059-341263c25b29">
+    <cim:IdentifiedObject.name>constant-power</cim:IdentifiedObject.name>
+    <cim:LoadResponseCharacteristic.exponentModel>false</cim:LoadResponseCharacteristic.exponentModel>
+    <cim:LoadResponseCharacteristic.pConstantCurrent>0.0</cim:LoadResponseCharacteristic.pConstantCurrent>
+    <cim:LoadResponseCharacteristic.pConstantImpedance>0.0</cim:LoadResponseCharacteristic.pConstantImpedance>
+    <cim:LoadResponseCharacteristic.pConstantPower>1.0</cim:LoadResponseCharacteristic.pConstantPower>
+    <cim:LoadResponseCharacteristic.qConstantCurrent>0.0</cim:LoadResponseCharacteristic.qConstantCurrent>
+    <cim:LoadResponseCharacteristic.qConstantImpedance>0.0</cim:LoadResponseCharacteristic.qConstantImpedance>
+    <cim:LoadResponseCharacteristic.qConstantPower>1.0</cim:LoadResponseCharacteristic.qConstantPower>
+  </cim:LoadResponseCharacteristic>
+  <cim:LoadResponseCharacteristic rdf:ID="_ac1428bf-0d48-5009-96cb-b3af1456f9c8">
+    <cim:IdentifiedObject.name>Constant current</cim:IdentifiedObject.name>
+    <cim:LoadResponseCharacteristic.exponentModel>false</cim:LoadResponseCharacteristic.exponentModel>
+    <cim:LoadResponseCharacteristic.pConstantCurrent>1.0</cim:LoadResponseCharacteristic.pConstantCurrent>
+    <cim:LoadResponseCharacteristic.pConstantImpedance>0.0</cim:LoadResponseCharacteristic.pConstantImpedance>
+    <cim:LoadResponseCharacteristic.pConstantPower>0.0</cim:LoadResponseCharacteristic.pConstantPower>
+    <cim:LoadResponseCharacteristic.qConstantCurrent>1.0</cim:LoadResponseCharacteristic.qConstantCurrent>
+    <cim:LoadResponseCharacteristic.qConstantImpedance>0.0</cim:LoadResponseCharacteristic.qConstantImpedance>
+    <cim:LoadResponseCharacteristic.qConstantPower>0.0</cim:LoadResponseCharacteristic.qConstantPower>
+  </cim:LoadResponseCharacteristic>
+  <cim:PerLengthPhaseImpedance rdf:ID="_05c8cbb2-8620-5d34-b2a2-1aa25855d23f">
+    <cim:IdentifiedObject.name>LV service 2x25 Kron-reduced</cim:IdentifiedObject.name>
+    <cim:PerLengthPhaseImpedance.conductorCount>1</cim:PerLengthPhaseImpedance.conductorCount>
+  </cim:PerLengthPhaseImpedance>
+  <cim:PerLengthPhaseImpedance rdf:ID="_e153874f-eda3-5517-b1ea-68f597809110">
+    <cim:IdentifiedObject.name>SWER 3/4/2.5 ACSR earth return</cim:IdentifiedObject.name>
+    <cim:PerLengthPhaseImpedance.conductorCount>1</cim:PerLengthPhaseImpedance.conductorCount>
+  </cim:PerLengthPhaseImpedance>
+  <cim:PerLengthSequenceImpedance rdf:ID="_873a5cfe-4c78-5318-af8d-d08746efdda2">
+    <cim:IdentifiedObject.name>OH 22kV 7/4.50 AAC</cim:IdentifiedObject.name>
+    <cim:PerLengthSequenceImpedance.b0ch>1.4e-09</cim:PerLengthSequenceImpedance.b0ch>
+    <cim:PerLengthSequenceImpedance.bch>3.1e-09</cim:PerLengthSequenceImpedance.bch>
+    <cim:PerLengthSequenceImpedance.g0ch>0.0</cim:PerLengthSequenceImpedance.g0ch>
+    <cim:PerLengthSequenceImpedance.gch>0.0</cim:PerLengthSequenceImpedance.gch>
+    <cim:PerLengthSequenceImpedance.r>0.00025</cim:PerLengthSequenceImpedance.r>
+    <cim:PerLengthSequenceImpedance.r0>0.00043</cim:PerLengthSequenceImpedance.r0>
+    <cim:PerLengthSequenceImpedance.x>0.00036</cim:PerLengthSequenceImpedance.x>
+    <cim:PerLengthSequenceImpedance.x0>0.00152</cim:PerLengthSequenceImpedance.x0>
+  </cim:PerLengthSequenceImpedance>
+  <cim:PhaseImpedanceData rdf:ID="_gen0">
+    <cim:PhaseImpedanceData.b>0.0</cim:PhaseImpedanceData.b>
+    <cim:PhaseImpedanceData.column>1</cim:PhaseImpedanceData.column>
+    <cim:PhaseImpedanceData.g>0.0</cim:PhaseImpedanceData.g>
+    <cim:PhaseImpedanceData.r>0.0012</cim:PhaseImpedanceData.r>
+    <cim:PhaseImpedanceData.row>1</cim:PhaseImpedanceData.row>
+    <cim:PhaseImpedanceData.x>0.00016</cim:PhaseImpedanceData.x>
+    <cim:PhaseImpedanceData.PhaseImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+  </cim:PhaseImpedanceData>
+  <cim:PhaseImpedanceData rdf:ID="_gen1">
+    <cim:PhaseImpedanceData.b>2.1100000000000004e-09</cim:PhaseImpedanceData.b>
+    <cim:PhaseImpedanceData.column>1</cim:PhaseImpedanceData.column>
+    <cim:PhaseImpedanceData.g>0.0</cim:PhaseImpedanceData.g>
+    <cim:PhaseImpedanceData.r>0.0014490000000000002</cim:PhaseImpedanceData.r>
+    <cim:PhaseImpedanceData.row>1</cim:PhaseImpedanceData.row>
+    <cim:PhaseImpedanceData.x>0.0007830000000000001</cim:PhaseImpedanceData.x>
+    <cim:PhaseImpedanceData.PhaseImpedance rdf:resource="#_e153874f-eda3-5517-b1ea-68f597809110" />
+  </cim:PhaseImpedanceData>
+  <cim:PowerTransformer rdf:ID="_0a073f76-d9d8-530d-b774-e5d105e8f0a3">
+    <cim:IdentifiedObject.name>S2.02 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_0b07fed3-9de5-5f0f-9a72-b130ea76dc34">
+    <cim:IdentifiedObject.name>S1.01 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_3c06f629-ba9a-56e3-9524-fda9e6d8729e">
+    <cim:IdentifiedObject.name>S1.03 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_47133ca2-2786-5ecb-b0dd-b325db620269">
+    <cim:IdentifiedObject.name>ISO2</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_7643b133-acc2-5564-bc45-97879dd70c41">
+    <cim:IdentifiedObject.name>ISO1</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_7d0a16de-a3bf-5345-b1ad-2890bbf685a5">
+    <cim:IdentifiedObject.name>S1.02 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_7fe1a242-468b-584a-bd7f-2ab6153d6318">
+    <cim:IdentifiedObject.name>B05 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_adaf0b17-ee66-594b-bdb1-f5d74d348773">
+    <cim:IdentifiedObject.name>S2.01 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_b840d437-1cce-506e-a72c-26ecce36bd3f">
+    <cim:IdentifiedObject.name>S1.05 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_cbe74553-f077-5fcf-8349-f90002bd072e">
+    <cim:IdentifiedObject.name>S1.06 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformer rdf:ID="_d813de6f-b3ee-54ae-904d-ca89202dc845">
+    <cim:IdentifiedObject.name>S1.04 lvtx</cim:IdentifiedObject.name>
+    <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
+  </cim:PowerTransformer>
+  <cim:PowerTransformerEnd rdf:ID="_0a18cfa6-233b-5a3f-b28b-7a08c8da3ef1">
+    <cim:IdentifiedObject.name>S1.06 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>204.07231833619946</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>612.2169550085983</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_cbe74553-f077-5fcf-8349-f90002bd072e" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_aba924cf-e316-5c6c-80b1-ee0efc2e8b3e" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_1207e1f9-2861-5697-8c6c-cfe220a45281">
+    <cim:IdentifiedObject.name>B05 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7fe1a242-468b-584a-bd7f-2ab6153d6318" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_9aeef78d-2088-5c95-ab9b-81992fc6ab39" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_2003924f-3d3d-5645-a043-1c8fd05436f3">
+    <cim:IdentifiedObject.name>S2.01 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_adaf0b17-ee66-594b-bdb1-f5d74d348773" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_2af2bfc9-65b2-5aad-8c01-00ff1bfe9aa8" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_30237752-cedc-5774-9260-b637ea982ced">
+    <cim:IdentifiedObject.name>ISO2.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>100000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_47133ca2-2786-5ecb-b0dd-b325db620269" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_f0ae5505-0c57-55b7-bfcd-505ba6952a33" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_4c4d9513-8dce-5526-9860-a695cd95c8f4">
+    <cim:IdentifiedObject.name>ISO1.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>200000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7643b133-acc2-5564-bc45-97879dd70c41" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_f01bd344-b8e9-5157-8c16-429ef23a5ff6" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_6b07b5ed-6ea0-5c24-96d1-7ee765d1e2e9">
+    <cim:IdentifiedObject.name>S1.01 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_0b07fed3-9de5-5f0f-9a72-b130ea76dc34" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_da35e88b-d686-5c5b-9552-e929cbc1c480" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_75078ba1-e998-5c8a-9bc5-232de4337a52">
+    <cim:IdentifiedObject.name>S1.06 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_cbe74553-f077-5fcf-8349-f90002bd072e" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_1b60b7d3-b28f-5bbc-9aed-efecd2332145" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_8113f69e-64fa-5116-a232-1c994f9ccdd2">
+    <cim:IdentifiedObject.name>S1.01 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_0b07fed3-9de5-5f0f-9a72-b130ea76dc34" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_0ceaa7bc-e3d5-5d74-a0c6-5625f1c79f42" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_861e2199-8ceb-5038-a141-c66dca27e096">
+    <cim:IdentifiedObject.name>ISO2.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>61.221695500859816</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>100000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>22000.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>183.66508650257944</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_47133ca2-2786-5ecb-b0dd-b325db620269" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_c6096123-7815-5aae-a577-a78a61cb0a55" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_8a7af828-aee4-5186-9b5e-ea0c3b34446e">
+    <cim:IdentifiedObject.name>S2.02 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_0a073f76-d9d8-530d-b774-e5d105e8f0a3" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_ae65f353-cc5b-5a1e-b60f-4834f295f93c" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_8f48fdca-eea7-55db-9bf4-7e7b63585b5f">
+    <cim:IdentifiedObject.name>ISO1.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>30.610847750429908</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>200000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>22000.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>91.83254325128972</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7643b133-acc2-5564-bc45-97879dd70c41" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_49e4e2f6-c208-5a67-bd7e-087cf53c46f7" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_905e81d3-c032-519c-99e0-e4d30b09346e">
+    <cim:IdentifiedObject.name>S1.02 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7d0a16de-a3bf-5345-b1ad-2890bbf685a5" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_ab26bb39-b232-5c1a-b04f-e8c36292adae" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_9450ceb7-e5fe-54c2-9b0d-9f2aabc794ef">
+    <cim:IdentifiedObject.name>S1.05 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_b840d437-1cce-506e-a72c-26ecce36bd3f" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_94137a0b-7bec-5aa9-a4fe-f1712ee9d0dc" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_9edf7d4a-ce7b-5201-95af-918377bf0487">
+    <cim:IdentifiedObject.name>S1.02 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>204.07231833619946</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>612.2169550085983</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7d0a16de-a3bf-5345-b1ad-2890bbf685a5" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_0af85c92-41a5-5c44-8ddb-d250a4f6fa06" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_a142196d-2274-50d1-a31a-67127a9a03ee">
+    <cim:IdentifiedObject.name>S1.04 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_d813de6f-b3ee-54ae-904d-ca89202dc845" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_0368697e-f918-5dea-bb1e-34776aae0632" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_a6833b29-ab5f-52ee-bd91-47b75002fe05">
+    <cim:IdentifiedObject.name>S2.01 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_adaf0b17-ee66-594b-bdb1-f5d74d348773" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_f101585a-801b-5346-842c-c1efb095f74e" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_baa954e5-3e80-503e-ae82-683435bdf5f0">
+    <cim:IdentifiedObject.name>S1.05 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_b840d437-1cce-506e-a72c-26ecce36bd3f" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_72c6832e-4a72-503e-bf9a-17107188d691" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_c89afcd3-445b-57d3-b310-88931c1a9fe0">
+    <cim:IdentifiedObject.name>S2.02 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_0a073f76-d9d8-530d-b774-e5d105e8f0a3" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_3a360ffa-7308-5d07-aead-d8b3b1515f8c" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_e1274e99-8106-5ae1-820f-4f5f59db6be0">
+    <cim:IdentifiedObject.name>S1.04 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>204.07231833619946</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>612.2169550085983</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_d813de6f-b3ee-54ae-904d-ca89202dc845" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_fe48ad58-568a-544c-b0ce-938c7f939b9b" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_e9c46a61-2756-5dd9-8eb0-8a6d74536612">
+    <cim:IdentifiedObject.name>B05 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7fe1a242-468b-584a-bd7f-2ab6153d6318" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_5217a0f1-cbb7-57dc-83a7-283de167be45" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_f0d94741-80d0-559f-9c3c-48b90405b7b6">
+    <cim:IdentifiedObject.name>S1.03 lvtx.e1</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_3c06f629-ba9a-56e3-9524-fda9e6d8729e" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_a78bcc83-2f85-54a8-b150-d00466af6840" />
+  </cim:PowerTransformerEnd>
+  <cim:PowerTransformerEnd rdf:ID="_f7f9c272-67b0-5e04-b370-384dade9202e">
+    <cim:IdentifiedObject.name>S1.03 lvtx.e2</cim:IdentifiedObject.name>
+    <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
+    <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
+    <cim:PowerTransformerEnd.r>0.0</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
+    <cim:PowerTransformerEnd.ratedU>250.0</cim:PowerTransformerEnd.ratedU>
+    <cim:PowerTransformerEnd.x>0.0</cim:PowerTransformerEnd.x>
+    <cim:TransformerEnd.endNumber>2</cim:TransformerEnd.endNumber>
+    <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
+    <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_3c06f629-ba9a-56e3-9524-fda9e6d8729e" />
+    <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:TransformerEnd.Terminal rdf:resource="#_20ca90c0-3ee3-503a-ac1c-ba60de1a84a2" />
+  </cim:PowerTransformerEnd>
+  <cim:RatioTapChanger rdf:ID="_8ac53fab-d7ed-572c-8bfb-7d2095237d2d">
+    <cim:IdentifiedObject.name>ISO1.tap</cim:IdentifiedObject.name>
+    <cim:RatioTapChanger.stepVoltageIncrement>2.5</cim:RatioTapChanger.stepVoltageIncrement>
+    <cim:TapChanger.controlEnabled>false</cim:TapChanger.controlEnabled>
+    <cim:TapChanger.highStep>4</cim:TapChanger.highStep>
+    <cim:TapChanger.lowStep>-2</cim:TapChanger.lowStep>
+    <cim:TapChanger.ltcFlag>false</cim:TapChanger.ltcFlag>
+    <cim:TapChanger.neutralStep>0</cim:TapChanger.neutralStep>
+    <cim:TapChanger.neutralU>12701.705922171768</cim:TapChanger.neutralU>
+    <cim:TapChanger.normalStep>2</cim:TapChanger.normalStep>
+    <cim:TapChanger.step>2.0</cim:TapChanger.step>
+    <cim:RatioTapChanger.TransformerEnd rdf:resource="#_4c4d9513-8dce-5526-9860-a695cd95c8f4" />
+  </cim:RatioTapChanger>
+  <cim:SubGeographicalRegion rdf:ID="_caa3e071-a749-5878-b24f-991b981de297">
+    <cim:IdentifiedObject.name>subregion</cim:IdentifiedObject.name>
+    <cim:SubGeographicalRegion.Region rdf:resource="#_c0bafac0-8812-5f17-833d-c6c84c7d5270" />
+  </cim:SubGeographicalRegion>
+  <cim:Substation rdf:ID="_e23147a3-aed6-552f-a81c-ae93abf5397d">
+    <cim:IdentifiedObject.name>substation</cim:IdentifiedObject.name>
+    <cim:Substation.Region rdf:resource="#_caa3e071-a749-5878-b24f-991b981de297" />
+  </cim:Substation>
+  <cim:Terminal rdf:ID="_0368697e-f918-5dea-bb1e-34776aae0632">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.04 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_d813de6f-b3ee-54ae-904d-ca89202dc845" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_a6d1b73e-114c-5b16-81ce-1819a1778a0d" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_210fa9bb-aab3-5dd1-a8d3-6f5f7e49f055" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_0af85c92-41a5-5c44-8ddb-d250a4f6fa06">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_7d0a16de-a3bf-5345-b1ad-2890bbf685a5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d5254054-8725-58a2-9bbe-879daf8b9f32" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_4f0804ae-f313-52c6-87b7-809caef11fc5" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_0ce2ed1c-7f6b-532f-8fea-e150141def0a">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01.LV-S1.01.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_e17e3882-fe83-51df-a55a-af734c5927d4" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_68ad2869-f307-5044-8282-5a1154ca11e0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_88221c86-567a-5aae-bc08-9121799f6cbe" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_0ceaa7bc-e3d5-5d74-a0c6-5625f1c79f42">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_0b07fed3-9de5-5f0f-9a72-b130ea76dc34" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_9d7b6210-41d0-5894-8c03-a1bd44d547f0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_a69f1819-f7da-51a3-b9d1-0b79e0dee7fc" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_0dcc9730-1d30-5f14-a715-9f87a3bcc6ac">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.00-S1.01.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b86e5511-8785-57b4-bb0e-9e67c2d41313" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_c3bd3bf5-4680-59da-9b01-71ba501a2bcc" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_564330ac-c744-52ab-830b-b8fd1bc0e383" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_0e3b52ff-715d-53d1-97b7-6be3401a95b5">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Load B02.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_4ce68dc7-0932-537e-b8c4-dc32fb94f5b5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_07e97aa3-d651-52ab-ba00-6c93ba4942d0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_03242025-f9fc-5b7f-855e-1a81e997d93b" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_0fdb64ef-191b-5f91-8b7c-1876f7c09c9d">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B05.LV-B05.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_c4f6f924-beca-5b66-957c-059fe0095cc5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_30b51d59-836d-58c0-9e28-689e468401f5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_cc8a2d12-cc16-5586-ac45-32ca4b283875" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_10216a7e-a0d8-5694-b452-510828cc1d6a">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.04.LV-S1.04.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_abaeacd9-473f-5b82-98f6-3cfb744e087b" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_8267a430-8cd0-5b74-bc5a-153787120e55" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_c95fdb7d-efbb-5900-aa2f-bc64618942f8" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_162504c3-5d53-51ba-9f6b-7a7d12432bb0">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Reactor S1.04.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_561597d6-7afe-52ba-a8de-fe105a6dd38f" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_c65fbf60-33d3-5d41-9cd7-7ae7cf7bd5c0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_85ff5ea3-140d-5703-8b88-2bba3ed1eefc" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_18dc6e3f-fcc8-5862-8f1d-c76fba75a67f">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Load B04.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_9512b8d0-466a-5796-9123-e69be0832e1d" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_6bf1157f-22e7-53ca-a601-6fcde88a7b29" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_7bfcf6c9-cce8-58c6-a540-8923505ce7ed" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_1b60b7d3-b28f-5bbc-9aed-efecd2332145">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.06 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_cbe74553-f077-5fcf-8349-f90002bd072e" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_97adf2c0-84e0-575f-aa7e-446facf0e3c5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_1b6e6048-134b-57e7-9e4d-3d00a7472ecd" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_1fc91f37-d181-594f-85c6-98a5e96875cb">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B02-B05.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_cde91826-a584-57e4-8873-44263b86ba38" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_07e97aa3-d651-52ab-ba00-6c93ba4942d0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_03242025-f9fc-5b7f-855e-1a81e997d93b" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_20ca90c0-3ee3-503a-ac1c-ba60de1a84a2">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_3c06f629-ba9a-56e3-9524-fda9e6d8729e" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_910955be-0137-52d7-b559-1e9c87f6a695" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_9497e4e8-7adc-5553-9b78-d4e707d32f16" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_22a67d10-fded-54c1-a80b-ecb6cd205e38">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01-S1.02.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_8fdf6f4c-2e49-59a7-b80f-2321ac44194f" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d5254054-8725-58a2-9bbe-879daf8b9f32" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_4f0804ae-f313-52c6-87b7-809caef11fc5" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_23bda22e-6527-5c06-93be-8e5b91749cbe">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05.LV-S1.05.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_2531d10f-6717-53e7-9cd9-591bdcd6fec5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_96eeff57-bdd8-517f-b474-21457c361cb0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_e3566ced-64f9-58f5-8b14-767dc6c831c5" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_247d13c3-260f-5721-a07a-a410ddb92cff">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02-S1.03.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_97800a9a-b6db-5c43-af40-198b8af982e1" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d5254054-8725-58a2-9bbe-879daf8b9f32" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_4f0804ae-f313-52c6-87b7-809caef11fc5" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_2af2bfc9-65b2-5aad-8c01-00ff1bfe9aa8">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_adaf0b17-ee66-594b-bdb1-f5d74d348773" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_27975567-8257-509c-9738-4e90a61059c2" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_3b746b45-d266-5e67-bffa-9f612abc4731" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_2b81d95b-f3d8-591f-8593-4bda4e7502a5">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S1.04.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b4e6c353-e99a-551b-b95e-e236352b05fe" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_8267a430-8cd0-5b74-bc5a-153787120e55" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_c95fdb7d-efbb-5900-aa2f-bc64618942f8" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_2e92f279-f738-594f-8f66-1a86ece7d82d">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.00-S2.01.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_8f346b7b-473c-5097-bbce-d64c1561f05a" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d0545c81-c01a-548a-8238-9a92258a0241" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_d5b479e0-a8ac-5e9c-a37d-eeda96047e6f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_2fb62d10-e3bc-5494-8f66-7f14bd738978">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03-S1.04.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_71e9b109-dfa2-5c7a-a367-6956e29a71e3" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_fa82b3b9-dbee-5f58-ab96-461340896ae5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_b4b25097-4bac-570b-836c-db4f17c3e7c0" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_30ca5097-f96e-5671-b82b-daf1c9b16538">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B03-B04.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_e460e4ba-e992-58af-a40b-a658b527dfd6" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_6bf1157f-22e7-53ca-a601-6fcde88a7b29" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_7bfcf6c9-cce8-58c6-a540-8923505ce7ed" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_383f1284-9df9-5d45-9ae2-00d8132d887c">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B01-B02.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_fcd0fe40-28a5-5de8-bb07-a4df4e330266" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_024ac418-31b1-57b7-8906-5ab15f906bc6" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_50efc9a5-d712-549f-bdd6-7cc366d0190f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_3843f342-5c31-522a-b423-8d60f4fb446d">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S1.06.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_f8b4f914-3b36-5092-9c11-6f883702cb55" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_57ed0de1-8df7-5b52-8b51-84be28d5acdb" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_daea8b51-ee8b-5067-bc1b-e2184492050f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_3a360ffa-7308-5d07-aead-d8b3b1515f8c">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.02 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_0a073f76-d9d8-530d-b774-e5d105e8f0a3" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_74921327-b45a-5905-807e-ac2b33e3e5c8" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_18eaeaea-f5d4-52ed-a3c8-334127876547" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_49e4e2f6-c208-5a67-bd7e-087cf53c46f7">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>ISO1.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.BC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_7643b133-acc2-5564-bc45-97879dd70c41" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_8e26b82e-7670-5491-bcb9-76370a81a39d" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_ec8932b6-d3c2-5c21-bb7e-4f38ff60e4f3" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_4d9f72b6-da28-588e-b67a-f57ce4e03f1a">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B02-B03.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_2ad33b92-cb6c-5b8a-9b5b-48487dc00c47" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_8e26b82e-7670-5491-bcb9-76370a81a39d" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_ec8932b6-d3c2-5c21-bb7e-4f38ff60e4f3" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_5217a0f1-cbb7-57dc-83a7-283de167be45">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B05 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_7fe1a242-468b-584a-bd7f-2ab6153d6318" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_17dfdb5d-62b3-5249-aacf-300a80e05e67" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_9222aff9-27d6-5c31-a5bb-75501a5ac781" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_58550c5c-5406-56ca-88f3-54c96e104d23">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01.LV-S2.01.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_ab799b1c-fe05-5057-930d-74d9df5ce193" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_27975567-8257-509c-9738-4e90a61059c2" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_3b746b45-d266-5e67-bffa-9f612abc4731" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_5e21c6a6-b1b1-55c9-b16d-14ffb1d5ab76">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.04.LV-S1.04.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_abaeacd9-473f-5b82-98f6-3cfb744e087b" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_a6d1b73e-114c-5b16-81ce-1819a1778a0d" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_210fa9bb-aab3-5dd1-a8d3-6f5f7e49f055" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_5ea3d7c9-32d1-5edb-8d71-e98e9433db52">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03.LV-S1.03.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_573caff3-2418-55ec-bdcd-4433edf44791" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_910955be-0137-52d7-b559-1e9c87f6a695" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_9497e4e8-7adc-5553-9b78-d4e707d32f16" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_5f261b06-a037-5042-9593-29b7f238a631">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S1.03.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_0afaa84f-4985-5983-91f8-6746a2cfdd3b" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_88f63149-a635-5e8e-887e-12fdbc9373e8" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_40d830e4-910d-54a2-82f2-8f9e8fad7961" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_61193f9e-5619-5266-a5bb-9fad575eb2fb">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.06.LV-S1.06.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_2564381b-9aaf-5815-8813-e7a8f487b59b" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_97adf2c0-84e0-575f-aa7e-446facf0e3c5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_1b6e6048-134b-57e7-9e4d-3d00a7472ecd" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_69d3cad7-b593-5388-81d0-981f58578cd4">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Zone substation.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_5b14c492-fea8-5123-8cd0-3c78cb02590e" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_e31e80c8-ba2b-5a5f-ac23-678edda43b6b" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_ab583738-2e2a-5801-ae9f-8ddafa21d753" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_69eb3e7f-6157-52f9-9141-a01d2c8a326f">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S2.02.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_bc11e998-0aa6-5357-bc57-f80c59fa9490" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_5f9fec56-29c2-5cd0-ad9e-8194d4b16ce0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_f1748a4c-8e8f-52a8-900b-c297ba841c46" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_6c94c574-2e9a-554f-9476-877ef230157d">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B02-B05.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_cde91826-a584-57e4-8873-44263b86ba38" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_0789fa79-f4a2-5846-8e19-3a30b3d326b2" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_bafdf93e-5a37-5247-8096-81fdf6286909" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_6f32fd14-83c4-52e4-914e-d1d611493b75">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03.LV-S1.03.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_573caff3-2418-55ec-bdcd-4433edf44791" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_88f63149-a635-5e8e-887e-12fdbc9373e8" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_40d830e4-910d-54a2-82f2-8f9e8fad7961" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_7054d44b-569d-53af-81f9-e32e2610a00d">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer B05.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_239373bc-6eea-5af8-ac93-c71f8c79704e" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_30b51d59-836d-58c0-9e28-689e468401f5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_cc8a2d12-cc16-5586-ac45-32ca4b283875" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_72c6832e-4a72-503e-bf9a-17107188d691">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b840d437-1cce-506e-a72c-26ecce36bd3f" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_46fe6633-9b84-50de-ae70-8ab26ebe6442" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_eef59715-c326-59d5-a47c-dde1d4135b39" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_748b53ea-2a12-5995-9ae1-613906fdb16b">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B01-B02.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_fcd0fe40-28a5-5de8-bb07-a4df4e330266" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_07e97aa3-d651-52ab-ba00-6c93ba4942d0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_03242025-f9fc-5b7f-855e-1a81e997d93b" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_7d110d7c-14ae-52a4-b4d8-97bfa00b917b">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>ZS-B01.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_149eccb1-e019-52a3-b6a2-39a945a960ac" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_e31e80c8-ba2b-5a5f-ac23-678edda43b6b" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_ab583738-2e2a-5801-ae9f-8ddafa21d753" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_7e3c10cd-b201-5b06-ae1c-b6c7d4b7ffc8">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01-S2.02.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b4434389-d02e-52ce-a17d-980239b86bf6" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d0545c81-c01a-548a-8238-9a92258a0241" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_d5b479e0-a8ac-5e9c-a37d-eeda96047e6f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_8d7b1305-6441-5219-8bf1-80d4cb5c21b7">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.02.LV-S2.02.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_9d4e8ba7-9c44-5b34-97c4-335f83bb2834" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_5f9fec56-29c2-5cd0-ad9e-8194d4b16ce0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_f1748a4c-8e8f-52a8-900b-c297ba841c46" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_8eef6e4d-5fa1-56cb-b136-d0ba6f5f6dda">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B02-B03.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_2ad33b92-cb6c-5b8a-9b5b-48487dc00c47" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_07e97aa3-d651-52ab-ba00-6c93ba4942d0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_03242025-f9fc-5b7f-855e-1a81e997d93b" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_90567eba-5b5c-5584-a847-d93657ebd082">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S2.01.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_99f4c610-5ff6-5b95-9d9f-f11f988b63e0" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_cd574330-1cf4-5871-b879-7dfae5f899d2" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_3773df98-0881-5a44-9fad-3a5225f5e5e6" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_94137a0b-7bec-5aa9-a4fe-f1712ee9d0dc">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b840d437-1cce-506e-a72c-26ecce36bd3f" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_a3c83e9b-61cf-5141-a73c-60fc00b21428" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_bfadfe46-22e7-528e-a3e6-47c5616d1968" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_94dc5422-5f89-5700-a927-b06235e15e92">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01.LV-S1.01.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_e17e3882-fe83-51df-a55a-af734c5927d4" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_27fc4514-9894-5924-be4e-152aca8c82cc" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_c932e518-bee5-5949-b6ff-f2ab468ddb62" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_95cb8fa8-7600-5a1e-a0c5-1ab38d67efc4">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02-S1.05.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_a254f347-4ff7-5e1d-833e-1aa6035724a0" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_a3c83e9b-61cf-5141-a73c-60fc00b21428" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_bfadfe46-22e7-528e-a3e6-47c5616d1968" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_967fd585-ecfb-58ee-a807-7cf71f67d03b">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02.LV-S1.02.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_490dc09a-ea50-5a65-ad96-a3264ff38de3" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_897cfb90-31d2-5497-83f1-7131bf1941ed" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_a645f7e5-72b4-5d1b-a39a-2b64ae77f558" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_97c43788-46f1-5b5a-ae96-3d4ed6eec1e5">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.00-S1.01.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b86e5511-8785-57b4-bb0e-9e67c2d41313" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_9d7b6210-41d0-5894-8c03-a1bd44d547f0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_a69f1819-f7da-51a3-b9d1-0b79e0dee7fc" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_991305b7-d065-566e-82c2-1a6cd246a5a7">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>ZS-B01.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_149eccb1-e019-52a3-b6a2-39a945a960ac" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_024ac418-31b1-57b7-8906-5ab15f906bc6" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_50efc9a5-d712-549f-bdd6-7cc366d0190f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_9aeef78d-2088-5c95-ab9b-81992fc6ab39">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B05 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_7fe1a242-468b-584a-bd7f-2ab6153d6318" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_0789fa79-f4a2-5846-8e19-3a30b3d326b2" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_bafdf93e-5a37-5247-8096-81fdf6286909" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_a64ac36f-775c-586d-a7a5-213773958539">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S1.02.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_f972af7b-d725-5ab2-8cb8-de35f0768392" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_897cfb90-31d2-5497-83f1-7131bf1941ed" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_a645f7e5-72b4-5d1b-a39a-2b64ae77f558" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_a6fa2b2d-f9bd-53fe-b6ab-b966f884612d">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01-S2.02.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_b4434389-d02e-52ce-a17d-980239b86bf6" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_74921327-b45a-5905-807e-ac2b33e3e5c8" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_18eaeaea-f5d4-52ed-a3c8-334127876547" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_a78bcc83-2f85-54a8-b150-d00466af6840">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_3c06f629-ba9a-56e3-9524-fda9e6d8729e" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_fa82b3b9-dbee-5f58-ab96-461340896ae5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_b4b25097-4bac-570b-836c-db4f17c3e7c0" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_a925c383-4875-5b13-b9ff-3bdb8a12bde0">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.02.LV-S2.02.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_9d4e8ba7-9c44-5b34-97c4-335f83bb2834" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_e418bace-4e20-5a0c-9783-ee9b3e57920f" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_8ebdd88f-698a-558d-9720-0faa6943b9fa" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_ab26bb39-b232-5c1a-b04f-e8c36292adae">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_7d0a16de-a3bf-5345-b1ad-2890bbf685a5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_db6ee8eb-c304-53f0-bab3-4a01c02ca150" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_410b7a9a-78cf-567f-a10b-e50997fb6aae" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_aba924cf-e316-5c6c-80b1-ee0efc2e8b3e">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.06 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_cbe74553-f077-5fcf-8349-f90002bd072e" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_e3aa319c-72a0-5365-8458-8f8bd879ccae" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_55637961-2783-5d13-b12e-c37bf606f0cf" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_acc01a9c-6916-5421-8f50-100903af530c">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.03-S1.04.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_71e9b109-dfa2-5c7a-a367-6956e29a71e3" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_c65fbf60-33d3-5d41-9cd7-7ae7cf7bd5c0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_85ff5ea3-140d-5703-8b88-2bba3ed1eefc" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_ae65f353-cc5b-5a1e-b60f-4834f295f93c">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.02 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_0a073f76-d9d8-530d-b774-e5d105e8f0a3" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_e418bace-4e20-5a0c-9783-ee9b3e57920f" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_8ebdd88f-698a-558d-9720-0faa6943b9fa" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_afb5f2c3-6e72-5ebc-838d-94f4406402fd">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01-S1.02.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_8fdf6f4c-2e49-59a7-b80f-2321ac44194f" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_9d7b6210-41d0-5894-8c03-a1bd44d547f0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_a69f1819-f7da-51a3-b9d1-0b79e0dee7fc" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_b55ac688-d00d-5d34-a6bf-4f2255848b56">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05-S1.06.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_62f6cfb8-9747-53be-afb3-2c2111ac92b9" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_e3aa319c-72a0-5365-8458-8f8bd879ccae" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_55637961-2783-5d13-b12e-c37bf606f0cf" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_c6096123-7815-5aae-a577-a78a61cb0a55">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>ISO2.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.AB" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_47133ca2-2786-5ecb-b0dd-b325db620269" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_6bf1157f-22e7-53ca-a601-6fcde88a7b29" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_7bfcf6c9-cce8-58c6-a540-8923505ce7ed" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_cc0434b0-b7cf-5161-8cf2-32968b847b02">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B03-B04.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_e460e4ba-e992-58af-a40b-a658b527dfd6" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_8e26b82e-7670-5491-bcb9-76370a81a39d" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_ec8932b6-d3c2-5c21-bb7e-4f38ff60e4f3" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_ccaa3109-dff2-55d0-9f23-45cad2fbb1d5">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S1.05.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_0a7d8067-b8ba-5299-ae69-42102fa4ae3d" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_96eeff57-bdd8-517f-b474-21457c361cb0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_e3566ced-64f9-58f5-8b14-767dc6c831c5" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_cdb1ea46-4930-5977-9c0d-70f85e33ce7e">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05-S1.06.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_62f6cfb8-9747-53be-afb3-2c2111ac92b9" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_a3c83e9b-61cf-5141-a73c-60fc00b21428" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_bfadfe46-22e7-528e-a3e6-47c5616d1968" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_d180d8a2-0780-5fc3-bee9-b1f530368107">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.05.LV-S1.05.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_2531d10f-6717-53e7-9cd9-591bdcd6fec5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_46fe6633-9b84-50de-ae70-8ab26ebe6442" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_eef59715-c326-59d5-a47c-dde1d4135b39" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_d37ed0e7-4341-5e78-a406-8a4e9f34a4d5">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01.LV-S2.01.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_ab799b1c-fe05-5057-930d-74d9df5ce193" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_cd574330-1cf4-5871-b879-7dfae5f899d2" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_3773df98-0881-5a44-9fad-3a5225f5e5e6" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_d3d96b80-3495-5519-b176-6e698159862d">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>B05.LV-B05.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_c4f6f924-beca-5b66-957c-059fe0095cc5" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_17dfdb5d-62b3-5249-aacf-300a80e05e67" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_9222aff9-27d6-5c31-a5bb-75501a5ac781" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_d41ee924-9f51-5f88-91d8-9de59496298a">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.06.LV-S1.06.LV.C.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_2564381b-9aaf-5815-8813-e7a8f487b59b" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_57ed0de1-8df7-5b52-8b51-84be28d5acdb" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_daea8b51-ee8b-5067-bc1b-e2184492050f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_da35e88b-d686-5c5b-9552-e929cbc1c480">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.01 lvtx.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_0b07fed3-9de5-5f0f-9a72-b130ea76dc34" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_68ad2869-f307-5044-8282-5a1154ca11e0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_88221c86-567a-5aae-bc08-9121799f6cbe" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_e3ff5caf-cf06-5b7e-916b-d8da32086beb">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02-S1.03.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_97800a9a-b6db-5c43-af40-198b8af982e1" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_fa82b3b9-dbee-5f58-ab96-461340896ae5" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_b4b25097-4bac-570b-836c-db4f17c3e7c0" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_e97e8f50-2bc4-511c-bfdd-ac88ebc8d5d0">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02.LV-S1.02.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_490dc09a-ea50-5a65-ad96-a3264ff38de3" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_db6ee8eb-c304-53f0-bab3-4a01c02ca150" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_410b7a9a-78cf-567f-a10b-e50997fb6aae" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_f01bd344-b8e9-5157-8c16-429ef23a5ff6">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>ISO1.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_7643b133-acc2-5564-bc45-97879dd70c41" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_c3bd3bf5-4680-59da-9b01-71ba501a2bcc" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_564330ac-c744-52ab-830b-b8fd1bc0e383" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_f0ae5505-0c57-55b7-bfcd-505ba6952a33">
+    <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>ISO2.t2</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_47133ca2-2786-5ecb-b0dd-b325db620269" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_b6f2b6f8-7a0b-50a9-bb0c-d732b338681e" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_63844b9a-94e2-51f5-aec3-d1b258852155" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_f101585a-801b-5346-842c-c1efb095f74e">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.01 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_adaf0b17-ee66-594b-bdb1-f5d74d348773" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d0545c81-c01a-548a-8238-9a92258a0241" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_d5b479e0-a8ac-5e9c-a37d-eeda96047e6f" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_fa449531-5b8e-5fcd-9e7d-0b1099e07995">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.02-S1.05.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_a254f347-4ff7-5e1d-833e-1aa6035724a0" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_d5254054-8725-58a2-9bbe-879daf8b9f32" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_4f0804ae-f313-52c6-87b7-809caef11fc5" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_fb8d0c97-0dd4-59c1-a480-1dd2b0e91ff3">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S2.00-S2.01.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_8f346b7b-473c-5097-bbce-d64c1561f05a" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_b6f2b6f8-7a0b-50a9-bb0c-d732b338681e" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_63844b9a-94e2-51f5-aec3-d1b258852155" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_fe48ad58-568a-544c-b0ce-938c7f939b9b">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>S1.04 lvtx.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_d813de6f-b3ee-54ae-904d-ca89202dc845" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_c65fbf60-33d3-5d41-9cd7-7ae7cf7bd5c0" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_85ff5ea3-140d-5703-8b88-2bba3ed1eefc" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_fee0ed37-528a-531e-bcd3-4d44773aa7a7">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Customer S1.01.LV.C.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.A" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_3eb02851-6b14-5288-8aa7-38583dda9542" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_27fc4514-9894-5924-be4e-152aca8c82cc" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_c932e518-bee5-5949-b6ff-f2ab468ddb62" />
+  </cim:Terminal>
+  <cim:TopologicalNode rdf:ID="_03242025-f9fc-5b7f-855e-1a81e997d93b">
+    <cim:IdentifiedObject.name>B02</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_18eaeaea-f5d4-52ed-a3c8-334127876547">
+    <cim:IdentifiedObject.name>S2.02</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_1b6e6048-134b-57e7-9e4d-3d00a7472ecd">
+    <cim:IdentifiedObject.name>S1.06.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_210fa9bb-aab3-5dd1-a8d3-6f5f7e49f055">
+    <cim:IdentifiedObject.name>S1.04.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_3773df98-0881-5a44-9fad-3a5225f5e5e6">
+    <cim:IdentifiedObject.name>S2.01.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_3b746b45-d266-5e67-bffa-9f612abc4731">
+    <cim:IdentifiedObject.name>S2.01.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_40d830e4-910d-54a2-82f2-8f9e8fad7961">
+    <cim:IdentifiedObject.name>S1.03.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_410b7a9a-78cf-567f-a10b-e50997fb6aae">
+    <cim:IdentifiedObject.name>S1.02.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_4f0804ae-f313-52c6-87b7-809caef11fc5">
+    <cim:IdentifiedObject.name>S1.02</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_50efc9a5-d712-549f-bdd6-7cc366d0190f">
+    <cim:IdentifiedObject.name>B01</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_55637961-2783-5d13-b12e-c37bf606f0cf">
+    <cim:IdentifiedObject.name>S1.06</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_564330ac-c744-52ab-830b-b8fd1bc0e383">
+    <cim:IdentifiedObject.name>S1.00</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_63844b9a-94e2-51f5-aec3-d1b258852155">
+    <cim:IdentifiedObject.name>S2.00</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_7bfcf6c9-cce8-58c6-a540-8923505ce7ed">
+    <cim:IdentifiedObject.name>B04</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_85ff5ea3-140d-5703-8b88-2bba3ed1eefc">
+    <cim:IdentifiedObject.name>S1.04</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_88221c86-567a-5aae-bc08-9121799f6cbe">
+    <cim:IdentifiedObject.name>S1.01.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_8ebdd88f-698a-558d-9720-0faa6943b9fa">
+    <cim:IdentifiedObject.name>S2.02.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_9222aff9-27d6-5c31-a5bb-75501a5ac781">
+    <cim:IdentifiedObject.name>B05.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_9497e4e8-7adc-5553-9b78-d4e707d32f16">
+    <cim:IdentifiedObject.name>S1.03.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_a645f7e5-72b4-5d1b-a39a-2b64ae77f558">
+    <cim:IdentifiedObject.name>S1.02.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_a69f1819-f7da-51a3-b9d1-0b79e0dee7fc">
+    <cim:IdentifiedObject.name>S1.01</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_ab583738-2e2a-5801-ae9f-8ddafa21d753">
+    <cim:IdentifiedObject.name>ZS</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_b4b25097-4bac-570b-836c-db4f17c3e7c0">
+    <cim:IdentifiedObject.name>S1.03</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_bafdf93e-5a37-5247-8096-81fdf6286909">
+    <cim:IdentifiedObject.name>B05</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_bfadfe46-22e7-528e-a3e6-47c5616d1968">
+    <cim:IdentifiedObject.name>S1.05</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_c932e518-bee5-5949-b6ff-f2ab468ddb62">
+    <cim:IdentifiedObject.name>S1.01.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_c95fdb7d-efbb-5900-aa2f-bc64618942f8">
+    <cim:IdentifiedObject.name>S1.04.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_cc8a2d12-cc16-5586-ac45-32ca4b283875">
+    <cim:IdentifiedObject.name>B05.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_d5b479e0-a8ac-5e9c-a37d-eeda96047e6f">
+    <cim:IdentifiedObject.name>S2.01</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_daea8b51-ee8b-5067-bc1b-e2184492050f">
+    <cim:IdentifiedObject.name>S1.06.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_e3566ced-64f9-58f5-8b14-767dc6c831c5">
+    <cim:IdentifiedObject.name>S1.05.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_ec8932b6-d3c2-5c21-bb7e-4f38ff60e4f3">
+    <cim:IdentifiedObject.name>B03</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_eef59715-c326-59d5-a47c-dde1d4135b39">
+    <cim:IdentifiedObject.name>S1.05.LV</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_f1748a4c-8e8f-52a8-900b-c297ba841c46">
+    <cim:IdentifiedObject.name>S2.02.LV.C</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+  </cim:TopologicalNode>
+  <cim:VoltageLevel rdf:ID="_a70d0d6e-e135-521a-a26f-44adeb2c5f3a">
+    <cim:IdentifiedObject.name>VL 22 kV</cim:IdentifiedObject.name>
+    <cim:VoltageLevel.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
+    <cim:VoltageLevel.Substation rdf:resource="#_e23147a3-aed6-552f-a81c-ae93abf5397d" />
+  </cim:VoltageLevel>
+  <cim:VoltageLevel rdf:ID="_e4bb7a5c-b028-59ff-b3be-3cd49c3168dc">
+    <cim:IdentifiedObject.name>VL 0.433 kV</cim:IdentifiedObject.name>
+    <cim:VoltageLevel.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
+    <cim:VoltageLevel.Substation rdf:resource="#_e23147a3-aed6-552f-a81c-ae93abf5397d" />
+  </cim:VoltageLevel>
+</rdf:RDF>

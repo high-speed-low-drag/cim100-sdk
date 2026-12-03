@@ -2,6 +2,6 @@
 
 from types import ModuleType
 
-from cim100_benchmarks.feeders import b1_balanced, b2_ieee13, b3_mvlv
+from cim100_benchmarks.feeders import b1_balanced, b2_ieee13, b3_mvlv, b4_swer
 
-FEEDERS: dict[str, ModuleType] = {m.ID: m for m in (b1_balanced, b2_ieee13, b3_mvlv)}
+FEEDERS: dict[str, ModuleType] = {m.ID: m for m in (b1_balanced, b2_ieee13, b3_mvlv, b4_swer)}

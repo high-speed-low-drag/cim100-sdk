@@ -24,7 +24,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L4 | pandapower translator + runner | done | see git log "L4:" |
 | L5 | Power Grid Model translator | in-progress (review pending) | d36b43d, see git log "L5:" |
 | L6 | B3 MV/LV unbalanced | done | see git log "L6:" |
-| L7 | B4 SWER | todo | |
+| L7 | B4 SWER | done | see git log "L7:" |
 | L8 | Report, docs, final review, PR | todo | |
 
 ## Notes
@@ -93,4 +93,17 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   three-phase commercial loads. LV phase means A/B/C = 1.049/1.088/1.111 pu (min 0.973, max
   1.162 pu: heavy unbalance + neutral shift by design). OpenDSS / pandapower / PGM all PASS
   (worst 1.2e-7 pu, 1.2e-4 A).
+- L7: B4 = rural 22 kV backbone (36 km) + two 12.7 kV SWER systems behind isolating transformers
+  (ISO1 on BC with +5 % tap, ISO2 on AB; secondary phase A as in the Australian source data),
+  84 km of single-wire earth-return line (1x1 Carson impedance incl. earth return, charging), a
+  15 kvar SWER reactor, a 22 kV phase-to-earth "1-colour" unit, single-phase 12.7/0.25 kV
+  distribution transformers, LV services and PQ/Z/I customer loads. 45 node-phases, 0.959 to
+  1.060 pu. OpenDSS PASS; pandapower and PGM unsupported (single-phase buses).
+  Decision: no v_base override. SWER buses use BaseVoltage 22 kV and single-phase LV 433 V
+  (line-to-line equivalents, the CIM convention), so per unit is V_pg / (V_nom / sqrt 3) everywhere
+  and OpenDSS load/shunt kV stay consistent. (The source data uses 12.7 / 0.24 kV bases.)
+  OpenDSS translator: shunt reactors (b < 0) -> Reactor. New numpy-verified test of a phase-to-phase
+  single-phase winding (bus.n1.n2, BC and AB) with reactors on both sides, to 1e-7 pu (closes the
+  L3 review item). B4 physics tests: equal and opposite HV currents on isolating transformers,
+  SWER current continuity.
 

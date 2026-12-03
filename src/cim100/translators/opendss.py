@@ -17,7 +17,7 @@ Mapping (SI in the view; OpenDSS takes kV, kW, kvar, nF):
   ``taps``.
 * EnergyConsumer -> one ``Load`` per part (model 1 / 2 / 5 for constant P / Z / I; ``vminpu``/``vlowpu`` low enough
   that OpenDSS never switches to constant impedance).
-* LinearShuntCompensator -> ``Capacitor`` per part.
+* LinearShuntCompensator -> ``Capacitor`` (b > 0) or shunt ``Reactor`` (b < 0) per part.
 
 Per-conductor terminal powers (``CktElement.Powers``) are exactly the SvPowerFlow definition in
 `results` (V_k conj(I_k)).
@@ -186,20 +186,22 @@ def to_dss(view: NetworkView) -> DssModel:
         for k, (phases, y) in enumerate(sh.parts):
             name = f"c{i}_{k}"
             n = len(phases)
-            if y.real != 0 or y.imag < 0:
-                raise Unsupported(f"shunt {sh.id!r}: only capacitive susceptance supported")
+            if y.real != 0 or y.imag == 0:
+                raise Unsupported(f"shunt {sh.id!r}: only pure susceptance supported")
             if sh.connection == "Y":
                 kv = sh.v_nom / 1000 if n == 3 else sh.v_nom / 1000 / math.sqrt(3)
                 nph, conn = (3 if n == 3 else 1), "wye"
             else:
                 kv = sh.v_nom / 1000
                 nph, conn = (3 if n == 3 else 1), "delta"
-            kvar = y.imag * (kv * 1000) ** 2 / 1000
+            kvar = abs(y.imag) * (kv * 1000) ** 2 / 1000
+            # b > 0: Capacitor; b < 0: shunt Reactor (no bus2: grounded wye or delta shunt)
+            elem = f"Capacitor.{name}" if y.imag > 0 else f"Reactor.{name}"
             lines.append(
-                f"New Capacitor.{name} phases={nph} bus1={_nodes(bus[sh.bus], phases)} "
+                f"New {elem} phases={nph} bus1={_nodes(bus[sh.bus], phases)} "
                 f"conn={conn} kv={_num(kv)} kvar={_num(kvar)}"
             )
-            m.terminals.setdefault(f"Capacitor.{name}", []).append((0, sh.terminal))
+            m.terminals.setdefault(elem, []).append((0, sh.terminal))
 
     vbases = sorted({b.v_nom / 1000 for b in view.buses.values()})
     lines += [
