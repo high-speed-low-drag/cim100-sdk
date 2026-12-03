@@ -47,3 +47,9 @@ def test_run_solver_outcomes(tmp_path):
     assert (tmp_path / "pandapower" / "b1.xml").exists()
     o = suite.run_solver("b2", "pandapower", results=tmp_path)
     assert o.status == "unsupported" and "three-phase" in o.detail
+
+
+def test_run_pgm_outcomes(tmp_path):
+    o = suite.run_solver("b1", "pgm", results=tmp_path)
+    assert o.status == "pass", o.comparison.summary() if o.comparison else o.detail
+    assert suite.run_solver("b2", "pgm", results=tmp_path).status == "unsupported"

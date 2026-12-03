@@ -97,11 +97,12 @@ def check(
 
 def _solvers() -> dict:
     from cim100.translators import pandapower as pp_tr
+    from cim100.translators import pgm
 
-    return {"opendss": opendss.solve, "pandapower": pp_tr.solve}
+    return {"opendss": opendss.solve, "pandapower": pp_tr.solve, "pgm": pgm.solve}
 
 
-SOLVERS = ("opendss", "pandapower")
+SOLVERS = ("opendss", "pandapower", "pgm")
 
 
 @dataclass
