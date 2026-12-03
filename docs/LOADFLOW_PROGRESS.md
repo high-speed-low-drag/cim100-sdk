@@ -18,7 +18,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | # | Title | Status | Commits |
 |---|---|---|---|
 | L0 | Plan, progress log, scaffold | done (self-reviewed: scaffold only) | see git log "L0:" |
-| L1 | Results schema + comparator + NetworkView (B1) | todo | |
+| L1 | Results schema + comparator + NetworkIndex | in-progress (review pending) | 6cf6948 + see git log "L1:" |
 | L2 | B1 + OpenDSS translators + reference | todo | |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | todo | |
 | L4 | pandapower translator + runner | todo | |

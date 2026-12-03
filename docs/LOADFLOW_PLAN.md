@@ -109,8 +109,8 @@ benchmarks/         uv workspace project "cim100-benchmarks"
 | # | Title | Done when |
 |---|---|---|
 | L0 | Plan, progress log, scaffold (`cim100.translators` package, extras, `benchmarks/` project), solvers install | tests and ruff pass; `uv sync --extra benchmarks` works |
-| L1 | Results schema (`results.py`) + comparator (`compare.py`) + NetworkView for B1 classes | unit tests: SV round trip through CIMXML, derived currents, comparator verdicts |
-| L2 | B1 feeder + CIM→OpenDSS + OpenDSS→CIM; reference committed | B1 solves; power balance checked; reference.xml round-trips; OpenDSS result re-compared with itself passes |
+| L1 | Results schema (`results.py`) + comparator (`compare.py`) + `topology.NetworkIndex` (NetworkView moved to L2, where the first translator uses it) | unit tests: SV round trip through CIMXML, derived currents, comparator verdicts |
+| L2 | NetworkView + B1 feeder + CIM→OpenDSS + OpenDSS→CIM; reference committed | B1 solves; power balance checked; reference.xml round-trips; OpenDSS result re-compared with itself passes |
 | L3 | B2 IEEE 13 in CIM + OpenDSS translator extended (phase matrices, D loads, tanks/regulators, caps, switches) | OpenDSS(CIM-derived) agrees with the published IEEE 13 results within the published tolerance; reference committed |
 | L4 | pandapower translator + results→CIM + runner + capability flags | B1 pass; B2 reported honestly |
 | L5 | Power Grid Model translator + results→CIM | B1 pass; B2 reported |
