@@ -55,7 +55,9 @@ def index_network(
         idx.names[mrid] = tn.name or mrid
     for mrid, t in idx.terminals.items():
         eq = t.conducting_equipment
-        idx.names[mrid] = t.name or (f"{eq.name}.t{t.sequence_number}" if eq is not None else mrid)
+        idx.names[mrid] = t.name or (
+            f"{eq.name or eq.mrid}.t{t.sequence_number}" if eq is not None else mrid
+        )
         if t.topological_node is not None:
             idx.terminal_nodes[mrid] = t.topological_node.mrid
     override = v_base_override or {}

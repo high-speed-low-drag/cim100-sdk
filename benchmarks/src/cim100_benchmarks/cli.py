@@ -19,6 +19,10 @@ def main(argv: list[str] | None = None) -> int:
     ):
         p = sub.add_parser(name, help=help_)
         p.add_argument("feeders", nargs="*", help=f"feeder ids (default: all of {list(FEEDERS)})")
+    p = sub.add_parser("run", help="solve with each solver, write CIM results and compare")
+    p.add_argument("feeders", nargs="*", help=f"feeder ids (default: all of {list(FEEDERS)})")
+    p.add_argument("--solver", action="append", choices=suite.SOLVERS,
+                   help="solver(s) to run (default: all)")  # fmt: skip
     args = parser.parse_args(argv)
     if args.cmd is None:
         parser.print_help()
@@ -33,12 +37,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{fid}: wrote {suite.write_network(fid)}")
         elif args.cmd == "reference":
             print(f"{fid}: wrote {suite.write_reference(fid)}")
+        elif args.cmd == "run":
+            for solver in args.solver or suite.SOLVERS:
+                o = suite.run_solver(fid, solver)
+                print(f"## {fid} / {solver}: {o.status.upper()}")
+                if o.comparison is not None:
+                    print(o.comparison.summary())
+                if o.detail:
+                    print(o.detail)
+                print()
         else:
             net = suite.read_network(fid)
             c = suite.check(fid, suite.solve_opendss(net, fid), net)
             print(c.summary(), end="\n\n")
             ok &= c.passed
-    return 0 if ok else 1
+    return 0 if ok or args.cmd == "run" else 1
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L1 | Results schema + comparator + NetworkIndex | done (review: FAIL, 1 blocker + 7 minor; all fixed with regression tests) | 6cf6948, 0d769ee, see git log "L1:" |
 | L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | done (review: PASS WITH NITS, all fixed) | 161721b, see git log "L3:" |
-| L4 | pandapower translator + runner | todo | |
+| L4 | pandapower translator + runner | in-progress (review pending) | see git log "L4:" |
 | L5 | Power Grid Model translator | todo | |
 | L6 | B3 MV/LV unbalanced | todo | |
 | L7 | B4 SWER | todo | |
@@ -64,3 +64,12 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   of the published powers of Z/I loads and Cap 611; parent bPerSection is per-phase b. Open: a unit
   test for a phase-to-phase single-phase winding (bus.n1.n2) goes with L7 (SWER isolating
   transformer).
+- L4: pandapower findings: ext_grid is ideal in positive sequence (its sc impedance only enters
+  neg/zero sequence), so the source impedance is an explicit 1 km line from an internal slack bus;
+  shift_degree is the LV lag (Dyn11 = 330); tap_step_percent must be positive (the sign goes in
+  tap_pos); mag0_percent must be huge (no zero-sequence magnetising, as in OpenDSS); there is no
+  res_shunt_3ph, so shunt terminal power = |V|^2 conj(y). Cross-checked against OpenDSS to 4e-8 pu
+  (sequence lines, LV-first Dyn11 with tap, unbalanced Y, delta, capacitor). Delta asymmetric_load
+  phase a = AB (confirmed).
+  Runner: `cim100-bench run` writes results/<solver>/<fid>.xml (CIM SV) and compares the CIM
+  read back. B1: pandapower PASS (2.5e-8 pu); B2: pandapower unsupported (1- and 2-phase buses).

@@ -8,6 +8,7 @@ only on the CIM file.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 
 from cim100.serialization import read_cimxml, write_cimxml
@@ -21,6 +22,7 @@ from cim100.translators.topology import index_network
 from cim100_benchmarks.feeders import FEEDERS
 
 ROOT = Path(__file__).resolve().parents[2] / "feeders"
+RESULTS = Path(__file__).resolve().parents[2] / "results"
 CREATED = "2026-12-04T00:00:00Z"  # fixed so committed files are reproducible
 
 
@@ -91,3 +93,44 @@ def check(
     tol: Tolerances | None = None,
 ) -> Comparison:
     return compare(read_reference(fid, net, root), candidate, index_network(net), tol)
+
+
+def _solvers() -> dict:
+    from cim100.translators import pandapower as pp_tr
+
+    return {"opendss": opendss.solve, "pandapower": pp_tr.solve}
+
+
+SOLVERS = ("opendss", "pandapower")
+
+
+@dataclass
+class Outcome:
+    feeder: str
+    solver: str
+    status: str  # "pass", "fail", "unsupported" or "error"
+    detail: str = ""
+    comparison: Comparison | None = None
+
+
+def run_solver(fid: str, solver: str, root: Path = ROOT, results: Path = RESULTS) -> Outcome:
+    """Solve feeder `fid` with `solver` from network.xml, write its results as CIM
+    (``results/<solver>/<fid>.xml``) and compare them with the reference."""
+    from cim100.translators import Unsupported
+
+    net = read_network(fid, root)
+    try:
+        res = _solvers()[solver](build_view(net, fid))
+    except Unsupported as e:
+        return Outcome(fid, solver, "unsupported", str(e))
+    except Exception as e:  # solver crash or non-convergence: report, don't abort the suite
+        return Outcome(fid, solver, "error", f"{type(e).__name__}: {e}")
+    path = results / solver / f"{fid}.xml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_results(
+        res, net, path,
+        header={"created": CREATED, "DependentOn": f"urn:uuid:{_model_id(fid, 'network')}"},
+    )  # fmt: skip
+    # Compare what was written, i.e. the CIM results, not the in-memory ones.
+    c = check(fid, read_results(path, net), net, root)
+    return Outcome(fid, solver, "pass" if c.passed else "fail", "", c)

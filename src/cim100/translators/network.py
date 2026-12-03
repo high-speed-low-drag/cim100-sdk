@@ -170,7 +170,10 @@ class Shunt:
     terminal: str
     phases: tuple[str, ...]
     connection: str  # "Y" or "D"
-    parts: list[tuple[tuple[str, ...], complex]]  # (phases, admittance in S, total for the part)
+    # (phases, admittance in S). A single-phase or delta-pair part holds the admittance of that
+    # one branch. A balanced three-phase part holds the per-phase (positive-sequence) admittance,
+    # as CIM's bPerSection does: Q = b * V_LL^2 in total.
+    parts: list[tuple[tuple[str, ...], complex]]
     v_nom: float
 
 
