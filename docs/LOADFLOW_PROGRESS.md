@@ -1,0 +1,32 @@
+# Load flow benchmarks: progress and resume log
+
+This file is the source of truth for resuming after an interruption (usage limit, crash, new session).
+Update it and commit it at the end of every milestone, and whenever work pauses partway through one.
+The plan is in `docs/LOADFLOW_PLAN.md`.
+
+## Resume procedure
+1. `cd ~/code/cim100-sdk && git checkout claude/loadflow-benchmarks && git pull --ff-only; git status; git log --oneline -15`
+   (If the clone is missing: `gh repo clone high-speed-low-drag/cim100-sdk ~/code/cim100-sdk`, then check out the branch.)
+2. Read this file and `docs/LOADFLOW_PLAN.md`.
+3. Find the first milestone that is not `done`. If it is `in-progress`, read its notes below and the WIP
+   commits, and continue from there. Don't restart it.
+4. `uv sync --all-extras && uv run pytest -q && uv run ruff check .`
+5. A scheduled task re-sends the resume prompt every few hours. If a turn is already working, ignore the
+   extra prompt. When L8 is done (PR open), delete that scheduled task.
+
+## Milestones
+| # | Title | Status | Commits |
+|---|---|---|---|
+| L0 | Plan, progress log, scaffold | in-progress | |
+| L1 | Results schema + comparator + NetworkView (B1) | todo | |
+| L2 | B1 + OpenDSS translators + reference | todo | |
+| L3 | B2 IEEE 13 + OpenDSS extensions + reference | todo | |
+| L4 | pandapower translator + runner | todo | |
+| L5 | Power Grid Model translator | todo | |
+| L6 | B3 MV/LV unbalanced | todo | |
+| L7 | B4 SWER | todo | |
+| L8 | Report, docs, final review, PR | todo | |
+
+## Notes
+- 2026-12-04: Solver versions checked on macOS arm64 / Python 3.12: OpenDSSDirect.py 0.9.4 (DSS-Python
+  0.15.7), pandapower 3.5.6, power-grid-model 1.13.247 (has `asym_line`).
