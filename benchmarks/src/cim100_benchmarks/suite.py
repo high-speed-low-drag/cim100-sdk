@@ -120,13 +120,15 @@ def run_solver(fid: str, solver: str, root: Path = ROOT, results: Path = RESULTS
     from cim100.translators import Unsupported
 
     net = read_network(fid, root)
+    path = results / solver / f"{fid}.xml"
     try:
         res = _solvers()[solver](build_view(net, fid))
     except Unsupported as e:
+        path.unlink(missing_ok=True)  # no stale results from an earlier run
         return Outcome(fid, solver, "unsupported", str(e))
     except Exception as e:  # solver crash or non-convergence: report, don't abort the suite
+        path.unlink(missing_ok=True)
         return Outcome(fid, solver, "error", f"{type(e).__name__}: {e}")
-    path = results / solver / f"{fid}.xml"
     path.parent.mkdir(parents=True, exist_ok=True)
     write_results(
         res, net, path,

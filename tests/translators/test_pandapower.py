@@ -121,3 +121,44 @@ def test_pandapower_matches_opendss():
 def test_unsupported_features_are_reported():
     with pytest.raises(Unsupported, match="sequence data"):
         pp_tr.to_pandapower(build_view(test_opendss.network(), "t"))
+
+
+def _ends(objs):
+    by = {o.mrid: o for o in objs if isinstance(o, PowerTransformerEnd)}
+    return by["tx.e1"], by["tx.e2"]
+
+
+@pytest.mark.parametrize(
+    ("lv", "hv", "clock", "match"),
+    [
+        (WindingConnection.D, WindingConnection.Yn, 1, "vector group YnD"),  # YNd
+        (WindingConnection.Yn, WindingConnection.Y, 0, "vector group YYn"),  # Yyn
+        (WindingConnection.Yn, WindingConnection.D, 2, "even clock"),  # Dyn10 written as Dyn2
+    ],
+)
+def test_unsupported_vector_groups(lv, hv, clock, match):
+    objs = network()
+    e1, e2 = _ends(objs)  # e1 = LV, e2 = HV
+    e1.connection_kind, e2.connection_kind, e2.phase_angle_clock = lv, hv, clock
+    with pytest.raises(Unsupported, match=match):
+        pp_tr.to_pandapower(build_view(objs, "t"))
+
+
+def test_yn_yn_and_source_nominal_other_than_bus_base():
+    objs = network()
+    _, e2 = _ends(objs)
+    e2.connection_kind, e2.grounded, e2.phase_angle_clock = WindingConnection.Yn, True, 0
+    (src,) = (o for o in objs if isinstance(o, EnergySource))
+    src.nominal_voltage = 1.05 * HV  # only the bus base voltage defines per unit
+    objs = _without_delta_load(objs)
+    ref = opendss.solve(build_view(objs, "t"))
+    c = compare(ref, pp_tr.solve(build_view(objs, "t")), index_network(objs))
+    assert c.passed, c.summary()
+    assert c.stats[0].worst < 1e-6
+
+
+def _without_delta_load(objs):
+    for o in objs:
+        if isinstance(o, EnergyConsumer) and o.mrid == "dload":
+            o.in_service = False
+    return objs

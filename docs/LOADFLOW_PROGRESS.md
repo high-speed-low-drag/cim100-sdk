@@ -21,7 +21,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L1 | Results schema + comparator + NetworkIndex | done (review: FAIL, 1 blocker + 7 minor; all fixed with regression tests) | 6cf6948, 0d769ee, see git log "L1:" |
 | L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | done (review: PASS WITH NITS, all fixed) | 161721b, see git log "L3:" |
-| L4 | pandapower translator + runner | in-progress (review pending) | see git log "L4:" |
+| L4 | pandapower translator + runner | done | see git log "L4:" |
 | L5 | Power Grid Model translator | in-progress (review pending) | d36b43d, see git log "L5:" |
 | L6 | B3 MV/LV unbalanced | todo | |
 | L7 | B4 SWER | todo | |
@@ -73,6 +73,15 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   phase a = AB (confirmed).
   Runner: `cim100-bench run` writes results/<solver>/<fid>.xml (CIM SV) and compares the CIM
   read back. B1: pandapower PASS (2.5e-8 pu); B2: pandapower unsupported (1- and 2-phase buses).
+- L4 review (opus): mapping confirmed from pandapower source (ext_grid, line shunts, z base, taps,
+  mag0, shunts in all sequences, per-conductor branch powers). Applied: only Dyn/YNyn accepted
+  (runpp_3ph raises NotImplementedError for YNd/Yyn, which surfaced as "error"); internal source
+  bus at the source bus's nominal voltage (EnergySource.nominalVoltage != bus base gave 4.8 %
+  error; same fix in PGM); Dyn with an even clock rejected; `cim100-bench run` exits 1 on
+  fail/error; stale results removed on unsupported/error. Kept: zero source impedance is reported
+  unsupported; load/shunt terminal powers are rebuilt from the definition at solved voltages
+  (load modelling errors show in voltages only) - state in the report; full-precision floats in
+  results (byte-identical here; revisit if cross-platform churn appears).
 - L5: PGM translator: source impedance as an explicit line; sequence lines -> line, phase-matrix
   lines -> asym_line (exact for untransposed lines); transformer clock = CIM phaseAngleClock of end 2
   (LV-first case verified); tap_size in volts; asym_load const P/I/Z (wye only); balanced shunt.

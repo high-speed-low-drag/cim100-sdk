@@ -6,8 +6,9 @@
 
 * lines that are not three-phase, or not given by sequence data (pandapower assumes transposed
   lines, so a general phase matrix would be approximated);
-* single-phase transformers, vector groups other than Dyn, YNd, Yyn, YNyn, and off-neutral taps
-  on three-phase transformers are supported only as listed in `_VECTOR_GROUPS`;
+* single-phase transformers, and vector groups other than Dyn (odd clock) and YNyn (clock 0):
+  ``runpp_3ph`` only builds the zero-sequence network for Dyn, YNyn and Yzn;
+* a zero source impedance (the source is modelled as an explicit impedance);
 * constant current or constant impedance loads (``asymmetric_load`` is constant power only);
 * unbalanced or delta shunts.
 
@@ -38,7 +39,8 @@ from cim100.translators.network import PHASES, Load, NetworkView, Transformer
 from cim100.translators.results import LoadFlowResults
 
 # (HV connection, LV connection) -> pandapower vector group letters
-_VECTOR_GROUPS = {("D", "Yn"): "Dyn", ("Yn", "D"): "YNd", ("Y", "Yn"): "Yyn", ("Yn", "Yn"): "YNyn"}
+# runpp_3ph supports only these (pd2ppc_zero raises NotImplementedError for YNd, Yyn, ...)
+_VECTOR_GROUPS = {("D", "Yn"): "Dyn", ("Yn", "Yn"): "YNyn"}
 
 
 @dataclass
@@ -83,9 +85,12 @@ def to_pandapower(view: NetworkView) -> PpModel:
         m.bus[mrid] = pp.create_bus(net, vn_kv=b.v_nom / 1000, name=b.name)
 
     (src,) = view.sources
-    internal = pp.create_bus(net, vn_kv=src.v_nom / 1000, name="source internal")
+    # Same nominal voltage as the source bus: a line between buses of different vn_kv would act as
+    # an ideal ratio change.
+    v_src = view.buses[src.bus].v_nom
+    internal = pp.create_bus(net, vn_kv=v_src / 1000, name="source internal")
     pp.create_ext_grid(
-        net, internal, vm_pu=src.v_mag / src.v_nom, va_degree=src.angle_deg,
+        net, internal, vm_pu=src.v_mag / v_src, va_degree=src.angle_deg,
         s_sc_max_mva=1e9, rx_max=0.1, x0x_max=1.0, r0x0_max=0.1,
     )  # fmt: skip
     if abs(src.z1) == 0 or abs(src.z0) == 0:
@@ -122,6 +127,8 @@ def to_pandapower(view: NetworkView) -> PpModel:
             raise Unsupported(
                 f"pandapower: vector group {hv.connection}{lv.connection} not supported"
             )
+        if (hv.connection == "D") != (lv.connection == "D") and lag % 2 == 0:
+            raise Unsupported(f"pandapower: {vg} with even clock {lag} (inconsistent data)")
         if (hv.connection == "D") == (lv.connection == "D") and lag != 0:
             raise Unsupported(f"pandapower: {vg} with clock {lag}")
         z = tx.z_pu() * (hv.rated_s / tx.windings[0].rated_s)  # on hv.rated_s (same S both ends)

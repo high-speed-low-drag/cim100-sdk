@@ -46,12 +46,13 @@ def main(argv: list[str] | None = None) -> int:
                 if o.detail:
                     print(o.detail)
                 print()
+                ok &= o.status in ("pass", "unsupported")  # unsupported is not a failure
         else:
             net = suite.read_network(fid)
             c = suite.check(fid, suite.solve_opendss(net, fid), net)
             print(c.summary(), end="\n\n")
             ok &= c.passed
-    return 0 if ok or args.cmd == "run" else 1
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

@@ -57,3 +57,13 @@ def test_pgm_matches_opendss(case):
 def test_unsupported_features_are_reported():
     with pytest.raises(Unsupported, match="delta-connected load"):
         pgm_tr.to_pgm(build_view(test_pandapower.network(), "t"))
+
+
+def test_source_nominal_other_than_bus_base():
+    objs = _without(test_pandapower.network(), "dload")
+    for o in objs:
+        if o.mrid == "src":
+            o.nominal_voltage *= 1.05
+    ref = opendss.solve(build_view(objs, "t"))
+    c = compare(ref, pgm_tr.solve(build_view(objs, "t")), index_network(objs))
+    assert c.passed, c.summary()

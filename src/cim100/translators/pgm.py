@@ -72,7 +72,8 @@ def to_pgm(view: NetworkView) -> PgmModel:
         m.node[mrid] = next(ids)
     (src,) = view.sources
     internal = next(ids)
-    node_u = {m.node[k]: view.buses[k].v_nom for k in m.node} | {internal: src.v_nom}
+    v_src = view.buses[src.bus].v_nom  # internal node at the source bus's nominal voltage
+    node_u = {m.node[k]: view.buses[k].v_nom for k in m.node} | {internal: v_src}
 
     lines: list[dict[str, Any]] = []
     asym: list[dict[str, Any]] = []
@@ -192,7 +193,7 @@ def to_pgm(view: NetworkView) -> PgmModel:
     node_arr = initialize_array(DatasetType.input, ComponentType.node, len(nodes))
     node_arr["id"] = [n for n, _ in nodes]
     node_arr["u_rated"] = [u for _, u in nodes]
-    source = table("source", [{"id": next(ids), "node": internal, "u_ref": src.v_mag / src.v_nom,
+    source = table("source", [{"id": next(ids), "node": internal, "u_ref": src.v_mag / v_src,
                                    "u_ref_angle": math.radians(src.angle_deg), "sk": 1e20,
                                    "rx_ratio": 0.1, "z01_ratio": 1.0}])  # fmt: skip
     m.input = {"node": node_arr, "source": source, "line": table("line", lines)}
