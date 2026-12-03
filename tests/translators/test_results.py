@@ -101,7 +101,7 @@ def test_sv_objects_deterministic_and_phased():
     objs = network()
     idx = index_network(objs)
     svs = to_sv_objects(results(), idx.nodes, idx.terminals)
-    volts = [o for o in svs if isinstance(o, SvVoltage)]
+    volts = [o for o in svs if isinstance(o, SvVoltage) and o.phase is not None]
     assert [(o.topological_node.mrid, o.phase.value) for o in volts][:3] == [
         ("tn1", "A"),
         ("tn1", "B"),
@@ -169,3 +169,26 @@ def test_written_results_are_byte_identical():
     write_results(results(), network(), a)
     write_results(results(), network(), b)
     assert a.getvalue() == b.getvalue()
+
+
+
+def test_cgmes_summary_records():
+    """Three-phase nodes/terminals also get phase-less CGMES SV: sqrt(3)|V1| and total S."""
+    from cim100 import SvPowerFlow
+    from cim100.translators.results import from_sv_objects
+
+    idx = index_network(network())
+    res = results()
+    svs = to_sv_objects(res, idx.nodes, idx.terminals)
+    summ_v = [o for o in svs if isinstance(o, SvVoltage) and o.phase is None]
+    summ_p = [o for o in svs if isinstance(o, SvPowerFlow) and o.phase is None]
+    three = {n for n, _ in res.voltages if all((n, p) in res.voltages for p in "ABC")}
+    assert {o.topological_node.mrid for o in summ_v} == three
+    v1 = summ_v[0]
+    assert v1.v == pytest.approx(6350.85 * math.sqrt(3)) and v1.angle == pytest.approx(0.0)
+    for o in summ_p:
+        t = o.terminal.mrid
+        tot = sum(res.powers[(t, p)] for p in "ABC")
+        assert (o.p, o.q) == pytest.approx((tot.real, tot.imag))
+    plain = to_sv_objects(res, idx.nodes, idx.terminals, cgmes_summary=False)
+    assert from_sv_objects(svs) == from_sv_objects(plain)

@@ -13,6 +13,11 @@ powers, keyed by mRID. In CIM it is a CGMES-style SV document:
   for every connection, delta loads and delta windings included (it is what OpenDSS reports per
   conductor). It is *not* the power of a delta branch (S_ab), which is what some solvers report for
   delta elements. Translators must convert to the per-conductor form.
+* **CGMES summary.** Every node with phases A, B and C also gets a phase-less `SvVoltage` with the
+  CGMES meaning: ``v`` = positive-sequence line-to-line voltage magnitude (sqrt(3) |V1|), ``angle`` =
+  angle of V1. Every terminal with phases A, B and C gets a phase-less `SvPowerFlow` with the
+  three-phase total p and q. A CGMES-only consumer can read these and ignore the rest; the
+  per-phase readers here skip them.
 * Neutral (``N``) conductors are not stored: neutrals are Kron-reduced in the benchmark networks.
 * Terminal currents are not stored. They follow exactly from the stored values:
   I = conj(S / V), with V taken from the SvVoltage of the terminal's node and the same phase (see
@@ -83,11 +88,14 @@ def to_sv_objects(
     results: LoadFlowResults,
     nodes: Mapping[str, TopologicalNode],
     terminals: Mapping[str, Terminal],
+    *,
+    cgmes_summary: bool = True,
 ) -> list[SvVoltage | SvPowerFlow]:
     """SvVoltage and SvPowerFlow objects for `results`, linked to the given network objects.
 
-    Order is deterministic (by mRID, then phase). Raises `KeyError` for an mRID that is not in
-    `nodes` / `terminals`.
+    Order is deterministic (by mRID, then phase; phase-less summaries last). Raises `KeyError` for
+    an mRID that is not in `nodes` / `terminals`. `cgmes_summary` adds the phase-less
+    positive-sequence voltages and three-phase total powers (see the module docstring).
     """
     out: list[SvVoltage | SvPowerFlow] = []
     for node, phase in sorted(results.voltages):
@@ -103,6 +111,21 @@ def to_sv_objects(
     for term, phase in sorted(results.powers):
         s = results.powers[(term, phase)]
         out.append(SvPowerFlow(p=s.real, q=s.imag, phase=_phase(phase), terminal=terminals[term]))
+    if cgmes_summary:
+        a = cmath.rect(1.0, 2 * math.pi / 3)
+        for node in sorted({n for n, _ in results.voltages}):
+            va, vb, vc = (results.voltages.get((node, ph)) for ph in "ABC")
+            if va is None or vb is None or vc is None:
+                continue
+            v1 = (va + a * vb + a * a * vc) / 3
+            out.append(SvVoltage(v=math.sqrt(3) * abs(v1), angle=math.degrees(cmath.phase(v1)),
+                                 topological_node=nodes[node]))  # fmt: skip
+        for term in sorted({t for t, _ in results.powers}):
+            parts = [results.powers.get((term, ph)) for ph in "ABC"]
+            if any(x is None for x in parts):
+                continue
+            s = sum(parts)
+            out.append(SvPowerFlow(p=s.real, q=s.imag, terminal=terminals[term]))
     return out
 
 
