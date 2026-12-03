@@ -22,7 +22,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | done (review: PASS WITH NITS, all fixed) | 161721b, see git log "L3:" |
 | L4 | pandapower translator + runner | in-progress (review pending) | see git log "L4:" |
-| L5 | Power Grid Model translator | todo | |
+| L5 | Power Grid Model translator | in-progress (review pending) | d36b43d, see git log "L5:" |
 | L6 | B3 MV/LV unbalanced | todo | |
 | L7 | B4 SWER | todo | |
 | L8 | Report, docs, final review, PR | todo | |
@@ -73,3 +73,8 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   phase a = AB (confirmed).
   Runner: `cim100-bench run` writes results/<solver>/<fid>.xml (CIM SV) and compares the CIM
   read back. B1: pandapower PASS (2.5e-8 pu); B2: pandapower unsupported (1- and 2-phase buses).
+- L5: PGM translator: source impedance as an explicit line; sequence lines -> line, phase-matrix
+  lines -> asym_line (exact for untransposed lines); transformer clock = CIM phaseAngleClock of end 2
+  (LV-first case verified); tap_size in volts; asym_load const P/I/Z (wye only); balanced shunt.
+  Cross-checked against OpenDSS: 3.5e-8 pu (sequence lines, LV-first Dyn11 with tap, cap, P/Z/I loads)
+  and 1.6e-12 pu (untransposed phase-matrix lines). B1: PASS; B2: unsupported (1-/2-phase buses).

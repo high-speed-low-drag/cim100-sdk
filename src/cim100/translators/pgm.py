@@ -79,9 +79,9 @@ def to_pgm(view: NetworkView) -> PgmModel:
     if abs(src.z1) == 0 or abs(src.z0) == 0:
         raise Unsupported("PGM: zero source impedance")
     sid = next(ids)
-    lines.append(dict(id=sid, from_node=internal, to_node=m.node[src.bus], r1=src.z1.real,
-                      x1=src.z1.imag, c1=0.0, tan1=0.0, r0=src.z0.real, x0=src.z0.imag,
-                      c0=0.0, tan0=0.0))  # fmt: skip
+    lines.append({"id": sid, "from_node": internal, "to_node": m.node[src.bus], "r1": src.z1.real,
+                      "x1": src.z1.imag, "c1": 0.0, "tan1": 0.0, "r0": src.z0.real, "x0": src.z0.imag,
+                      "c0": 0.0, "tan0": 0.0})  # fmt: skip
     m.branches[sid] = ("line", "", src.terminal)
     for ln in view.lines:
         if ln.phases != PHASES:
@@ -93,16 +93,20 @@ def to_pgm(view: NetworkView) -> PgmModel:
             for g, c in ((s.y1.real, c1), (s.y0.real, c0)):
                 if g and not c:
                     raise Unsupported(f"PGM: line {ln.name!r} has conductance without capacitance")
-            lines.append(dict(
-                id=lid, from_node=m.node[ln.bus1], to_node=m.node[ln.bus2], r1=s.z1.real,
-                x1=s.z1.imag, c1=c1, tan1=s.y1.real / (w * c1) if c1 else 0.0, r0=s.z0.real,
-                x0=s.z0.imag, c0=c0, tan0=s.y0.real / (w * c0) if c0 else 0.0,
-            ))  # fmt: skip
+            lines.append({
+                "id": lid, "from_node": m.node[ln.bus1], "to_node": m.node[ln.bus2], "r1": s.z1.real,
+                "x1": s.z1.imag, "c1": c1, "tan1": s.y1.real / (w * c1) if c1 else 0.0, "r0": s.z0.real,
+                "x0": s.z0.imag, "c0": c0, "tan0": s.y0.real / (w * c0) if c0 else 0.0,
+            })  # fmt: skip
             m.branches[lid] = ("line", ln.terminal1, ln.terminal2)
         else:
             if any(y.real for row in ln.y for y in row):
                 raise Unsupported(f"PGM: asym_line {ln.name!r} with shunt conductance")
-            row: dict[str, Any] = dict(id=lid, from_node=m.node[ln.bus1], to_node=m.node[ln.bus2])
+            row: dict[str, Any] = {
+                "id": lid,
+                "from_node": m.node[ln.bus1],
+                "to_node": m.node[ln.bus2],
+            }
             for i, a in enumerate("abc"):
                 for j, b in enumerate("abc"[: i + 1]):
                     row[f"r_{a}{b}"] = ln.z[i][j].real
@@ -118,15 +122,15 @@ def to_pgm(view: NetworkView) -> PgmModel:
         w1, w2 = tx.windings
         z = tx.z_pu()  # pu on winding 1's rated S
         sn = w1.rated_s
-        row = dict(
-            id=next(ids), from_node=m.node[w1.bus], to_node=m.node[w2.bus], u1=w1.rated_u,
-            u2=w2.rated_u, sn=sn, uk=abs(z), pk=z.real * sn, i0=0.0, p0=0.0,
-            i0_zero_sequence=0.0, p0_zero_sequence=0.0,
-            winding_from=getattr(pgm.WindingType, _WINDING[w1.connection]),
-            winding_to=getattr(pgm.WindingType, _WINDING[w2.connection]),
-            clock=w2.clock % 12, tap_side=pgm.enum.BranchSide.from_side, tap_pos=0, tap_min=-1,
-            tap_max=1, tap_nom=0, tap_size=0.0,
-        )  # fmt: skip
+        row = {
+            "id": next(ids), "from_node": m.node[w1.bus], "to_node": m.node[w2.bus], "u1": w1.rated_u,
+            "u2": w2.rated_u, "sn": sn, "uk": abs(z), "pk": z.real * sn, "i0": 0.0, "p0": 0.0,
+            "i0_zero_sequence": 0.0, "p0_zero_sequence": 0.0,
+            "winding_from": getattr(pgm.WindingType, _WINDING[w1.connection]),
+            "winding_to": getattr(pgm.WindingType, _WINDING[w2.connection]),
+            "clock": w2.clock % 12, "tap_side": pgm.enum.BranchSide.from_side, "tap_pos": 0, "tap_min": -1,
+            "tap_max": 1, "tap_nom": 0, "tap_size": 0.0,
+        }  # fmt: skip
         taps = [(k, wd) for k, wd in enumerate(tx.windings) if wd.tap != 1.0]
         if len(taps) > 1:
             raise Unsupported(f"PGM: taps on both windings of {tx.name!r}")
@@ -149,10 +153,10 @@ def to_pgm(view: NetworkView) -> PgmModel:
             for p in part.phases:
                 per[p] += part.s / len(part.phases)
         lid = next(ids)
-        loads.append(dict(id=lid, node=m.node[ld.bus], status=1,
-                          type=getattr(pgm.LoadGenType, _LOAD[ld.model]),
-                          p_specified=[per[p].real for p in PHASES],
-                          q_specified=[per[p].imag for p in PHASES]))  # fmt: skip
+        loads.append({"id": lid, "node": m.node[ld.bus], "status": 1,
+                          "type": getattr(pgm.LoadGenType, _LOAD[ld.model]),
+                          "p_specified": [per[p].real for p in PHASES],
+                          "q_specified": [per[p].imag for p in PHASES]})  # fmt: skip
         m.loads[lid] = ld.terminal
 
     shunts: list[dict[str, Any]] = []
@@ -160,15 +164,18 @@ def to_pgm(view: NetworkView) -> PgmModel:
         ys = [y for _, y in sh.parts]
         if sh.connection != "Y" or sh.phases != PHASES:
             raise Unsupported(f"PGM: shunt {sh.name!r} must be three-phase wye")
-        if len(sh.parts) == 1 and len(sh.parts[0][0]) == 3:
-            y = ys[0]
-        elif len(sh.parts) == 3 and all(abs(v - ys[0]) <= 1e-12 * abs(ys[0]) for v in ys):
+        if (
+            len(sh.parts) == 1
+            and len(sh.parts[0][0]) == 3
+            or len(sh.parts) == 3
+            and all(abs(v - ys[0]) <= 1e-12 * abs(ys[0]) for v in ys)
+        ):
             y = ys[0]
         else:
             raise Unsupported(f"PGM: unbalanced shunt {sh.name!r}")
         hid = next(ids)
-        shunts.append(dict(id=hid, node=m.node[sh.bus], status=1, g1=y.real, b1=y.imag,
-                           g0=y.real, b0=y.imag))  # fmt: skip
+        shunts.append({"id": hid, "node": m.node[sh.bus], "status": 1, "g1": y.real, "b1": y.imag,
+                           "g0": y.real, "b0": y.imag})  # fmt: skip
         m.shunts[hid] = sh.terminal
 
     def table(name: str, rows: list[dict[str, Any]]) -> Any:
@@ -185,9 +192,9 @@ def to_pgm(view: NetworkView) -> PgmModel:
     node_arr = initialize_array(DatasetType.input, ComponentType.node, len(nodes))
     node_arr["id"] = [n for n, _ in nodes]
     node_arr["u_rated"] = [u for _, u in nodes]
-    source = table("source", [dict(id=next(ids), node=internal, u_ref=src.v_mag / src.v_nom,
-                                   u_ref_angle=math.radians(src.angle_deg), sk=1e20,
-                                   rx_ratio=0.1, z01_ratio=1.0)])  # fmt: skip
+    source = table("source", [{"id": next(ids), "node": internal, "u_ref": src.v_mag / src.v_nom,
+                                   "u_ref_angle": math.radians(src.angle_deg), "sk": 1e20,
+                                   "rx_ratio": 0.1, "z01_ratio": 1.0}])  # fmt: skip
     m.input = {"node": node_arr, "source": source, "line": table("line", lines)}
     for name, rows in (("asym_line", asym), ("transformer", trafos), ("asym_load", loads),
                        ("shunt", shunts)):  # fmt: skip
