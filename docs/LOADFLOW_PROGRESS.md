@@ -20,7 +20,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L0 | Plan, progress log, scaffold | done (self-reviewed: scaffold only) | see git log "L0:" |
 | L1 | Results schema + comparator + NetworkIndex | done (review: FAIL, 1 blocker + 7 minor; all fixed with regression tests) | 6cf6948, 0d769ee, see git log "L1:" |
 | L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
-| L3 | B2 IEEE 13 + OpenDSS extensions + reference | todo | |
+| L3 | B2 IEEE 13 + OpenDSS extensions + reference | in-progress (review pending) | see git log "L3:" |
 | L4 | pandapower translator + runner | todo | |
 | L5 | Power Grid Model translator | todo | |
 | L6 | B3 MV/LV unbalanced | todo | |
@@ -54,3 +54,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   PowerTransformerEnd with connectionKind=I and 1- or 2-phase terminals (CGMES classes) instead of
   TransformerTank/asset info. Fixed taps come from RatioTapChanger.step (SSH). Constant Z and I loads
   are supported (pure LoadResponseCharacteristic). Frequency comes from BaseFrequency.
+- L3: the B2 OpenDSS reference (from CIM) vs the published IEEE 13 results: worst |dV| 0.0013 pu and
+  |d angle| 0.07 deg (all downstream of 670, explained by the distributed-load lumping); input
+  power 3576.7 kW vs 3577.2 kW published. Published package: IEEE PES feeder13.zip (data read from
+  the .doc; not committed).
