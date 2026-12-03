@@ -8,6 +8,12 @@ powers, keyed by mRID. In CIM it is a CGMES-style SV document:
   ``phase`` attribute nor more than one SvVoltage per node; both are CIM100 (as used by CDPSM).
 * `SvPowerFlow` per Terminal **and phase**: ``p`` and ``q`` in W and var, flowing from the node
   **into** the equipment (CGMES load sign convention).
+* **Per-conductor definition.** The SvPowerFlow of phase k is ``V_k * conj(I_k)``: the
+  phase-to-ground voltage of conductor k times the conjugate of the current in conductor k. This holds
+  for every connection, delta loads and delta windings included (it is what OpenDSS reports per
+  conductor). It is *not* the power of a delta branch (S_ab), which is what some solvers report for
+  delta elements. Translators must convert to the per-conductor form.
+* Neutral (``N``) conductors are not stored: neutrals are Kron-reduced in the benchmark networks.
 * Terminal currents are not stored. They follow exactly from the stored values:
   I = conj(S / V), with V taken from the SvVoltage of the terminal's node and the same phase (see
   `terminal_currents`). This avoids using any class outside CGMES for currents.
@@ -56,6 +62,8 @@ def terminal_currents(
     """
     out: dict[Key, complex] = {}
     for (term, phase), s in results.powers.items():
+        if phase == "N":
+            continue
         node = terminal_nodes.get(term)
         v = results.voltages.get((node, phase)) if node is not None else None
         if v is None or v == 0:
@@ -101,23 +109,29 @@ def to_sv_objects(
 def from_sv_objects(objects: Iterable[Any], solver: str = "") -> LoadFlowResults:
     """`LoadFlowResults` from SvVoltage / SvPowerFlow objects (other objects are ignored).
 
-    State variables without a phase, link or value are skipped. A phase-less (balanced)
-    SvVoltage is not a per-phase result and is skipped too.
+    State variables without a phase, link or any of their values (v and angle; p and q) are
+    incomplete and skipped, so they count as missing when compared. A phase-less (balanced)
+    SvVoltage is not a per-phase result and is skipped too. Two values for the same (mRID, phase)
+    raise `ValueError`.
     """
     res = LoadFlowResults(solver=solver)
     for obj in objects:
         if isinstance(obj, SvVoltage):
             tn = obj.topological_node
-            if tn is None or obj.phase is None or obj.v is None:
+            if tn is None or obj.phase is None or obj.v is None or obj.angle is None:
                 continue
-            res.voltages[(tn.mrid, obj.phase.value)] = cmath.rect(
-                obj.v, math.radians(obj.angle or 0.0)
-            )
+            key = (tn.mrid, obj.phase.value)
+            if key in res.voltages:
+                raise ValueError(f"two SvVoltage values for {key}")
+            res.voltages[key] = cmath.rect(obj.v, math.radians(obj.angle))
         elif isinstance(obj, SvPowerFlow):
             t = obj.terminal
-            if t is None or obj.phase is None:
+            if t is None or obj.phase is None or obj.p is None or obj.q is None:
                 continue
-            res.powers[(t.mrid, obj.phase.value)] = complex(obj.p or 0.0, obj.q or 0.0)
+            key = (t.mrid, obj.phase.value)
+            if key in res.powers:
+                raise ValueError(f"two SvPowerFlow values for {key}")
+            res.powers[key] = complex(obj.p, obj.q)
     return res
 
 

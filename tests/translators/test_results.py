@@ -109,3 +109,52 @@ def test_index_v_base_and_override():
     assert idx.v_base["tn1"] == pytest.approx(11000 / math.sqrt(3))
     assert idx.v_base["tn2"] == 12700.0
     assert idx.terminal_nodes == {"line.t1": "tn1", "line.t2": "tn2"}
+
+
+def test_delta_load_line_currents_recovered():
+    """Per-conductor S = V_k conj(I_k) of a delta load gives back the line currents exactly."""
+    v = {p: cmath.rect(6350.0, math.radians(a)) for p, a in (("A", 0), ("B", -120), ("C", 120))}
+    z = complex(500.0, 200.0)  # one delta branch AB only
+    i_ab = (v["A"] - v["B"]) / z
+    lines = {"A": i_ab, "B": -i_ab}
+    r = LoadFlowResults()
+    for p in "ABC":
+        r.voltages[("tn1", p)] = v[p]
+    for p, i in lines.items():
+        r.powers[("line.t1", p)] = v[p] * i.conjugate()
+    cur = terminal_currents(r, {"line.t1": "tn1"})
+    assert cur[("line.t1", "A")] == pytest.approx(i_ab)
+    assert cur[("line.t1", "B")] == pytest.approx(-i_ab)
+    # The branch power S_ab is not the per-conductor form: using it would give a wrong current.
+    s_ab = (v["A"] - v["B"]) * i_ab.conjugate()
+    assert abs((s_ab / v["A"]).conjugate() - i_ab) > 0.1 * abs(i_ab)
+
+
+def test_neutral_powers_ignored_for_currents():
+    r = results()
+    r.powers[("line.t1", "N")] = 1 + 1j
+    assert ("line.t1", "N") not in terminal_currents(r, {"line.t1": "tn1"})
+
+
+def test_incomplete_and_duplicate_state_variables():
+    from cim100 import SinglePhaseKind, SvPowerFlow
+    from cim100.translators.results import from_sv_objects
+
+    objs = network()
+    tn1, t1 = objs[1], objs[-2]
+    res = from_sv_objects([
+        SvVoltage(v=1.0, phase=SinglePhaseKind.A, topological_node=tn1),  # no angle
+        SvPowerFlow(p=1.0, phase=SinglePhaseKind.A, terminal=t1),  # no q
+    ])
+    assert res.voltages == {} and res.powers == {}
+    dup = [SvVoltage(v=1.0, angle=0.0, phase=SinglePhaseKind.A, topological_node=tn1)
+           for _ in range(2)]
+    with pytest.raises(ValueError, match="two SvVoltage"):
+        from_sv_objects(dup)
+
+
+def test_written_results_are_byte_identical():
+    a, b = io.BytesIO(), io.BytesIO()
+    write_results(results(), network(), a)
+    write_results(results(), network(), b)
+    assert a.getvalue() == b.getvalue()

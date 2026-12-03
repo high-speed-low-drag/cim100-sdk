@@ -60,3 +60,28 @@ def test_missing_values_fail_and_extra_counted():
     assert c.missing == ["voltage tn2.A", "current line.t2.A"]
     assert c.extra == 1
     assert "Missing from candidate (2)" in c.summary()
+
+
+def test_empty_reference_does_not_pass():
+    from cim100.translators.results import LoadFlowResults
+
+    idx = index_network(network())
+    c = compare(LoadFlowResults(), results(), idx)
+    assert not c.passed and "No data" in c.summary()
+
+
+def test_node_without_base_is_reported():
+    idx = index_network(network())
+    del idx.v_base["tn2"]
+    c = compare(results(), results(), idx)
+    assert "base voltage of node tn2" in c.missing and not c.passed
+
+
+def test_voltage_angle_ignored_at_dead_node():
+    idx = index_network(network())
+    ref, cand = results(), results()
+    for r in (ref, cand):
+        r.voltages[("tn2", "C")] = 1e-3
+    cand.voltages[("tn2", "C")] = -1e-3  # 180 deg off, but |V| is ~0
+    c = compare(ref, cand, idx)
+    assert c.stats[1].failed == 0

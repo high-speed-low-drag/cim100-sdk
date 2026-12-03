@@ -22,6 +22,7 @@ class Tolerances:
 
     v_mag_pu: float = 1e-4
     v_angle_deg: float = 0.05
+    v_angle_min_pu: float = 0.01  # voltage angles judged only where |V| > this (pu)
     i_mag_rel: float = 5e-3
     i_mag_abs: float = 0.01  # A
     i_angle_deg: float = 0.1
@@ -58,7 +59,9 @@ class Comparison:
 
     @property
     def passed(self) -> bool:
-        return not self.missing and all(s.failed == 0 for s in self.stats)
+        """No missing values, no failures, and at least one voltage and one current compared."""
+        has_data = self.stats[0].compared > 0 and self.stats[2].compared > 0
+        return has_data and not self.missing and all(s.failed == 0 for s in self.stats)
 
     def summary(self) -> str:
         """Markdown table of the worst errors plus the verdict."""
@@ -75,6 +78,8 @@ class Comparison:
                 f"| {s.name} | {s.compared} | {s.failed} | {s.worst:.3g} {s.unit} | {s.limit} "
                 f"| {where} |"
             )
+        if self.stats[0].compared == 0 or self.stats[2].compared == 0:
+            lines += ["", "No data: the reference has no voltages or no currents to compare."]
         if self.missing:
             shown = ", ".join(self.missing[:10]) + (" ..." if len(self.missing) > 10 else "")
             lines += ["", f"Missing from candidate ({len(self.missing)}): {shown}"]
@@ -118,7 +123,11 @@ def compare(
     """Compare `candidate` against `reference` on the network described by `index`."""
     tol = tol or Tolerances()
     vm = QuantityStats("Voltage magnitude", "pu", f"<= {tol.v_mag_pu:g} pu")
-    va = QuantityStats("Voltage angle", "deg", f"<= {tol.v_angle_deg:g} deg")
+    va = QuantityStats(
+        "Voltage angle",
+        "deg",
+        f"<= {tol.v_angle_deg:g} deg where |V| > {tol.v_angle_min_pu:g} pu",
+    )
     im = QuantityStats(
         "Current magnitude", "A", f"<= max({tol.i_mag_rel:.2%}, {tol.i_mag_abs:g} A)"
     )
@@ -129,17 +138,21 @@ def compare(
     )
     missing: list[str] = []
 
+    no_base = sorted({n for n, _ in reference.voltages if n not in index.v_base})
+    missing += [f"base voltage of node {n}" for n in no_base]
+    ref_v = {k: v for k, v in reference.voltages.items() if k[0] in index.v_base}
+
     def v_mag(key: Key, r: complex, c: complex) -> tuple[float, bool]:
         err = abs(abs(c) - abs(r)) / index.v_base[key[0]]
         return err, err <= tol.v_mag_pu
 
-    def v_ang(key: Key, r: complex, c: complex) -> tuple[float, bool]:
+    def v_ang(key: Key, r: complex, c: complex) -> tuple[float, bool] | None:
+        if abs(r) <= tol.v_angle_min_pu * index.v_base[key[0]]:
+            return None
         err = angle_diff(_deg(c), _deg(r))
         return err, err <= tol.v_angle_deg
 
-    extra = _compare_set(
-        reference.voltages, candidate.voltages, "voltage", missing, [(vm, v_mag), (va, v_ang)]
-    )
+    extra = _compare_set(ref_v, candidate.voltages, "voltage", missing, [(vm, v_mag), (va, v_ang)])
 
     i_ref = terminal_currents(reference, index.terminal_nodes)
     i_cand = terminal_currents(candidate, index.terminal_nodes)

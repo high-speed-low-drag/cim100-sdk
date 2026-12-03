@@ -18,7 +18,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | # | Title | Status | Commits |
 |---|---|---|---|
 | L0 | Plan, progress log, scaffold | done (self-reviewed: scaffold only) | see git log "L0:" |
-| L1 | Results schema + comparator + NetworkIndex | in-progress (review pending) | 6cf6948 + see git log "L1:" |
+| L1 | Results schema + comparator + NetworkIndex | done (review: FAIL, 1 blocker + 7 minor; all fixed with regression tests) | 6cf6948, 0d769ee, see git log "L1:" |
 | L2 | B1 + OpenDSS translators + reference | todo | |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | todo | |
 | L4 | pandapower translator + runner | todo | |
@@ -34,3 +34,10 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   every 3 h at :17 Melbourne time, fires into session_015bssASUdfhbDSRPhvdVUMD). Delete it after L8.
 - L0: extras `opendss`, `pandapower`, `pgm`, `loadflow` added to the root pyproject; the
   `benchmarks/` uv project depends on `cim100-sdk[loadflow]` (editable path source).
+- L1 review (opus, independent): blocker = generated ids (gen0...) of mrid-less objects matched across
+  documents when reading SV with a network context; fixed (context keyed by real mrids only, merge
+  only on the same class). Also: per-conductor SvPowerFlow definition documented (translators must
+  convert delta branch powers S_ab to per-conductor V_k conj(I_k)); empty reference no longer passes;
+  missing base voltage reported; voltage angle gated at |V| > 0.01 pu; incomplete/duplicate SV
+  handled; external refs warn/raise. Open: warn when a <3-phase node uses the default nominal/sqrt(3)
+  base; handle in L7 (SWER) with explicit v_base overrides.

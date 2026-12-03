@@ -31,6 +31,7 @@ from __future__ import annotations
 import io
 import os
 import re
+import warnings
 import xml.etree.ElementTree as ET
 
 from cim100._runtime import CimCompound, CimEnum, CimObject
@@ -153,6 +154,7 @@ def _build(
     if header is not None:
         root.append(_header_element(header))
     refs = {o: _wire_ids(i) for o, i in ids.items()}
+    taken = {i: o for o, i in ids.items()}
     warned: set[str] = set()
     for obj in objs:
         plan = class_plan(type(obj))
@@ -171,11 +173,11 @@ def _build(
             if e.many:
                 targets = sorted((t for t in v if t in order), key=order.__getitem__)
                 if external_references:
-                    targets += sorted(_external_ids(t for t in v if t not in order))
+                    targets += sorted(_external_ids((t for t in v if t not in order), taken))
             else:
                 targets = [v] if v is not None and v in order else []
                 if external_references and v is not None and v not in order:
-                    targets = _external_ids([v])
+                    targets = _external_ids([v], taken)
             tag = e.qname
             if targets:
                 warn_roleless(e, warned)
@@ -187,9 +189,24 @@ def _build(
     return root
 
 
-def _external_ids(targets: Any) -> list[str]:
-    """Mrids of association targets outside the written set (targets without an mrid are skipped)."""
-    return [m for t in targets if isinstance(m := getattr(t, "mrid", None), str) and m]
+def _external_ids(targets: Any, taken: dict[str, Any]) -> list[str]:
+    """Mrids of association targets outside the written set.
+
+    A target without an mrid cannot be referenced and is skipped with a warning. An mrid that is
+    also the id of a written object would point at the wrong object, so it raises `ValueError`.
+    """
+    out = []
+    for t in targets:
+        m = getattr(t, "mrid", None)
+        if not (isinstance(m, str) and m):
+            warnings.warn(
+                f"external {type(t).__name__} has no mrid; reference not written", stacklevel=4
+            )
+            continue
+        if m in taken:
+            raise ValueError(f"external reference {m!r} clashes with the id of a written object")
+        out.append(m)
+    return out
 
 
 def _declare_extra_namespaces(root: ET.Element) -> None:
@@ -310,9 +327,15 @@ class _Reader(ReaderBase):
                 continue
             key = normalize_id(ref)
             obj = doc.by_id.get(key)
-            if obj is None and key in self._context:  # described again: merge into the context
-                obj = doc.by_id[key] = self._context[key]
+            ctx = self._context.get(key)
+            if obj is None and ctx is not None and type(ctx) is cls:
+                obj = doc.by_id[key] = ctx  # described again: merge into the context object
                 doc.objects.append(obj)
+            elif obj is None and ctx is not None:
+                self.warn(
+                    f"id {key!r} is a {type(ctx).__name__} in the context and a {local} here; "
+                    "read as a new object"
+                )
             if obj is None:
                 plan = class_plan(cls)  # type: ignore[arg-type]
                 obj = cls(mrid=key) if plan.mrid_name else cls()  # type: ignore[operator]
@@ -389,7 +412,9 @@ class _Reader(ReaderBase):
             self.warn(f"{spec.prop} has no rdf:resource (nested objects are not supported)")
             return
         key = normalize_id(ref)
-        target = self.doc.by_id.get(key) or self._context.get(key)
+        target = self.doc.by_id.get(key)
+        if target is None:
+            target = self._context.get(key)
         if target is None:
             self.doc.dangling.append((src, spec.prop, ref))
             self.warn(f"dangling reference in {spec.prop}")
@@ -474,10 +499,11 @@ def read_cimxml(
 def _context_ids(context: CimDocument | Iterable[CimObject] | None) -> dict[str, CimObject]:
     if context is None:
         return {}
-    if isinstance(context, CimDocument):
-        return dict(context.by_id)
+    # Only real mrids: objects without one get generated ids (gen0, ...) that are local to each
+    # document and must never match across documents.
+    objs = context.objects if isinstance(context, CimDocument) else context
     ids: dict[str, CimObject] = {}
-    for obj in context:
+    for obj in objs:
         mrid = getattr(obj, "mrid", None)
         if isinstance(mrid, str) and mrid:
             ids[mrid] = obj  # the writer's id is the mrid itself (see `assign_ids`)
