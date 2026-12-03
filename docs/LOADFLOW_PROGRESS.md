@@ -23,7 +23,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | done (review: PASS WITH NITS, all fixed) | 161721b, see git log "L3:" |
 | L4 | pandapower translator + runner | done | see git log "L4:" |
 | L5 | Power Grid Model translator | in-progress (review pending) | d36b43d, see git log "L5:" |
-| L6 | B3 MV/LV unbalanced | todo | |
+| L6 | B3 MV/LV unbalanced | done | see git log "L6:" |
 | L7 | B4 SWER | todo | |
 | L8 | Report, docs, final review, PR | todo | |
 
@@ -87,3 +87,10 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   (LV-first case verified); tap_size in volts; asym_load const P/I/Z (wye only); balanced shunt.
   Cross-checked against OpenDSS: 3.5e-8 pu (sequence lines, LV-first Dyn11 with tap, cap, P/Z/I loads)
   and 1.6e-12 pu (untransposed phase-matrix lines). B1: PASS; B2: unsupported (1-/2-phase buses).
+- L6: B3 = 102 buses: 22 kV OH backbone (sequence data), 900 kvar cap, six Dyn11 22/0.433 kV
+  substations (three on HV taps -2.5/-5 %), 2 x 7-pole LV circuits each (Kron-reduced 4-wire
+  sequence data), seeded single-phase residential loads skewed to phase A (60/25/15 %) plus two
+  three-phase commercial loads. LV phase means A/B/C = 1.049/1.088/1.111 pu (min 0.973, max
+  1.162 pu: heavy unbalance + neutral shift by design). OpenDSS / pandapower / PGM all PASS
+  (worst 1.2e-7 pu, 1.2e-4 A).
+
