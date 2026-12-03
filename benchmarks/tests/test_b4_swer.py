@@ -29,7 +29,7 @@ def test_isolating_transformer_draws_equal_and_opposite_currents(solved, iso, ph
     assert abs(i1 + i2) < 1e-5 * abs(i1)  # currents are derived from S/V (solver tolerance)
 
 
-def test_swer_return_is_through_earth(solved):
+def test_swer_current_continuity_and_tap(solved):
     """SWER current leaving the isolating transformer equals the line current (single conductor)
     and the SWER secondary voltage is the 12.7 kV system scaled by the +5 % tap."""
     ref, idx, by_name, cur = solved

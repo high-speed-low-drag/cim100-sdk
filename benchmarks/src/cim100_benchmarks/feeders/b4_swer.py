@@ -8,20 +8,26 @@ Modelled on the rural Australian networks in examples/mvlv-networks (SMR8, KLO14
 * A "1-colour" distribution transformer on the 22 kV network: phase A to earth (12.7 kV winding),
   25 kVA, feeding a single-phase LV customer.
 * Two isolating transformers (22 kV phase-to-phase winding -> 12.7 kV SWER winding, the
-  "2-colour" units in the source data): ISO1 on phases BC (200 kVA, +5 % tap), ISO2 on AB (100 kVA).
+  "2-colour" units in the source data): ISO1 on phases BC (200 kVA, +5 % tap), ISO2 on AB
+  (100 kVA, +2.5 % tap).
   As in the source data, the SWER conductor is phase ``A`` on the SWER side.
 * SWER lines: one 3/4/2.5 ACSR conductor with earth return, as a 1 x 1 PerLengthPhaseImpedance
   (Carson: earth resistivity 100 ohm-m, r = 1.40 + 0.049 ohm/km, x = 0.78 ohm/km,
   b = 2.1 uS/km). About 84 km of SWER line in total; the line charging is part of the test.
 * A 15 kvar SWER shunt reactor (compensating line charging, as is usual on long SWER lines).
-* Single-phase 12.7/0.25 kV distribution transformers (10 and 25 kVA) with a short single-phase
-  LV service (phase + neutral, Kron-reduced to 1 x 1) and a customer load: constant power, plus
+* Single-phase 12.7/0.25 kV distribution transformers (10 and 25 kVA, z = 3 %, X/R = 1.5) with a
+  short single-phase LV service (phase + neutral loop impedance as a 1 x 1 matrix, like the
+  neutral-in-Z0 convention of B3) and a customer load: constant power, plus
   one constant-impedance and one constant-current load.
 
 Base voltages: CIM BaseVoltage.nominalVoltage is line-to-line, so the SWER buses use 22 kV
 (12.7 kV phase-to-ground) and single-phase LV buses 433 V (250 V phase-to-ground). Per-unit values
 are then the usual V_phase-ground / (V_nominal / sqrt 3) everywhere. (The source data uses 12.7 kV
 and 0.24 kV BaseVoltages for these buses instead.)
+
+Polarity of a phase-to-phase winding: its voltage is V(first phase in ABC order) - V(second), e.g.
+V_B - V_C for ISO1. The SWER bus angles depend on this. Earth electrode resistances (and the earth
+potential rise at the isolating and distribution transformers) are not modelled.
 
 pandapower and Power Grid Model have no single-phase buses or branches, so this feeder is expected
 to be unsupported by both.
@@ -37,6 +43,7 @@ from cim100 import (
     EnergyConsumerPhase,
     EnergySource,
     LinearShuntCompensator,
+    LinearShuntCompensatorPhase,
     LoadResponseCharacteristic,
     PerLengthSequenceImpedance,
     PhaseCode,
@@ -65,7 +72,7 @@ BACKBONE = {"B01": ("ZS", 8.0), "B02": ("B01", 6.0), "B03": ("B02", 10.0),
 THREE_PHASE_LOADS = {"B02": (300e3, 100e3), "B04": (150e3, 50e3)}
 
 # Isolating transformer: (22 kV bus, primary phases, kVA, tap steps of 2.5 % on the SWER side)
-ISOLATING = {"ISO1": ("B03", "BC", 200.0, 2), "ISO2": ("B04", "AB", 100.0, 0)}
+ISOLATING = {"ISO1": ("B03", "BC", 200.0, 2), "ISO2": ("B04", "AB", 100.0, 1)}
 # SWER bus -> (parent, km); the "<iso>.00" buses are the isolating transformer secondaries
 SWER_LINES = {
     "S1.01": ("S1.00", 12.0), "S1.02": ("S1.01", 9.0), "S1.03": ("S1.02", 11.0),
@@ -125,22 +132,24 @@ def build() -> list:
 
     swer = b.phase_impedance("SWER 3/4/2.5 ACSR earth return", "A", _diag(1.449), _diag(0.783),
                              _diag(2.11e-6), KM, KM)  # fmt: skip
-    service = b.phase_impedance("LV service 2x25 Kron-reduced", "A", _diag(1.20), _diag(0.16),
+    service = b.phase_impedance("LV service 2x25 loop", "A", _diag(2.40), _diag(0.16),
                                 _diag(0.0), KM, KM)  # fmt: skip
 
     def single_phase_tx(name: str, kva: float, hv: tuple[str, str, float],
                         lv: tuple[str, float], tap: int = 0) -> None:  # fmt: skip
         """Two single-phase (connectionKind I) windings: hv = (bus, phases, ratedU),
-        lv = (bus, ratedU); the LV terminal is phase A. z = 4 %, X/R = 3, on the HV winding."""
+        lv = (bus, ratedU); the LV terminal is phase A. Impedance on the HV winding: z = 4 %,
+        X/R = 3 for the isolating transformers, z = 3 %, X/R = 1.5 for units of 25 kVA or less."""
         tx = b.equipment(PowerTransformer, name)
         s = kva * 1e3
         zb = hv[2] ** 2 / s
-        r = 0.04 * zb / math.sqrt(10)
+        z, xr = (0.03, 1.5) if kva <= 25 else (0.04, 3.0)
+        r = z * zb / math.sqrt(1 + xr * xr)
         for end, (bus, phases, u) in ((1, hv), (2, (lv[0], "A", lv[1]))):
             e = b.add(
                 PowerTransformerEnd, f"{name}.e{end}", power_transformer=tx, end_number=end,
                 base_voltage=b.base_voltage(MV if end == 1 or lv[1] == SWER else LV),
-                rated_u=u, rated_s=s, r=r if end == 1 else 0.0, x=3 * r if end == 1 else 0.0,
+                rated_u=u, rated_s=s, r=r if end == 1 else 0.0, x=xr * r if end == 1 else 0.0,
                 connection_kind=WindingConnection.I, phase_angle_clock=0, grounded=True,
                 terminal=b.terminal(tx, end, bus, PhaseCode(phases)),
             )  # fmt: skip
@@ -182,6 +191,9 @@ def build() -> list:
         phase_connection=PhaseShuntConnectionKind.Y, grounded=True, sections=1.0,
         normal_sections=1, maximum_sections=1, b_per_section=-15e3 / SWER**2, g_per_section=0.0,
     )  # fmt: skip
+    b.add(LinearShuntCompensatorPhase, "Reactor S1.04.A", shunt_compensator=reactor,
+          phase=SinglePhaseKind.A, sections=1.0, normal_sections=1, maximum_sections=1,
+          b_per_section=-15e3 / SWER**2, g_per_section=0.0)  # fmt: skip
     b.terminal(reactor, 1, "S1.04", PhaseCode.A)
 
     for bus, (kva, kw, model) in SWER_SUBS.items():

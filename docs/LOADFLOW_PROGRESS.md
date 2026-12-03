@@ -114,4 +114,15 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   the view; PGM load/shunt results only for connected phases; dead code removed. New tests: 60 Hz
   cases, I/Z load with BaseVoltage != bus, inconsistent clock, single-phase load result phases,
   duplicate shunt phases.
+- L6/L7 review (opus): numerically sound and reproducible; OpenDSS Reactor kv semantics and the
+  SWER tap direction confirmed by experiment. Applied: B3 realism (lumped 3.2 MW "rest of feeder"
+  MV loads so the tail sags to 0.958 pu; boost taps only on DS3/DS5 at -2.5 %; LV now
+  0.944-1.103 pu instead of up to 1.16) and wording (LV neutral folded into Z0, not Kron-reduced);
+  phase-to-phase winding polarity documented (V of first phase in ABC order minus the second);
+  B4 reactor gets a LinearShuntCompensatorPhase row; LV service uses the phase+neutral loop
+  impedance; small single-phase units z = 3 %, X/R = 1.5; ISO2 +2.5 % tap (far customer 0.962 pu);
+  earth electrodes noted as not modelled; single-phase transformer numpy test now covers taps
+  (+5 %, -2.5 %) on both polarities.
+- L8 (in progress): report generator (`cim100-bench report`, docs/BENCHMARK_REPORT.md); phase-less
+  CGMES summary SV records; benchmarks/README.md with "Deviations from CGMES".
 

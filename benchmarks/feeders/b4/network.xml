@@ -15,14 +15,14 @@
   <cim:ACLineSegment rdf:ID="_2531d10f-6717-53e7-9cd9-591bdcd6fec5">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S1.05.LV-S1.05.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
   <cim:ACLineSegment rdf:ID="_2564381b-9aaf-5815-8813-e7a8f487b59b">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S1.06.LV-S1.06.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
@@ -36,14 +36,14 @@
   <cim:ACLineSegment rdf:ID="_490dc09a-ea50-5a65-ad96-a3264ff38de3">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S1.02.LV-S1.02.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
   <cim:ACLineSegment rdf:ID="_573caff3-2418-55ec-bdcd-4433edf44791">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S1.03.LV-S1.03.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
@@ -85,7 +85,7 @@
   <cim:ACLineSegment rdf:ID="_9d4e8ba7-9c44-5b34-97c4-335f83bb2834">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S2.02.LV-S2.02.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
@@ -99,14 +99,14 @@
   <cim:ACLineSegment rdf:ID="_ab799b1c-fe05-5057-930d-74d9df5ce193">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S2.01.LV-S2.01.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
   <cim:ACLineSegment rdf:ID="_abaeacd9-473f-5b82-98f6-3cfb744e087b">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S1.04.LV-S1.04.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
@@ -127,7 +127,7 @@
   <cim:ACLineSegment rdf:ID="_c4f6f924-beca-5b66-957c-059fe0095cc5">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>B05.LV-B05.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
@@ -141,7 +141,7 @@
   <cim:ACLineSegment rdf:ID="_e17e3882-fe83-51df-a55a-af734c5927d4">
     <cim:Conductor.length>60.0</cim:Conductor.length>
     <cim:IdentifiedObject.name>S1.01.LV-S1.01.LV.C</cim:IdentifiedObject.name>
-    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:ACLineSegment>
@@ -637,6 +637,16 @@
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_59ce4973-e69d-5fd0-a483-5943ac8a3bd0" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_a0774c48-23cc-53f9-b236-3088b11a1867" />
   </cim:LinearShuntCompensator>
+  <cim:LinearShuntCompensatorPhase rdf:ID="_4631bdf0-34e8-59b6-a6c1-7f6e36f389ef">
+    <cim:IdentifiedObject.name>Reactor S1.04.A</cim:IdentifiedObject.name>
+    <cim:LinearShuntCompensatorPhase.bPerSection>-9.297520661157023e-05</cim:LinearShuntCompensatorPhase.bPerSection>
+    <cim:LinearShuntCompensatorPhase.gPerSection>0.0</cim:LinearShuntCompensatorPhase.gPerSection>
+    <cim:ShuntCompensatorPhase.maximumSections>1</cim:ShuntCompensatorPhase.maximumSections>
+    <cim:ShuntCompensatorPhase.normalSections>1</cim:ShuntCompensatorPhase.normalSections>
+    <cim:ShuntCompensatorPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:ShuntCompensatorPhase.sections>1.0</cim:ShuntCompensatorPhase.sections>
+    <cim:ShuntCompensatorPhase.ShuntCompensator rdf:resource="#_561597d6-7afe-52ba-a8de-fe105a6dd38f" />
+  </cim:LinearShuntCompensatorPhase>
   <cim:LoadResponseCharacteristic rdf:ID="_59555cca-6f10-5154-ad68-c64b98d04d2c">
     <cim:IdentifiedObject.name>Constant impedance</cim:IdentifiedObject.name>
     <cim:LoadResponseCharacteristic.exponentModel>false</cim:LoadResponseCharacteristic.exponentModel>
@@ -667,8 +677,8 @@
     <cim:LoadResponseCharacteristic.qConstantImpedance>0.0</cim:LoadResponseCharacteristic.qConstantImpedance>
     <cim:LoadResponseCharacteristic.qConstantPower>0.0</cim:LoadResponseCharacteristic.qConstantPower>
   </cim:LoadResponseCharacteristic>
-  <cim:PerLengthPhaseImpedance rdf:ID="_05c8cbb2-8620-5d34-b2a2-1aa25855d23f">
-    <cim:IdentifiedObject.name>LV service 2x25 Kron-reduced</cim:IdentifiedObject.name>
+  <cim:PerLengthPhaseImpedance rdf:ID="_829f76f7-f974-5f3b-8902-6aa58bb08f18">
+    <cim:IdentifiedObject.name>LV service 2x25 loop</cim:IdentifiedObject.name>
     <cim:PerLengthPhaseImpedance.conductorCount>1</cim:PerLengthPhaseImpedance.conductorCount>
   </cim:PerLengthPhaseImpedance>
   <cim:PerLengthPhaseImpedance rdf:ID="_e153874f-eda3-5517-b1ea-68f597809110">
@@ -690,10 +700,10 @@
     <cim:PhaseImpedanceData.b>0.0</cim:PhaseImpedanceData.b>
     <cim:PhaseImpedanceData.column>1</cim:PhaseImpedanceData.column>
     <cim:PhaseImpedanceData.g>0.0</cim:PhaseImpedanceData.g>
-    <cim:PhaseImpedanceData.r>0.0012</cim:PhaseImpedanceData.r>
+    <cim:PhaseImpedanceData.r>0.0024</cim:PhaseImpedanceData.r>
     <cim:PhaseImpedanceData.row>1</cim:PhaseImpedanceData.row>
     <cim:PhaseImpedanceData.x>0.00016</cim:PhaseImpedanceData.x>
-    <cim:PhaseImpedanceData.PhaseImpedance rdf:resource="#_05c8cbb2-8620-5d34-b2a2-1aa25855d23f" />
+    <cim:PhaseImpedanceData.PhaseImpedance rdf:resource="#_829f76f7-f974-5f3b-8902-6aa58bb08f18" />
   </cim:PhaseImpedanceData>
   <cim:PhaseImpedanceData rdf:ID="_gen1">
     <cim:PhaseImpedanceData.b>2.1100000000000004e-09</cim:PhaseImpedanceData.b>
@@ -752,10 +762,10 @@
     <cim:IdentifiedObject.name>S1.06 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>204.07231833619946</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>268.474894973011</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>612.2169550085983</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>402.71234245951644</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_cbe74553-f077-5fcf-8349-f90002bd072e" />
@@ -766,10 +776,10 @@
     <cim:IdentifiedObject.name>B05 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>107.38995798920439</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>161.08493698380659</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7fe1a242-468b-584a-bd7f-2ab6153d6318" />
@@ -850,10 +860,10 @@
     <cim:IdentifiedObject.name>S1.01 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>107.38995798920439</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>161.08493698380659</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_0b07fed3-9de5-5f0f-9a72-b130ea76dc34" />
@@ -920,10 +930,10 @@
     <cim:IdentifiedObject.name>S1.05 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>107.38995798920439</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>161.08493698380659</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_b840d437-1cce-506e-a72c-26ecce36bd3f" />
@@ -934,10 +944,10 @@
     <cim:IdentifiedObject.name>S1.02 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>204.07231833619946</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>268.474894973011</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>612.2169550085983</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>402.71234245951644</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_7d0a16de-a3bf-5345-b1ad-2890bbf685a5" />
@@ -962,10 +972,10 @@
     <cim:IdentifiedObject.name>S2.01 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>107.38995798920439</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>161.08493698380659</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_adaf0b17-ee66-594b-bdb1-f5d74d348773" />
@@ -990,10 +1000,10 @@
     <cim:IdentifiedObject.name>S2.02 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>107.38995798920439</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>161.08493698380659</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_0a073f76-d9d8-530d-b774-e5d105e8f0a3" />
@@ -1004,10 +1014,10 @@
     <cim:IdentifiedObject.name>S1.04 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>204.07231833619946</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>268.474894973011</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>10000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>612.2169550085983</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>402.71234245951644</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_d813de6f-b3ee-54ae-904d-ca89202dc845" />
@@ -1032,10 +1042,10 @@
     <cim:IdentifiedObject.name>S1.03 lvtx.e1</cim:IdentifiedObject.name>
     <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.I" />
     <cim:PowerTransformerEnd.phaseAngleClock>0</cim:PowerTransformerEnd.phaseAngleClock>
-    <cim:PowerTransformerEnd.r>81.62892733447977</cim:PowerTransformerEnd.r>
+    <cim:PowerTransformerEnd.r>107.38995798920439</cim:PowerTransformerEnd.r>
     <cim:PowerTransformerEnd.ratedS>25000.0</cim:PowerTransformerEnd.ratedS>
     <cim:PowerTransformerEnd.ratedU>12701.705922171768</cim:PowerTransformerEnd.ratedU>
-    <cim:PowerTransformerEnd.x>244.8867820034393</cim:PowerTransformerEnd.x>
+    <cim:PowerTransformerEnd.x>161.08493698380659</cim:PowerTransformerEnd.x>
     <cim:TransformerEnd.endNumber>1</cim:TransformerEnd.endNumber>
     <cim:TransformerEnd.grounded>true</cim:TransformerEnd.grounded>
     <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#_3c06f629-ba9a-56e3-9524-fda9e6d8729e" />
@@ -1056,6 +1066,19 @@
     <cim:TransformerEnd.BaseVoltage rdf:resource="#_f067f3d0-62b1-574f-9fed-f907a7b47b86" />
     <cim:TransformerEnd.Terminal rdf:resource="#_20ca90c0-3ee3-503a-ac1c-ba60de1a84a2" />
   </cim:PowerTransformerEnd>
+  <cim:RatioTapChanger rdf:ID="_10581f38-2e38-58d3-8477-f3f524d1341c">
+    <cim:IdentifiedObject.name>ISO2.tap</cim:IdentifiedObject.name>
+    <cim:RatioTapChanger.stepVoltageIncrement>2.5</cim:RatioTapChanger.stepVoltageIncrement>
+    <cim:TapChanger.controlEnabled>false</cim:TapChanger.controlEnabled>
+    <cim:TapChanger.highStep>4</cim:TapChanger.highStep>
+    <cim:TapChanger.lowStep>-2</cim:TapChanger.lowStep>
+    <cim:TapChanger.ltcFlag>false</cim:TapChanger.ltcFlag>
+    <cim:TapChanger.neutralStep>0</cim:TapChanger.neutralStep>
+    <cim:TapChanger.neutralU>12701.705922171768</cim:TapChanger.neutralU>
+    <cim:TapChanger.normalStep>1</cim:TapChanger.normalStep>
+    <cim:TapChanger.step>1.0</cim:TapChanger.step>
+    <cim:RatioTapChanger.TransformerEnd rdf:resource="#_30237752-cedc-5774-9260-b637ea982ced" />
+  </cim:RatioTapChanger>
   <cim:RatioTapChanger rdf:ID="_8ac53fab-d7ed-572c-8bfb-7d2095237d2d">
     <cim:IdentifiedObject.name>ISO1.tap</cim:IdentifiedObject.name>
     <cim:RatioTapChanger.stepVoltageIncrement>2.5</cim:RatioTapChanger.stepVoltageIncrement>

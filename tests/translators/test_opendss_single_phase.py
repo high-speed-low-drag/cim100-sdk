@@ -23,6 +23,7 @@ from cim100 import (
     PhaseShuntConnectionKind,
     PowerTransformer,
     PowerTransformerEnd,
+    RatioTapChanger,
     SinglePhaseKind,
     Terminal,
     TopologicalNode,
@@ -38,7 +39,7 @@ LOAD = 120e3 + 40e3j
 Q_HV, Q_LV = 300e3, 20e3  # reactor ratings (three-phase total at HV, single-phase at LV)
 
 
-def network(hv_phases: str):
+def network(hv_phases: str, tap_steps: int = 0):
     objs = []
     bv = BaseVoltage(mrid="bv", nominal_voltage=HV)
     objs.append(bv)
@@ -70,6 +71,10 @@ def network(hv_phases: str):
                                 connection_kind=WindingConnection.I, grounded=True,
                                 terminal=term(tx, k, n, ph))
         )  # fmt: skip
+    if tap_steps:  # on the LV (SWER) winding, 2.5 % per step
+        objs.append(RatioTapChanger(mrid="tap", transformer_end=objs[-1], step=float(tap_steps),
+                                    neutral_step=0, step_voltage_increment=2.5,
+                                    control_enabled=False))  # fmt: skip
     ec = EnergyConsumer(mrid="load", base_voltage=bv, phase_connection=PhaseShuntConnectionKind.Y)
     objs += [ec, EnergyConsumerPhase(energy_consumer=ec, phase=SinglePhaseKind.A, p=LOAD.real,
                                      q=LOAD.imag)]  # fmt: skip
@@ -84,13 +89,13 @@ def network(hv_phases: str):
     return objs
 
 
-def numpy_solve(hv_phases: str):
+def numpy_solve(hv_phases: str, tap: float = 1.0):
     """Nodes 0-2 HV A, B, C; node 3 the SWER conductor; ground is the reference."""
     p, q = ("ABC".index(c) for c in hv_phases)
     Y = np.zeros((4, 4), complex)
     zs = np.array(seq_to_phase(Z1, Z0))
     Y[:3, :3] += np.linalg.inv(zs)
-    a = HV / LV_RATED
+    a = HV / (LV_RATED * tap)  # impedance stays in ohms on the untapped (HV) side
     z_unit = Z_PU * HV**2 / S  # referred to the HV winding
     c = np.zeros((2, 4))
     c[0, p], c[0, q] = 1, -1  # HV winding voltage V_p - V_q
@@ -115,10 +120,12 @@ def numpy_solve(hv_phases: str):
     return v, i_tx
 
 
+@pytest.mark.parametrize("tap_steps", [0, 2, -1])
 @pytest.mark.parametrize("hv_phases", ["BC", "AB"])
-def test_phase_to_phase_single_phase_transformer_matches_numpy(hv_phases):
-    res = opendss.solve(build_view(network(hv_phases), "t"))
-    v, i_tx = numpy_solve(hv_phases)
+def test_phase_to_phase_single_phase_transformer_matches_numpy(hv_phases, tap_steps):
+    """Polarity: the winding voltage is V(first phase in ABC order) - V(second)."""
+    res = opendss.solve(build_view(network(hv_phases, tap_steps), "t"))
+    v, i_tx = numpy_solve(hv_phases, 1 + 0.025 * tap_steps)
     base = HV / math.sqrt(3)
     for k, ph in enumerate("ABC"):
         assert abs(res.voltages[("tn-H", ph)] - v[k]) / base < 1e-7

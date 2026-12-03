@@ -12,7 +12,7 @@ Reference: OpenDSS (DSS C-API 0.14.5).
 |---|---|---|---|---|---|---|
 | b1 | B1 balanced 10-bus radial feeder (11 kV) | 10 (10 x 3-ph) | 8 | 1 | 8 | 0 |
 | b2 | B2 IEEE 13 Node Test Feeder | 14 (9 x 3-ph, 3 x 2-ph, 2 x 1-ph) | 11 | 4 | 10 | 2 |
-| b3 | B3 artificial 22 kV / 400 V MV-LV feeder with heavy unbalance | 102 (102 x 3-ph) | 95 | 6 | 86 | 1 |
+| b3 | B3 artificial 22 kV / 400 V MV-LV feeder with heavy unbalance | 102 (102 x 3-ph) | 95 | 6 | 89 | 1 |
 | b4 | B4 artificial rural 22 kV feeder with 12.7 kV SWER systems | 34 (6 x 3-ph, 28 x 1-ph) | 22 | 11 | 11 | 1 |
 
 ## Results
@@ -35,8 +35,8 @@ Solvers: `opendss` = OpenDSS (DSS C-API 0.14.5); `pandapower` = pandapower 3.5.6
 | b1 | pgm | 2.5e-08 | 3.6e-07 | 1.3e-05 | 5.8e-05 |
 | b2 | opendss | 0 | 0 | 0 | 0 |
 | b3 | opendss | 0 | 0 | 0 | 0 |
-| b3 | pandapower | 1.2e-07 | 6.0e-06 | 1.2e-04 | 2.4e-04 |
-| b3 | pgm | 5.9e-08 | 1.1e-06 | 5.4e-05 | 2.3e-04 |
+| b3 | pandapower | 1.4e-07 | 8.6e-06 | 1.6e-04 | 1.4e-04 |
+| b3 | pgm | 5.9e-08 | 1.0e-06 | 2.1e-05 | 1.7e-04 |
 | b4 | opendss | 0 | 0 | 0 | 0 |
 
 Tolerances: voltage magnitude 0.0001 pu; voltage angle 0.05 deg where |V| > 0.01 pu; current magnitude max(0.5%, 0.01 A); current angle 0.1 deg where |I| > 1% of the largest current. Voltages are phase-to-ground per phase; currents are per conductor at every terminal, derived as I = conj(S / V) from the per-conductor SvPowerFlow.

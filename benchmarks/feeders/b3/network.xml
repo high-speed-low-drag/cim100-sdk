@@ -1426,6 +1426,15 @@
     <cim:EnergyConsumer.LoadResponse rdf:resource="#_b17399ca-befe-5206-8aa2-dc4744b2e18a" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_ca92b554-31bc-5b4a-bb38-c538e4015d9e" />
   </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_4cd864f7-9fb3-5625-805c-3f0fdda7730f">
+    <cim:EnergyConsumer.p>1000000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>300000.0</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Feeder load M11</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_86199d00-c1b1-5e88-a144-0161c6d75774" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_b17399ca-befe-5206-8aa2-dc4744b2e18a" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_ca92b554-31bc-5b4a-bb38-c538e4015d9e" />
+  </cim:EnergyConsumer>
   <cim:EnergyConsumer rdf:ID="_4ed94084-8d2c-5113-a007-3521960b6033">
     <cim:EnergyConsumer.p>5250.0</cim:EnergyConsumer.p>
     <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
@@ -1507,6 +1516,15 @@
     <cim:EnergyConsumer.LoadResponse rdf:resource="#_b17399ca-befe-5206-8aa2-dc4744b2e18a" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_ca92b554-31bc-5b4a-bb38-c538e4015d9e" />
   </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_6373d23c-03fb-5bfe-83b1-2c9667cb1cdf">
+    <cim:EnergyConsumer.p>1200000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>400000.0</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Feeder load M06</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_86199d00-c1b1-5e88-a144-0161c6d75774" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_b17399ca-befe-5206-8aa2-dc4744b2e18a" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_ca92b554-31bc-5b4a-bb38-c538e4015d9e" />
+  </cim:EnergyConsumer>
   <cim:EnergyConsumer rdf:ID="_67117af0-01d1-53af-b24c-93247c979b1e">
     <cim:EnergyConsumer.p>45000.0</cim:EnergyConsumer.p>
     <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
@@ -1549,6 +1567,15 @@
     <cim:EnergyConsumer.q>3112.638476043834</cim:EnergyConsumer.q>
     <cim:IdentifiedObject.name>Load DS1.N3</cim:IdentifiedObject.name>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_ab55ccf5-30ec-5c22-af8b-17e57a461671" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_b17399ca-befe-5206-8aa2-dc4744b2e18a" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_ca92b554-31bc-5b4a-bb38-c538e4015d9e" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_76ac6a76-9b33-571d-9ec9-89bc3f85e7d9">
+    <cim:EnergyConsumer.p>1000000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>350000.0</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Feeder load M10</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_86199d00-c1b1-5e88-a144-0161c6d75774" />
     <cim:EnergyConsumer.LoadResponse rdf:resource="#_b17399ca-befe-5206-8aa2-dc4744b2e18a" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_ca92b554-31bc-5b4a-bb38-c538e4015d9e" />
   </cim:EnergyConsumer>
@@ -3995,8 +4022,8 @@
     <cim:TapChanger.ltcFlag>false</cim:TapChanger.ltcFlag>
     <cim:TapChanger.neutralStep>0</cim:TapChanger.neutralStep>
     <cim:TapChanger.neutralU>22000.0</cim:TapChanger.neutralU>
-    <cim:TapChanger.normalStep>-1</cim:TapChanger.normalStep>
-    <cim:TapChanger.step>-1.0</cim:TapChanger.step>
+    <cim:TapChanger.normalStep>0</cim:TapChanger.normalStep>
+    <cim:TapChanger.step>0.0</cim:TapChanger.step>
     <cim:RatioTapChanger.TransformerEnd rdf:resource="#_f75205f3-cacb-59de-9134-651a9100eadb" />
   </cim:RatioTapChanger>
   <cim:RatioTapChanger rdf:ID="_3c4478d9-e48a-530b-99a9-9cac763e9bc1">
@@ -4034,8 +4061,8 @@
     <cim:TapChanger.ltcFlag>false</cim:TapChanger.ltcFlag>
     <cim:TapChanger.neutralStep>0</cim:TapChanger.neutralStep>
     <cim:TapChanger.neutralU>22000.0</cim:TapChanger.neutralU>
-    <cim:TapChanger.normalStep>-2</cim:TapChanger.normalStep>
-    <cim:TapChanger.step>-2.0</cim:TapChanger.step>
+    <cim:TapChanger.normalStep>-1</cim:TapChanger.normalStep>
+    <cim:TapChanger.step>-1.0</cim:TapChanger.step>
     <cim:RatioTapChanger.TransformerEnd rdf:resource="#_919f0be6-fed7-532a-b2f1-3a1826a2315e" />
   </cim:RatioTapChanger>
   <cim:RatioTapChanger rdf:ID="_932cd80d-757a-5c86-9329-573dde420416">
@@ -4087,6 +4114,14 @@
     <cim:Terminal.ConductingEquipment rdf:resource="#_3f49312f-8f8e-5be7-ab14-7649e79fd89a" />
     <cim:Terminal.ConnectivityNode rdf:resource="#_6af0049c-7ac1-5c43-ae48-4543faa176e3" />
     <cim:Terminal.TopologicalNode rdf:resource="#_6fd00d3c-71b5-54f7-8d5d-f8e7e21dca7c" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_01af1ff3-9ab5-5edb-83dd-9bc4ccb09891">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Feeder load M06.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_6373d23c-03fb-5bfe-83b1-2c9667cb1cdf" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_8f6f53cc-d5ef-5e6f-b809-bb3a6bb75717" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_04843e34-56c3-5b53-acea-409d4556dc5a" />
   </cim:Terminal>
   <cim:Terminal rdf:ID="_01c3fb12-3428-52b6-8a62-44dca9f5daeb">
     <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
@@ -5848,6 +5883,14 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_6b92d22a-c28c-5d99-9d36-8c6abb5670e8" />
     <cim:Terminal.TopologicalNode rdf:resource="#_a772212f-a5bb-5063-a12f-7fe31661bc1c" />
   </cim:Terminal>
+  <cim:Terminal rdf:ID="_bfcdd11e-cf9c-5e49-9dbb-16de6efc7dab">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Feeder load M11.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_4cd864f7-9fb3-5625-805c-3f0fdda7730f" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_f1358327-929d-54bf-9731-270e48dbed28" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_37c084cb-9128-54ca-8354-b7d61b17229c" />
+  </cim:Terminal>
   <cim:Terminal rdf:ID="_c04ca3e3-31b5-5db1-95f8-5d17d955410e">
     <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
     <cim:IdentifiedObject.name>Load DS3.S2.t1</cim:IdentifiedObject.name>
@@ -6031,6 +6074,14 @@
     <cim:Terminal.ConductingEquipment rdf:resource="#_a2c834aa-e02c-513e-8fc3-2766eb0ff96b" />
     <cim:Terminal.ConnectivityNode rdf:resource="#_58c3f96b-c377-5ca1-af98-041b1d01857e" />
     <cim:Terminal.TopologicalNode rdf:resource="#_d25d66ee-1d88-523b-9bc8-b9a40cefbaea" />
+  </cim:Terminal>
+  <cim:Terminal rdf:ID="_d449ff8f-29dd-5690-92fe-d47f95dd3238">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Feeder load M10.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_76ac6a76-9b33-571d-9ec9-89bc3f85e7d9" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_caf6252b-00d4-549a-a876-00c817c1f76f" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_49b22e61-c8c5-5078-af3c-381c52a1e28d" />
   </cim:Terminal>
   <cim:Terminal rdf:ID="_d474e83e-791b-5d49-9707-981cd406788b">
     <cim:ACDCTerminal.sequenceNumber>2</cim:ACDCTerminal.sequenceNumber>

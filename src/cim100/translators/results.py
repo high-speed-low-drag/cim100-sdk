@@ -18,7 +18,8 @@ powers, keyed by mRID. In CIM it is a CGMES-style SV document:
   angle of V1. Every terminal with phases A, B and C gets a phase-less `SvPowerFlow` with the
   three-phase total p and q. A CGMES-only consumer can read these and ignore the rest; the
   per-phase readers here skip them.
-* Neutral (``N``) conductors are not stored: neutrals are Kron-reduced in the benchmark networks.
+* Neutral (``N``) conductors are not stored: the benchmark networks have no explicit neutral
+  (it is Kron-reduced into the phase matrices, or folded into Z0 of sequence data).
 * Terminal currents are not stored. They follow exactly from the stored values:
   I = conj(S / V), with V taken from the SvVoltage of the terminal's node and the same phase (see
   `terminal_currents`). This avoids using any class outside CGMES for currents.

@@ -5,11 +5,16 @@ It draws on the characteristics of the Australian MV-LV networks (examples/mvlv-
 four-wire LV networks with mostly single-phase residential customers.
 
 * Source: zone substation 22 kV bus at 1.0 pu behind Z1 = 0.4 + j3.0 ohm, Z0 = 0.6 + j4.0 ohm.
-* MV: 12 buses, overhead 22 kV (sequence data, transposed). One 900 kvar capacitor bank.
-* Six distribution substations (Dyn11, 315 to 630 kVA, z = 4 %, X/R = 4). Three of them sit on an
-  off-neutral HV tap (-2.5 % or -5 %, raising the LV voltage), like long rural feeders.
-* LV: each substation feeds two LV circuits of 7 poles (LV ABC / underground cable, Kron-reduced
-  4-wire sequence data with the neutral return in Z0).
+* MV: 12 buses, overhead 22 kV (sequence data, transposed). Lumped balanced three-phase loads at
+  M06, M10 and M11 stand for the rest of the feeder (3.2 MW), so the feeder tail sags and the boost
+  taps further out are justified. One 900 kvar capacitor bank.
+* Six distribution substations (Dyn11, 315 to 630 kVA, z = 4 %, X/R = 4). Two of them (DS3, DS5)
+  sit on an off-neutral HV tap (-2.5 %, raising the LV voltage) towards the sagging feeder end.
+* LV: each substation feeds two LV circuits of 7 poles (LV ABC / underground cable, 4-wire, as
+  sequence data). The neutral impedance is folded into Z0 (Z0 = Zph + 3 Zn, i.e. the neutral is
+  earthed at the transformer only), so the LV phase voltages include the neutral shift caused by
+  the unbalance: the results are phase-to-ground at the transformer earth, which here equals
+  phase-to-neutral at the customer.
 * Loads: at each LV pole, single-phase residential customers (constant power, pf 0.95)
   deliberately skewed to phase A, plus a few balanced three-phase commercial loads. The loads
   are generated from a fixed seed, so the feeder is the same on every build.
@@ -64,13 +69,16 @@ MV_BUSES = {
     "M11": ("M06", 1400.0),
 }
 
+# Rest of the feeder, lumped: MV bus -> (P W, Q var), balanced three-phase constant power
+MV_LOADS = {"M06": (1.2e6, 0.40e6), "M10": (1.0e6, 0.35e6), "M11": (1.0e6, 0.30e6)}
+
 # Distribution substation: (MV bus, kVA, HV tap steps of 2.5 %)
 SUBS = {
     "DS1": ("M01", 630.0, 0),
     "DS2": ("M03", 500.0, 0),
     "DS3": ("M05", 315.0, -1),
-    "DS4": ("M08", 500.0, -1),
-    "DS5": ("M10", 315.0, -2),
+    "DS4": ("M08", 500.0, 0),
+    "DS5": ("M10", 315.0, -1),
     "DS6": ("M11", 630.0, 0),
 }
 
@@ -106,6 +114,12 @@ def build() -> list:
     for name, (parent, length) in MV_BUSES.items():
         b.bus(name, MV)
         line(f"{parent}-{name}", parent, name, length, oh, MV)
+
+    for bus, (p, q) in MV_LOADS.items():
+        ec = b.equipment(EnergyConsumer, f"Feeder load {bus}", base_voltage=b.base_voltage(MV),
+                         phase_connection=PhaseShuntConnectionKind.Y,
+                         load_response=b.constant_power, p=p, q=q)  # fmt: skip
+        b.terminal(ec, 1, bus)
 
     cap = b.equipment(
         LinearShuntCompensator, "Cap M04", base_voltage=b.base_voltage(MV), nom_u=MV,
