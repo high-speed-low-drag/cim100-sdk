@@ -23,7 +23,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("feeders", nargs="*", help=f"feeder ids (default: all of {list(FEEDERS)})")
     p.add_argument("--solver", action="append", choices=suite.SOLVERS,
                    help="solver(s) to run (default: all)")  # fmt: skip
+    sub.add_parser("report", help="run every solver on every feeder, write the report")
     args = parser.parse_args(argv)
+    if args.cmd == "report":
+        from cim100_benchmarks.report import write_report
+
+        outcomes = [suite.run_solver(f, s) for f in FEEDERS for s in suite.SOLVERS]
+        print(f"wrote {write_report(outcomes)}")
+        for o in outcomes:
+            print(f"{o.feeder} / {o.solver}: {o.status}")
+        return 0 if all(o.status in ("pass", "unsupported") for o in outcomes) else 1
     if args.cmd is None:
         parser.print_help()
         return 0

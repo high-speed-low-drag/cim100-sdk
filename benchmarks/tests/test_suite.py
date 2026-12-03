@@ -53,3 +53,13 @@ def test_run_pgm_outcomes(tmp_path):
     o = suite.run_solver("b1", "pgm", results=tmp_path)
     assert o.status == "pass", o.comparison.summary() if o.comparison else o.detail
     assert suite.run_solver("b2", "pgm", results=tmp_path).status == "unsupported"
+
+
+def test_report_renders_matrix_and_reasons(tmp_path):
+    from cim100_benchmarks.report import render
+
+    outcomes = [suite.run_solver(f, "pgm", results=tmp_path) for f in ("b1", "b2")]
+    md = render(outcomes)
+    assert "| b1 | PASS |" in md and "| b2 | unsupported |" in md
+    assert "b2 / pgm (unsupported): PGM: bus" in md
+    assert "| b1 | pgm | " in md  # worst-difference row for the passing case
