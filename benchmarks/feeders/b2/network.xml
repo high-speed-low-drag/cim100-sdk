@@ -13,7 +13,7 @@
     <cim:Equipment.EquipmentContainer rdf:resource="#_e0a543a0-deb0-5837-931f-576e874d5b5d" />
   </cim:ACLineSegment>
   <cim:ACLineSegment rdf:ID="_1819769e-4f55-500a-9db2-a9492f7bb37d">
-    <cim:Conductor.length>203.3016</cim:Conductor.length>
+    <cim:Conductor.length>152.4</cim:Conductor.length>
     <cim:IdentifiedObject.name>632-670</cim:IdentifiedObject.name>
     <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_c79211db-ebff-5fd5-8dac-0122f6afe343" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_762f0111-75a8-5c20-9ed4-3885a9d42b7a" />
@@ -76,7 +76,7 @@
     <cim:Equipment.EquipmentContainer rdf:resource="#_e0a543a0-deb0-5837-931f-576e874d5b5d" />
   </cim:ACLineSegment>
   <cim:ACLineSegment rdf:ID="_e1b62cf8-d7d3-53e4-9dcd-0958175246db">
-    <cim:Conductor.length>406.2984</cim:Conductor.length>
+    <cim:Conductor.length>457.20000000000005</cim:Conductor.length>
     <cim:IdentifiedObject.name>670-671</cim:IdentifiedObject.name>
     <cim:ACLineSegment.PerLengthImpedance rdf:resource="#_c79211db-ebff-5fd5-8dac-0122f6afe343" />
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_762f0111-75a8-5c20-9ed4-3885a9d42b7a" />
@@ -335,9 +335,9 @@
     <cim:Equipment.EquipmentContainer rdf:resource="#_e0a543a0-deb0-5837-931f-576e874d5b5d" />
   </cim:EnergyConsumer>
   <cim:EnergyConsumer rdf:ID="_24081e05-2272-5041-acb4-4572a66a3571">
-    <cim:EnergyConsumer.p>200000.0</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.p>133333.33333333334</cim:EnergyConsumer.p>
     <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
-    <cim:EnergyConsumer.q>116000.0</cim:EnergyConsumer.q>
+    <cim:EnergyConsumer.q>77333.33333333333</cim:EnergyConsumer.q>
     <cim:IdentifiedObject.name>Load 670</cim:IdentifiedObject.name>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_762f0111-75a8-5c20-9ed4-3885a9d42b7a" />
     <cim:EnergyConsumer.LoadResponse rdf:resource="#_d320ce97-85a5-5b61-b979-86be3126345c" />
@@ -350,6 +350,15 @@
     <cim:IdentifiedObject.name>Load 692</cim:IdentifiedObject.name>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_762f0111-75a8-5c20-9ed4-3885a9d42b7a" />
     <cim:EnergyConsumer.LoadResponse rdf:resource="#_01c4befa-7bd6-5450-8d26-21bc29eed1c4" />
+    <cim:Equipment.EquipmentContainer rdf:resource="#_e0a543a0-deb0-5837-931f-576e874d5b5d" />
+  </cim:EnergyConsumer>
+  <cim:EnergyConsumer rdf:ID="_97689f42-33d8-56c3-b533-4c9a236292ec">
+    <cim:EnergyConsumer.p>66666.66666666667</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.phaseConnection rdf:resource="http://iec.ch/TC57/CIM100#PhaseShuntConnectionKind.Y" />
+    <cim:EnergyConsumer.q>38666.666666666664</cim:EnergyConsumer.q>
+    <cim:IdentifiedObject.name>Load 671 dist</cim:IdentifiedObject.name>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_762f0111-75a8-5c20-9ed4-3885a9d42b7a" />
+    <cim:EnergyConsumer.LoadResponse rdf:resource="#_d320ce97-85a5-5b61-b979-86be3126345c" />
     <cim:Equipment.EquipmentContainer rdf:resource="#_e0a543a0-deb0-5837-931f-576e874d5b5d" />
   </cim:EnergyConsumer>
   <cim:EnergyConsumer rdf:ID="_a2e35338-6cc6-5409-a3e0-a7902075036a">
@@ -428,9 +437,9 @@
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_2c03e692-8e43-57e3-9115-ec21de9cbc02" />
   </cim:EnergyConsumerPhase>
   <cim:EnergyConsumerPhase rdf:ID="_1d94258a-343d-5cdd-97c4-d21e9d601fae">
-    <cim:EnergyConsumerPhase.p>117000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.p>78000.0</cim:EnergyConsumerPhase.p>
     <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
-    <cim:EnergyConsumerPhase.q>68000.0</cim:EnergyConsumerPhase.q>
+    <cim:EnergyConsumerPhase.q>45333.333333333336</cim:EnergyConsumerPhase.q>
     <cim:IdentifiedObject.name>Load 670.C</cim:IdentifiedObject.name>
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_24081e05-2272-5041-acb4-4572a66a3571" />
   </cim:EnergyConsumerPhase>
@@ -483,6 +492,20 @@
     <cim:IdentifiedObject.name>Load 675.B</cim:IdentifiedObject.name>
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_e4edb707-4910-5ed0-9260-1f14d8778c2d" />
   </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_728cdaac-8c64-57e2-bd00-2b9374809b2b">
+    <cim:EnergyConsumerPhase.p>22000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
+    <cim:EnergyConsumerPhase.q>12666.666666666666</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Load 671 dist.B</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_97689f42-33d8-56c3-b533-4c9a236292ec" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_88a7dd3f-0149-5e37-bb44-f8862bc15dca">
+    <cim:EnergyConsumerPhase.p>5666.666666666667</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
+    <cim:EnergyConsumerPhase.q>3333.3333333333335</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Load 671 dist.A</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_97689f42-33d8-56c3-b533-4c9a236292ec" />
+  </cim:EnergyConsumerPhase>
   <cim:EnergyConsumerPhase rdf:ID="_c1eb5b0d-1d6e-5bb7-8a34-e1ce35d0ef4b">
     <cim:EnergyConsumerPhase.p>120000.0</cim:EnergyConsumerPhase.p>
     <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
@@ -505,11 +528,18 @@
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_e4edb707-4910-5ed0-9260-1f14d8778c2d" />
   </cim:EnergyConsumerPhase>
   <cim:EnergyConsumerPhase rdf:ID="_e2894564-31b8-5dbc-8c3d-7b7fa06941fe">
-    <cim:EnergyConsumerPhase.p>66000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.p>44000.0</cim:EnergyConsumerPhase.p>
     <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.B" />
-    <cim:EnergyConsumerPhase.q>38000.0</cim:EnergyConsumerPhase.q>
+    <cim:EnergyConsumerPhase.q>25333.333333333332</cim:EnergyConsumerPhase.q>
     <cim:IdentifiedObject.name>Load 670.B</cim:IdentifiedObject.name>
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_24081e05-2272-5041-acb4-4572a66a3571" />
+  </cim:EnergyConsumerPhase>
+  <cim:EnergyConsumerPhase rdf:ID="_f15f5740-96e2-5c40-aed3-364f18a2b247">
+    <cim:EnergyConsumerPhase.p>39000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.C" />
+    <cim:EnergyConsumerPhase.q>22666.666666666668</cim:EnergyConsumerPhase.q>
+    <cim:IdentifiedObject.name>Load 671 dist.C</cim:IdentifiedObject.name>
+    <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_97689f42-33d8-56c3-b533-4c9a236292ec" />
   </cim:EnergyConsumerPhase>
   <cim:EnergyConsumerPhase rdf:ID="_f36eec33-752b-5596-9097-58a29ce58fb1">
     <cim:EnergyConsumerPhase.p>120000.0</cim:EnergyConsumerPhase.p>
@@ -519,9 +549,9 @@
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_075903a1-cf11-5e33-be62-0a7561d1c023" />
   </cim:EnergyConsumerPhase>
   <cim:EnergyConsumerPhase rdf:ID="_fee91cc7-5227-5cd2-89e3-4bd68538a0b5">
-    <cim:EnergyConsumerPhase.p>17000.0</cim:EnergyConsumerPhase.p>
+    <cim:EnergyConsumerPhase.p>11333.333333333334</cim:EnergyConsumerPhase.p>
     <cim:EnergyConsumerPhase.phase rdf:resource="http://iec.ch/TC57/CIM100#SinglePhaseKind.A" />
-    <cim:EnergyConsumerPhase.q>10000.0</cim:EnergyConsumerPhase.q>
+    <cim:EnergyConsumerPhase.q>6666.666666666667</cim:EnergyConsumerPhase.q>
     <cim:IdentifiedObject.name>Load 670.A</cim:IdentifiedObject.name>
     <cim:EnergyConsumerPhase.EnergyConsumer rdf:resource="#_24081e05-2272-5041-acb4-4572a66a3571" />
   </cim:EnergyConsumerPhase>
@@ -546,7 +576,7 @@
   </cim:GeographicalRegion>
   <cim:LinearShuntCompensator rdf:ID="_0e56923b-3b46-54cc-845d-296df99fba77">
     <cim:IdentifiedObject.name>Cap 675</cim:IdentifiedObject.name>
-    <cim:LinearShuntCompensator.bPerSection>0.03467085798816568</cim:LinearShuntCompensator.bPerSection>
+    <cim:LinearShuntCompensator.bPerSection>0.034670857988165674</cim:LinearShuntCompensator.bPerSection>
     <cim:LinearShuntCompensator.gPerSection>0.0</cim:LinearShuntCompensator.gPerSection>
     <cim:ShuntCompensator.grounded>true</cim:ShuntCompensator.grounded>
     <cim:ShuntCompensator.maximumSections>1</cim:ShuntCompensator.maximumSections>
@@ -559,7 +589,7 @@
   </cim:LinearShuntCompensator>
   <cim:LinearShuntCompensator rdf:ID="_7b3d8e75-c0fb-5bd9-a663-121fa1e3e78a">
     <cim:IdentifiedObject.name>Cap 611</cim:IdentifiedObject.name>
-    <cim:LinearShuntCompensator.bPerSection>0.0</cim:LinearShuntCompensator.bPerSection>
+    <cim:LinearShuntCompensator.bPerSection>0.017335428994082837</cim:LinearShuntCompensator.bPerSection>
     <cim:LinearShuntCompensator.gPerSection>0.0</cim:LinearShuntCompensator.gPerSection>
     <cim:ShuntCompensator.grounded>true</cim:ShuntCompensator.grounded>
     <cim:ShuntCompensator.maximumSections>1</cim:ShuntCompensator.maximumSections>
@@ -1084,6 +1114,14 @@
     <cim:Switch.open>false</cim:Switch.open>
     <cim:Equipment.EquipmentContainer rdf:resource="#_e0a543a0-deb0-5837-931f-576e874d5b5d" />
   </cim:Switch>
+  <cim:Terminal rdf:ID="_018927a2-5966-5e0e-8559-3c029a8f17ce">
+    <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
+    <cim:IdentifiedObject.name>Load 671 dist.t1</cim:IdentifiedObject.name>
+    <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+    <cim:Terminal.ConductingEquipment rdf:resource="#_97689f42-33d8-56c3-b533-4c9a236292ec" />
+    <cim:Terminal.ConnectivityNode rdf:resource="#_530a3ad7-40ed-536a-a18a-b18180c2e95d" />
+    <cim:Terminal.TopologicalNode rdf:resource="#_7457f5d7-bbdb-5dbb-9717-ed3d79acfcab" />
+  </cim:Terminal>
   <cim:Terminal rdf:ID="_0cae1e51-4b51-5ef9-94d1-46ce52a2c10c">
     <cim:ACDCTerminal.sequenceNumber>1</cim:ACDCTerminal.sequenceNumber>
     <cim:IdentifiedObject.name>671-684.t1</cim:IdentifiedObject.name>

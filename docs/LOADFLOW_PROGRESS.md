@@ -20,7 +20,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L0 | Plan, progress log, scaffold | done (self-reviewed: scaffold only) | see git log "L0:" |
 | L1 | Results schema + comparator + NetworkIndex | done (review: FAIL, 1 blocker + 7 minor; all fixed with regression tests) | 6cf6948, 0d769ee, see git log "L1:" |
 | L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
-| L3 | B2 IEEE 13 + OpenDSS extensions + reference | in-progress (review pending) | see git log "L3:" |
+| L3 | B2 IEEE 13 + OpenDSS extensions + reference | done (review: PASS WITH NITS, all fixed) | 161721b, see git log "L3:" |
 | L4 | pandapower translator + runner | todo | |
 | L5 | Power Grid Model translator | todo | |
 | L6 | B3 MV/LV unbalanced | todo | |
@@ -58,3 +58,9 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   |d angle| 0.07 deg (all downstream of 670, explained by the distributed-load lumping); input
   power 3576.7 kW vs 3577.2 kW published. Published package: IEEE PES feeder13.zip (data read from
   the .doc; not committed).
+- L3 review (opus): no data or mapping errors found. Applied: Kersting distributed-load split (2/3 at
+  670 at 500 ft, 1/3 at 671), which brings OpenDSS vs published to <= 0.0002 pu / 0.01 deg; the
+  published test is tightened to 0.0005 pu / 0.03 deg / 0.05 % P / 0.1 % Q; added 692 and a test
+  of the published powers of Z/I loads and Cap 611; parent bPerSection is per-phase b. Open: a unit
+  test for a phase-to-phase single-phase winding (bus.n1.n2) goes with L7 (SWER isolating
+  transformer).

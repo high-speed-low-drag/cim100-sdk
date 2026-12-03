@@ -12,7 +12,10 @@ spreadsheets). Conversion choices:
   Impedance as in the OpenDSS model of this feeder: X = 0.01 %, R = 0.01 % on 1666 kVA.
 * **Lines:** published phase impedance and susceptance matrices (configurations 601-607, including
   the original 606 cable data). Partial-phase laterals keep only their own phases.
-* **Distributed load 632-671:** lumped at node 670, 667 ft from 632 (as in the OpenDSS model).
+* **Distributed load 632-671:** Kersting's exact lumped model: 2/3 of the load at node 670, a
+  quarter of the way (500 ft) from 632, and 1/3 at 671. With this split the OpenDSS reference
+  matches the published results to within their rounding. (The community OpenDSS model puts the
+  whole load at 667 ft instead, which is 0.0013 pu further off.)
 * **Switch 671-692:** closed, so 671 and 692 are one TopologicalNode.
 * **Loads:** spot loads with their published models (Y/D, PQ/Z/I) via LoadResponseCharacteristic.
   Delta per-phase data follows CDPSM: phase B = BC, C = CA.
@@ -93,8 +96,8 @@ CONFIGS = {
 # name: (from, to, length ft, configuration, phases)
 LINES = {
     "650-632": ("RG60", "632", 2000, "601", "ABC"),
-    "632-670": ("632", "670", 667, "601", "ABC"),
-    "670-671": ("670", "671", 1333, "601", "ABC"),
+    "632-670": ("632", "670", 500, "601", "ABC"),
+    "670-671": ("670", "671", 1500, "601", "ABC"),
     "671-680": ("671", "680", 1000, "601", "ABC"),
     "632-633": ("632", "633", 500, "602", "ABC"),
     "632-645": ("632", "645", 500, "603", "BC"),
@@ -115,7 +118,9 @@ LOADS = {
     "675": ("675", "Y", "PQ", {"A": (485, 190), "B": (68, 60), "C": (290, 212)}),
     "692": ("692", "D", "I", {"C": (170, 151)}),
     "611": ("611", "Y", "I", {"C": (170, 80)}),
-    "670": ("670", "Y", "PQ", {"A": (17, 10), "B": (66, 38), "C": (117, 68)}),
+    # Distributed load 632-671 (A 17/10, B 66/38, C 117/68 kW/kvar): 2/3 at 670, 1/3 at 671.
+    "670": ("670", "Y", "PQ", {"A": (34 / 3, 20 / 3), "B": (44, 76 / 3), "C": (78, 136 / 3)}),
+    "671 dist": ("671", "Y", "PQ", {"A": (17 / 3, 10 / 3), "B": (22, 38 / 3), "C": (39, 68 / 3)}),
 }
 
 REG_TAPS = {"A": 10, "B": 8, "C": 11}
@@ -271,8 +276,10 @@ def build() -> list:
         b.terminal(ec, 1, bus, code)
 
     u_ph = MV / 3**0.5
-    for name, bus, per_phase in (("Cap 675", "675", {"A": 200, "B": 200, "C": 200}),
-                                 ("Cap 611", "611", {"C": 100})):
+    for name, bus, per_phase in (
+        ("Cap 675", "675", {"A": 200, "B": 200, "C": 200}),
+        ("Cap 611", "611", {"C": 100}),
+    ):
         cap = b.equipment(
             LinearShuntCompensator,
             name,
@@ -283,7 +290,7 @@ def build() -> list:
             sections=1.0,
             normal_sections=1,
             maximum_sections=1,
-            b_per_section=sum(per_phase.values()) * 1e3 / MV**2 if len(per_phase) == 3 else 0.0,
+            b_per_section=next(iter(per_phase.values())) * 1e3 / u_ph**2,  # per phase (uniform)
             g_per_section=0.0,
         )
         for ph, kvar in per_phase.items():
@@ -313,9 +320,20 @@ PUBLISHED_VOLTAGES = {
     "645": {"B": (1.0329, -121.90), "C": (1.0155, 117.86)},
     "646": {"B": (1.0311, -121.98), "C": (1.0134, 117.90)},
     "671": {"A": (0.9900, -5.30), "B": (1.0529, -122.34), "C": (0.9778, 116.02)},
+    "692": {"A": (0.9900, -5.31), "B": (1.0529, -122.34), "C": (0.9777, 116.02)},
     "680": {"A": (0.9900, -5.30), "B": (1.0529, -122.34), "C": (0.9778, 116.02)},
     "684": {"A": (0.9881, -5.32), "C": (0.9758, 115.92)},
     "611": {"C": (0.9738, 115.78)},
     "652": {"A": (0.9825, -5.25)},
     "675": {"A": (0.9835, -5.56), "B": (1.0553, -122.52), "C": (0.9758, 116.03)},
+}
+
+# Published powers of voltage-dependent elements (kW, kvar): checks the Z / I load models, the
+# delta phase pairing and the capacitor model.
+PUBLISHED_POWERS = {
+    "Load 646": (240.66, 138.12),
+    "Load 692": (168.37, 149.55),
+    "Load 611": (165.54, 77.90),
+    "Load 652": (123.56, 83.02),
+    "Cap 611": (0.0, -94.82),
 }
