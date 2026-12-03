@@ -1,1 +1,7 @@
-"""Feeder builders. Each module exposes ``build() -> list`` of CIM objects (network + topology)."""
+"""Feeder builders. Each module has ``ID``, ``TITLE`` and ``build() -> list`` of CIM objects."""
+
+from types import ModuleType
+
+from cim100_benchmarks.feeders import b1_balanced
+
+FEEDERS: dict[str, ModuleType] = {m.ID: m for m in (b1_balanced,)}

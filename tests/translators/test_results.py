@@ -74,7 +74,7 @@ def test_round_trip_through_cimxml_exact():
     # Writing leaves the network untouched.
     assert all(not tn.sv_voltage for tn in net_doc.objects if isinstance(tn, TopologicalNode))
     text = buf.getvalue().decode()
-    assert "SvVoltage.phase" in text and "#_tn1" in text and "solver.name" in text
+    assert "SvVoltage.phase" in text and "#_tn1" in text and "solver=test; iterations=3" in text
     back = read_results(io.BytesIO(buf.getvalue()), net_doc)
     ref = results()
     assert back.solver == "test" and back.info == {"iterations": "3"}

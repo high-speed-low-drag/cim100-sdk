@@ -170,12 +170,11 @@ def write_results(
     nodes, terms = _index(network)
     svs = to_sv_objects(results, nodes, terms)
     # No CGMES profile URI: per-phase SV is not CGMES-conformant (see the module docstring).
-    items: dict[str, Any] = {
-        "description": f"Per-phase load flow results ({results.solver or 'unknown solver'})",
-        "solver.name": results.solver,
-    }
+    # Solver details go in the standard Model.description as "; key=value" items.
+    desc = "Per-phase load flow results; solver=" + (results.solver or "unknown")
     for k, v in sorted(results.info.items()):
-        items[f"solver.{k}"] = v
+        desc += f"; {k}={v}"
+    items: dict[str, Any] = {"description": desc}
     items.update(header or {})
     try:
         write_cimxml(svs, path, include_reachable=False, external_references=True, header=items)
@@ -196,11 +195,9 @@ def read_results(path: Any, network: Iterable[Any] | CimDocument) -> LoadFlowRes
             raise ValueError(
                 f"{len(doc.dangling)} reference(s) not found in the network, e.g. {prop} -> {ref}"
             )
-        header = doc.header or {}
-        info = {
-            k.removeprefix("solver."): str(v) for k, v in header.items() if k.startswith("solver.")
-        }
-        res = from_sv_objects(doc.objects, solver=info.pop("name", ""))
+        desc = str((doc.header or {}).get("description", ""))
+        info = dict(item.split("=", 1) for item in desc.split("; ")[1:] if "=" in item)
+        res = from_sv_objects(doc.objects, solver=info.pop("solver", ""))
         res.info = info
         return res
     finally:

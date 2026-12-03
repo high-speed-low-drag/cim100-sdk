@@ -24,6 +24,7 @@ class NetworkIndex:
     terminals: dict[str, Terminal] = field(default_factory=dict)
     terminal_nodes: dict[str, str] = field(default_factory=dict)
     v_base: dict[str, float] = field(default_factory=dict)
+    names: dict[str, str] = field(default_factory=dict)  # mRID -> readable label (for reports)
 
 
 def _node_voltage(tn: TopologicalNode) -> float | None:
@@ -50,7 +51,11 @@ def index_network(
             idx.nodes[o.mrid] = o
         elif isinstance(o, Terminal):
             idx.terminals[o.mrid] = o
+    for mrid, tn in idx.nodes.items():
+        idx.names[mrid] = tn.name or mrid
     for mrid, t in idx.terminals.items():
+        eq = t.conducting_equipment
+        idx.names[mrid] = t.name or (f"{eq.name}.t{t.sequence_number}" if eq is not None else mrid)
         if t.topological_node is not None:
             idx.terminal_nodes[mrid] = t.topological_node.mrid
     override = v_base_override or {}

@@ -56,6 +56,7 @@ class Comparison:
     stats: list[QuantityStats]
     missing: list[str] = field(default_factory=list)
     extra: int = 0
+    names: dict[str, str] = field(default_factory=dict)  # mRID -> label for `summary`
 
     @property
     def passed(self) -> bool:
@@ -73,7 +74,9 @@ class Comparison:
             "|---|---:|---:|---:|---|---|",
         ]
         for s in self.stats:
-            where = f"{s.worst_key[0]}.{s.worst_key[1]}" if s.worst_key else ""
+            where = ""
+            if s.worst_key:
+                where = f"{self.names.get(s.worst_key[0], s.worst_key[0])} {s.worst_key[1]}"
             lines.append(
                 f"| {s.name} | {s.compared} | {s.failed} | {s.worst:.3g} {s.unit} | {s.limit} "
                 f"| {where} |"
@@ -100,7 +103,9 @@ def _compare_set(
     cand: dict[Key, complex],
     label: str,
     missing: list[str],
-    checks: list[tuple[QuantityStats, Callable[[Key, complex, complex], tuple[float, bool] | None]]],
+    checks: list[
+        tuple[QuantityStats, Callable[[Key, complex, complex], tuple[float, bool] | None]]
+    ],
 ) -> int:
     for key, r in sorted(ref.items()):
         c = cand.get(key)
@@ -169,4 +174,6 @@ def compare(
         return err, err <= tol.i_angle_deg
 
     extra += _compare_set(i_ref, i_cand, "current", missing, [(im, i_mag), (ia, i_ang)])
-    return Comparison(reference.solver, candidate.solver, [vm, va, im, ia], missing, extra)
+    return Comparison(
+        reference.solver, candidate.solver, [vm, va, im, ia], missing, extra, dict(index.names)
+    )

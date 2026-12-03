@@ -1,0 +1,41 @@
+"""The committed benchmark files are current and reproducible."""
+
+import pytest
+
+from cim100_benchmarks import suite
+from cim100_benchmarks.cli import main
+from cim100_benchmarks.feeders import FEEDERS
+
+
+@pytest.mark.parametrize("fid", list(FEEDERS))
+def test_network_xml_matches_builder(fid, tmp_path):
+    fresh = suite.write_network(fid, tmp_path)
+    committed = suite.feeder_dir(fid) / "network.xml"
+    assert fresh.read_bytes() == committed.read_bytes(), "run `cim100-bench build`"
+
+
+@pytest.mark.parametrize("fid", list(FEEDERS))
+def test_reference_reproduces(fid):
+    net = suite.read_network(fid)
+    c = suite.check(fid, suite.solve_opendss(net, fid), net)
+    assert c.passed, c.summary()
+
+
+@pytest.mark.parametrize("fid", list(FEEDERS))
+def test_reference_power_balance(fid):
+    """Each bus balances per phase in the committed reference (KCL on per-conductor powers)."""
+    from cim100.translators.topology import index_network
+
+    net = suite.read_network(fid)
+    ref = suite.read_reference(fid, net)
+    idx = index_network(net)
+    sums: dict = {}
+    for (t, ph), s in ref.powers.items():
+        key = (idx.terminal_nodes[t], ph)
+        sums[key] = sums.get(key, 0) + s
+    worst = max(abs(s) for s in sums.values())
+    assert worst < 1e-2, worst  # VA
+
+
+def test_cli_help():
+    assert main([]) == 0
