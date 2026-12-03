@@ -141,3 +141,16 @@ def test_disconnected_terminal_raises():
     t.connected = False
     with pytest.raises(Unsupported, match="disconnected"):
         build_view(objs)
+
+
+def test_duplicate_shunt_phases_are_unsupported():
+    from cim100 import LinearShuntCompensator, LinearShuntCompensatorPhase, SinglePhaseKind
+    from tests.translators import test_pandapower
+
+    objs = test_pandapower.network()
+    (cap,) = (o for o in objs if isinstance(o, LinearShuntCompensator))
+    for _ in range(2):
+        objs.append(LinearShuntCompensatorPhase(shunt_compensator=cap, phase=SinglePhaseKind.A,
+                                                sections=1.0, b_per_section=1e-3))  # fmt: skip
+    with pytest.raises(Unsupported, match="two shunt phases"):
+        build_view(objs, "t")

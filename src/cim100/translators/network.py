@@ -590,9 +590,13 @@ def build_view(
             phs = list(eq.shunt_compensator_phase)
             parts: list[tuple[tuple[str, ...], complex]] = []
             if phs:
+                seen: set[str] = set()
                 for p in phs:
                     if p.phase is None or p.phase.value not in PHASES:
                         raise Unsupported(f"{label}: shunt phase {p.phase} not supported")
+                    if p.phase.value in seen:
+                        raise Unsupported(f"{label}: two shunt phases for {p.phase.value}")
+                    seen.add(p.phase.value)
                     n = p.sections if p.sections is not None else (p.normal_sections or 0)
                     y = complex(_f(p.g_per_section), _f(p.b_per_section)) * n
                     pp = _DELTA_PAIR[p.phase.value] if conn == "D" else (p.phase.value,)

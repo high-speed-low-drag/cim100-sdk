@@ -22,7 +22,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L2 | B1 + OpenDSS translators + reference | done (review: PASS WITH NITS, 4 major fixed) | 46b377f, see git log "L2:" |
 | L3 | B2 IEEE 13 + OpenDSS extensions + reference | done (review: PASS WITH NITS, all fixed) | 161721b, see git log "L3:" |
 | L4 | pandapower translator + runner | done | see git log "L4:" |
-| L5 | Power Grid Model translator | in-progress (review pending) | d36b43d, see git log "L5:" |
+| L5 | Power Grid Model translator | done | d36b43d, see git log "L5:" |
 | L6 | B3 MV/LV unbalanced | done | see git log "L6:" |
 | L7 | B4 SWER | done | see git log "L7:" |
 | L8 | Report, docs, final review, PR | todo | |
@@ -106,4 +106,12 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   single-phase winding (bus.n1.n2, BC and AB) with reactors on both sides, to 1e-7 pu (closes the
   L3 review item). B4 physics tests: equal and opposite HV currents on isolating transformers,
   SWER current continuity.
+- L5 review (opus): mapping confirmed (line/asym_line conventions, uk/pk, clock = to-side lag,
+  taps either side, source sk, shunt signs, result sign conventions; cascade and YNyn/Yyn/DD/YY pass).
+  Applied: system frequency passed to PGM (60 Hz line charging was silently scaled by 50/60);
+  I/Z loads rescaled from the load's nominal to the node's u_rated; clock parity -> Unsupported
+  (PGM raised InvalidTransformerClock); duplicate LinearShuntCompensatorPhase phases rejected in
+  the view; PGM load/shunt results only for connected phases; dead code removed. New tests: 60 Hz
+  cases, I/Z load with BaseVoltage != bus, inconsistent clock, single-phase load result phases,
+  duplicate shunt phases.
 

@@ -19,7 +19,12 @@ Mapping notes:
 * Transformers: ``uk``/``pk`` from the ohmic data, ``clock`` from the phase angle clock (the
   to-side lags the from-side by clock x 30 deg, as in CIM), and a fixed tap as ``tap_pos`` with
   ``tap_size`` in volts on the tap side.
-* Loads -> ``asym_load`` (wye), with type const_power / const_current / const_impedance.
+* Loads -> ``asym_load`` (wye), with type const_power / const_current / const_impedance. PGM
+  takes the node's rated voltage as the load's nominal voltage, so constant current / impedance
+  loads are rescaled when the EnergyConsumer's own nominal voltage differs from the bus's.
+* The system frequency is passed to PGM (line capacitances are computed with it).
+* Transformer clocks must have the parity of the winding connections (odd for D-Y / Y-D, even
+  otherwise); only 0, 1 and 11 are exercised against the OpenDSS reference.
 """
 
 from __future__ import annotations
@@ -43,8 +48,9 @@ class PgmModel:
     node: dict[str, int] = field(default_factory=dict)  # CIM TopologicalNode mRID -> PGM id
     # PGM branch id -> (component, from terminal, to terminal); the source line has from = ""
     branches: dict[int, tuple[str, str, str]] = field(default_factory=dict)
-    loads: dict[int, str] = field(default_factory=dict)  # asym_load id -> terminal
-    shunts: dict[int, str] = field(default_factory=dict)  # shunt id -> terminal
+    loads: dict[int, tuple[str, tuple[str, ...]]] = field(default_factory=dict)  # -> terminal, phases
+    shunts: dict[int, tuple[str, tuple[str, ...]]] = field(default_factory=dict)
+    frequency: float = 50.0
 
 
 def _pgm() -> Any:
@@ -58,11 +64,10 @@ def _pgm() -> Any:
 def to_pgm(view: NetworkView) -> PgmModel:
     """Power Grid Model input for `view`. Raises `Unsupported` for anything it cannot express."""
     pgm = _pgm()
-    import numpy as np
     from power_grid_model import ComponentType, DatasetType, initialize_array
 
     ids = iter(range(1, 10**9))
-    m = PgmModel(input={})
+    m = PgmModel(input={}, frequency=view.frequency)
     w = 2 * math.pi * view.frequency
 
     for mrid in sorted(view.buses):
@@ -121,6 +126,10 @@ def to_pgm(view: NetworkView) -> PgmModel:
         if tx.single_phase:
             raise Unsupported(f"PGM: single-phase transformer {tx.name!r}")
         w1, w2 = tx.windings
+        if ((w1.connection == "D") != (w2.connection == "D")) != (w2.clock % 2 == 1):
+            raise Unsupported(
+                f"PGM: {w1.connection}{w2.connection} with clock {w2.clock} (inconsistent parity)"
+            )
         z = tx.z_pu()  # pu on winding 1's rated S
         sn = w1.rated_s
         row = {
@@ -153,17 +162,25 @@ def to_pgm(view: NetworkView) -> PgmModel:
         for part in ld.parts:
             for p in part.phases:
                 per[p] += part.s / len(part.phases)
+        # PGM's nominal is the node's u_rated; rescale I / Z loads given at another voltage.
+        k = view.buses[ld.bus].v_nom / ld.v_nom
+        scale = {"PQ": 1.0, "I": k, "Z": k * k}[ld.model]
+        per = {p: s * scale for p, s in per.items()}
         lid = next(ids)
         loads.append({"id": lid, "node": m.node[ld.bus], "status": 1,
                           "type": getattr(pgm.LoadGenType, _LOAD[ld.model]),
                           "p_specified": [per[p].real for p in PHASES],
                           "q_specified": [per[p].imag for p in PHASES]})  # fmt: skip
-        m.loads[lid] = ld.terminal
+        m.loads[lid] = (ld.terminal, tuple(sorted({p for pt in ld.parts for p in pt.phases})))
 
     shunts: list[dict[str, Any]] = []
     for sh in view.shunts:
         ys = [y for _, y in sh.parts]
-        if sh.connection != "Y" or sh.phases != PHASES:
+        if (
+            sh.connection != "Y"
+            or sh.phases != PHASES
+            or sorted(p for ph, _ in sh.parts for p in ph) != list(PHASES)
+        ):
             raise Unsupported(f"PGM: shunt {sh.name!r} must be three-phase wye")
         if (
             len(sh.parts) == 1
@@ -177,7 +194,7 @@ def to_pgm(view: NetworkView) -> PgmModel:
         hid = next(ids)
         shunts.append({"id": hid, "node": m.node[sh.bus], "status": 1, "g1": y.real, "b1": y.imag,
                            "g0": y.real, "b0": y.imag})  # fmt: skip
-        m.shunts[hid] = sh.terminal
+        m.shunts[hid] = (sh.terminal, PHASES)
 
     def table(name: str, rows: list[dict[str, Any]]) -> Any:
         arr = initialize_array(DatasetType.input, name, len(rows))
@@ -201,22 +218,20 @@ def to_pgm(view: NetworkView) -> PgmModel:
                        ("shunt", shunts)):  # fmt: skip
         if rows:
             m.input[name] = table(name, rows)
-    del np
     return m
 
 
 def solve(view: NetworkView, model: PgmModel | None = None) -> LoadFlowResults:
     """Run an asymmetric power flow in Power Grid Model and return per-phase results."""
     pgm = _pgm()
-    from power_grid_model import CalculationMethod, CalculationType, PowerGridModel
+    from power_grid_model import CalculationMethod, PowerGridModel
 
     m = model or to_pgm(view)
-    grid = PowerGridModel(m.input)
+    grid = PowerGridModel(m.input, system_frequency=m.frequency)
     out = grid.calculate_power_flow(
         symmetric=False, error_tolerance=1e-12, max_iterations=100,
         calculation_method=CalculationMethod.newton_raphson,
     )  # fmt: skip
-    del CalculationType
     res = LoadFlowResults(solver=f"power-grid-model {pgm.__version__} (asymmetric NR)")
     node_out = out["node"]
     row_of = {int(i): k for k, i in enumerate(node_out["id"])}
@@ -241,6 +256,8 @@ def solve(view: NetworkView, model: PgmModel | None = None) -> LoadFlowResults:
             continue
         o = out[comp]
         for k, cid in enumerate(o["id"]):
+            terminal, phases = mapping[int(cid)]
             for j, p in enumerate(PHASES):
-                res.powers[(mapping[int(cid)], p)] = complex(o["p"][k][j], o["q"][k][j])
+                if p in phases:  # no results for phases the element is not connected to
+                    res.powers[(terminal, p)] = complex(o["p"][k][j], o["q"][k][j])
     return res
