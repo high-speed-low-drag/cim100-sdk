@@ -16,8 +16,9 @@ class NetworkIndex:
     """mRID lookups for TopologicalNodes and Terminals.
 
     ``v_base[node]`` is the per-unit base for comparing phase-to-ground voltages at a node:
-    ``BaseVoltage.nominalVoltage / sqrt(3)`` by default. For nodes whose nominal voltage is already
-    phase-to-ground (e.g. a SWER line), pass an override to `index_network`.
+    ``BaseVoltage.nominalVoltage / sqrt(3)`` by default (nominalVoltage is line-to-line, also on
+    single-phase buses such as SWER). `index_network` takes overrides for data that does not
+    follow that convention.
     """
 
     nodes: dict[str, TopologicalNode] = field(default_factory=dict)

@@ -1,6 +1,7 @@
 # Load flow benchmark feeders: plan
 
-Written 2026-12-04. Goal: a set of benchmark distribution feeders defined **strictly in CIM**, with
+Written 2026-12-04 at the start of the work and kept as the design record; `benchmarks/README.md`
+is the current documentation where they differ. Goal: a set of benchmark distribution feeders defined **strictly in CIM**, with
 reference load flow results **also stored in CIM**. Any load flow engine can then be tested for
 interoperability: read the CIM network, solve, write the results as CIM, and compare them with the reference.
 
@@ -16,9 +17,9 @@ interoperability: read the CIM network, solve, write the results as CIM, and com
 - If a solver cannot represent a feeder (e.g. SWER), it is reported as `unsupported` with a reason, not as
   a failure. A solver that runs but gives results outside tolerance is reported as `fail`.
 
-## Decisions (Michael, 2026-12-04)
+## Decisions (2026-12-04)
 1. **Layout:** translators live in the core package as `cim100.translators`, with each solver as an
-   optional extra (`cim100-sdk[opendss]`, `[pandapower]`, `[pgm]`, `[benchmarks]`). The core stays
+   optional extra (`cim100-sdk[opendss]`, `[pandapower]`, `[pgm]`, and `[loadflow]` for all three). The core stays
    import-clean without them. Feeder builders, committed CIM files and the runner live in the
    `benchmarks/` workspace (same pattern as `examples/mvlv-networks`).
 2. **Results in CIM:** stay as close to CGMES as possible. Where CGMES cannot express something
@@ -27,7 +28,7 @@ interoperability: read the CIM network, solve, write the results as CIM, and com
    `benchmarks/README.md` ("Deviations from CGMES").
 3. **Feeders:** a mix. B2 is the IEEE 13-node test feeder converted to CIM. B1, B3 and B4 are artificial;
    B3 and B4 draw on the characteristics of the Australian MV-LV networks.
-4. **Branch:** `claude/loadflow-benchmarks`, with incremental commits. One PR into `main` when everything
+4. **Branch:** a feature branch with incremental commits. One PR into `main` when everything
    below is done.
 
 ## Results schema (CIM)
@@ -38,12 +39,13 @@ interoperability: read the CIM network, solve, write the results as CIM, and com
 | Terminal current, per phase | Derived exactly: I = conj((p + jq) / V), using the SvVoltage of the terminal's TopologicalNode and phase | no new class |
 | Tap positions, switch states | `SvTapStep`, `SvSwitch`/`SvStatus` | yes |
 
-- Balanced feeders also get a positive-sequence `SvVoltage` with no phase (pure CGMES SV), so CGMES-only
+- Every three-phase node also gets a positive-sequence `SvVoltage` with no phase (pure CGMES SV), and
+  every three-phase terminal a phase-less total `SvPowerFlow`, so CGMES-only
   tools can read them.
 - Because currents are derived from per-phase S and V, no class outside CGMES is needed for them. The comparator
   works from these derived currents. If needed later, explicit currents can be added as
   `Analog`/`AnalogValue` measurements (`measurementType="LineCurrent"`, `phases`).
-- Floats are written with full `repr` precision (to be checked in M1).
+- Floats are written with full `repr` precision (byte-identical reruns on one platform).
 
 ## Network modelling (CIM)
 - **Topology:** `ConnectivityNode` plus `TopologicalNode` (TP), with `Terminal.phases` on every
@@ -89,9 +91,9 @@ src/cim100/translators/
                     loads, sources, switches); validates what is supported and raises Unsupported(reason)
   results.py        per-phase results <-> CIM SV objects (write/read), current derivation
   compare.py        compare two CIM result sets -> Report
-  opendss/          to_dss (pure text, no dependency), run (opendssdirect), results_to_cim
-  pandapower/       to_pandapower, run, results_to_cim   (+ capability check)
-  pgm/              to_pgm, run, results_to_cim          (+ capability check)
+  opendss.py        to_dss (pure text, no dependency), solve (opendssdirect)
+  pandapower.py     to_pandapower, solve                 (raises Unsupported)
+  pgm.py            to_pgm, solve                        (raises Unsupported)
 benchmarks/         uv workspace project "cim100-benchmarks"
   src/cim100_benchmarks/feeders/b1_*.py ... builders (CIM in code)
   feeders/<id>/network.xml        committed CIMXML (EQ+TP content)
@@ -111,7 +113,7 @@ benchmarks/         uv workspace project "cim100-benchmarks"
 ## Milestones
 | # | Title | Done when |
 |---|---|---|
-| L0 | Plan, progress log, scaffold (`cim100.translators` package, extras, `benchmarks/` project), solvers install | tests and ruff pass; `uv sync --extra benchmarks` works |
+| L0 | Plan, progress log, scaffold (`cim100.translators` package, extras, `benchmarks/` project), solvers install | tests and ruff pass; `uv sync --extra loadflow` works |
 | L1 | Results schema (`results.py`) + comparator (`compare.py`) + `topology.NetworkIndex` (NetworkView moved to L2, where the first translator uses it) | unit tests: SV round trip through CIMXML, derived currents, comparator verdicts |
 | L2 | NetworkView + B1 feeder + CIM→OpenDSS + OpenDSS→CIM; reference committed | B1 solves; power balance checked; reference.xml round-trips; OpenDSS result re-compared with itself passes |
 | L3 | B2 IEEE 13 in CIM + OpenDSS translator extended (phase matrices, D loads, tanks/regulators, caps, switches) | OpenDSS(CIM-derived) agrees with the published IEEE 13 results within the published tolerance; reference committed |
@@ -123,13 +125,6 @@ benchmarks/         uv workspace project "cim100-benchmarks"
 
 **Each milestone:** implement, run the tests and ruff, get an independent review (fresh agent), apply the
 fixes, update `docs/LOADFLOW_PROGRESS.md`, then commit and push.
-
-## Model use (cost vs safety; Michael prefers safety)
-- **Opus** (main session): design, the CIM↔solver mappings and their physics (transformers, delta loads,
-  phase matrices, SWER), and the independent review of each milestone.
-- **Sonnet subagents:** clearly specified code (scaffolding, CLI, report generation, tests to spec).
-- **Haiku:** mechanical tasks only (e.g. reformatting data tables), always checked afterwards.
-- When unsure, use the stronger model.
 
 ## Risks
 - **pandapower `runpp_3ph`:** three-phase elements only, and lines from sequence data (it assumes

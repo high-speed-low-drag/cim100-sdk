@@ -41,7 +41,7 @@ Solvers: `opendss` = OpenDSS (DSS C-API 0.14.5); `pandapower` = pandapower 3.5.6
 
 Tolerances: voltage magnitude 0.0001 pu; voltage angle 0.05 deg where |V| > 0.01 pu; current magnitude max(0.5%, 0.01 A); current angle 0.1 deg where |I| > 1% of the largest current. Voltages are phase-to-ground per phase; currents are per conductor at every terminal, derived as I = conj(S / V) from the per-conductor SvPowerFlow.
 
-## Not supported
+## Not passing
 
 - b2 / pandapower (unsupported): pandapower: bus '684' is not three-phase (AC)
 - b2 / pgm (unsupported): PGM: bus '684' is not three-phase (AC)

@@ -2,8 +2,8 @@
 
 Every object gets a deterministic UUID5 mRID derived from the feeder id and a local name, so the
 committed CIM files are stable from run to run, and the ids are UUIDs as CGMES expects. Each bus
-is one ConnectivityNode with its own TopologicalNode (the benchmark feeders have no closed
-switches between buses; a closed switch would put both of its nodes in one TopologicalNode).
+is one ConnectivityNode with its own TopologicalNode, except buses joined by a closed switch
+(B2's 671-692), which share one TopologicalNode (`bus(..., node_of=...)`).
 """
 
 from __future__ import annotations

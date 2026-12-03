@@ -27,6 +27,7 @@ uv sync                          # installs cim100-sdk[loadflow]: OpenDSS, panda
 uv run pytest -q                 # committed files are current and reproducible; physics checks
 uv run cim100-bench build        # feeders/<id>/network.xml from the Python builders
 uv run cim100-bench reference    # feeders/<id>/reference.xml from OpenDSS
+uv run cim100-bench check        # re-solve with OpenDSS and compare with the committed reference
 uv run cim100-bench run [b1 ...] [--solver pgm]   # solve, write results/<solver>/<id>.xml, compare
 uv run cim100-bench report       # all solvers x all feeders -> docs/BENCHMARK_REPORT.md
 ```

@@ -363,7 +363,18 @@ def _load_model(ec: EnergyConsumer) -> str:
 def _pq(obj: Any) -> complex:
     if obj.p is not None or obj.q is not None:
         return complex(_f(obj.p), _f(obj.q))
+    if obj.pfixed is None and obj.qfixed is None:
+        raise Unsupported(f"{type(obj).__name__} {obj.mrid!r}: no p/q or pfixed/qfixed")
     return complex(_f(obj.pfixed), _f(obj.qfixed))
+
+
+def _sections(obj: Any, label: str) -> float:
+    """In-service sections (SSH ``sections``, else EQ ``normalSections``); neither is an error."""
+    if obj.sections is not None:
+        return float(obj.sections)
+    if obj.normal_sections is not None:
+        return float(obj.normal_sections)
+    raise Unsupported(f"{label}: no sections or normalSections")
 
 
 def _load_parts(ec: EnergyConsumer, phases: tuple[str, ...], conn: str) -> list[LoadPart]:
@@ -597,7 +608,7 @@ def build_view(
                     if p.phase.value in seen:
                         raise Unsupported(f"{label}: two shunt phases for {p.phase.value}")
                     seen.add(p.phase.value)
-                    n = p.sections if p.sections is not None else (p.normal_sections or 0)
+                    n = _sections(p, label)
                     y = complex(_f(p.g_per_section), _f(p.b_per_section)) * n
                     pp = _DELTA_PAIR[p.phase.value] if conn == "D" else (p.phase.value,)
                     if any(c not in ph for c in pp):
@@ -606,7 +617,7 @@ def build_view(
             else:
                 if len(ph) == 2:
                     raise Unsupported(f"{label}: two-phase shunt without phase data")
-                n = eq.sections if eq.sections is not None else (eq.normal_sections or 0)
+                n = _sections(eq, label)
                 parts.append((ph, complex(_f(eq.g_per_section), _f(eq.b_per_section)) * n))
             view.shunts.append(
                 Shunt(eq.mrid, eq.name or eq.mrid, bus_of(t, ph), t.mrid, ph, conn, parts, v_nom)

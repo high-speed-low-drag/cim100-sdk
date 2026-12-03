@@ -30,6 +30,14 @@ def _fmt(x: float) -> str:
     return "0" if x == 0 else f"{x:.1e}"
 
 
+def _detail(o: suite.Outcome) -> str:
+    if o.detail or o.comparison is None:
+        return o.detail
+    bad = [f"{q.name} {q.failed}/{q.compared}" for q in o.comparison.stats if q.failed]
+    missing = f"; {len(o.comparison.missing)} missing" if o.comparison.missing else ""
+    return "outside tolerance: " + ", ".join(bad) + missing
+
+
 def render(outcomes: list[suite.Outcome]) -> str:
     """Markdown report for `outcomes` (one per feeder and solver)."""
     tol = Tolerances()
@@ -87,11 +95,11 @@ def render(outcomes: list[suite.Outcome]) -> str:
         "Voltages are phase-to-ground per phase; currents are per conductor at every terminal, "
         "derived as I = conj(S / V) from the per-conductor SvPowerFlow.",
         "",
-        "## Not supported",
+        "## Not passing",
         "",
     ]
     skipped = [by[(f, s)] for f in fids for s in solvers if by[(f, s)].status != "pass"]
-    out += [f"- {o.feeder} / {o.solver} ({o.status}): {o.detail}" for o in skipped] or ["None."]
+    out += [f"- {o.feeder} / {o.solver} ({o.status}): {_detail(o)}" for o in skipped] or ["None."]
     out += [
         "",
         "## Notes",

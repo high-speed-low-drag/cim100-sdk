@@ -154,3 +154,20 @@ def test_duplicate_shunt_phases_are_unsupported():
                                                 sections=1.0, b_per_section=1e-3))  # fmt: skip
     with pytest.raises(Unsupported, match="two shunt phases"):
         build_view(objs, "t")
+
+
+def test_missing_sections_or_load_values_are_unsupported():
+    from cim100 import EnergyConsumer, LinearShuntCompensator
+    from tests.translators import test_pandapower
+
+    objs = test_pandapower.network()
+    (cap,) = (o for o in objs if isinstance(o, LinearShuntCompensator))
+    cap.sections = None
+    with pytest.raises(Unsupported, match="no sections"):
+        build_view(objs, "t")
+    objs = test_pandapower.network()
+    ld = next(o for o in objs if isinstance(o, EnergyConsumer) and o.mrid == "yload")
+    for ph in list(ld.energy_consumer_phase):
+        ph.p = ph.q = None
+    with pytest.raises(Unsupported, match="no p/q"):
+        build_view(objs, "t")

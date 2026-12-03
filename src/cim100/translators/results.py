@@ -188,7 +188,8 @@ def write_results(
 ) -> None:
     """Write `results` as an SV CIMXML document that refers into `network` by mRID.
 
-    The network objects are left unchanged (the temporary state variables are detached again).
+    The network objects are left unchanged (the temporary state variables are detached again; do
+    not use the same network objects from another thread meanwhile).
     `header` adds or overrides ``md:FullModel`` items; the default records the solver.
     """
     nodes, terms = _index(network)

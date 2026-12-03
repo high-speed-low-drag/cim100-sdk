@@ -1,18 +1,13 @@
-# Load flow benchmarks: progress and resume log
+# Load flow benchmarks: development log
 
-This file is the source of truth for resuming after an interruption (usage limit, crash, new session).
-Update it and commit it at the end of every milestone, and whenever work pauses partway through one.
-The plan is in `docs/LOADFLOW_PLAN.md`.
+The milestone history of the load flow benchmarks, with the findings of each independent review and
+the fixes applied. The plan is in `docs/LOADFLOW_PLAN.md`; `benchmarks/README.md` is the current
+user documentation.
 
-## Resume procedure
-1. `cd ~/code/cim100-sdk && git checkout claude/loadflow-benchmarks && git pull --ff-only; git status; git log --oneline -15`
-   (If the clone is missing: `gh repo clone high-speed-low-drag/cim100-sdk ~/code/cim100-sdk`, then check out the branch.)
+## Picking up the work
+1. Check out the branch, then `uv sync --all-extras && uv run pytest -q && uv run ruff check .`, and
+   in `benchmarks/`: `uv sync && uv run pytest -q && uv run cim100-bench report`.
 2. Read this file and `docs/LOADFLOW_PLAN.md`.
-3. Find the first milestone that is not `done`. If it is `in-progress`, read its notes below and the WIP
-   commits, and continue from there. Don't restart it.
-4. `uv sync --all-extras && uv run pytest -q && uv run ruff check .`
-5. A scheduled task re-sends the resume prompt every few hours. If a turn is already working, ignore the
-   extra prompt. When L8 is done (PR open), delete that scheduled task.
 
 ## Milestones
 | # | Title | Status | Commits |
@@ -25,23 +20,21 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
 | L5 | Power Grid Model translator | done | d36b43d, see git log "L5:" |
 | L6 | B3 MV/LV unbalanced | done | see git log "L6:" |
 | L7 | B4 SWER | done | see git log "L7:" |
-| L8 | Report, docs, final review, PR | todo | |
+| L8 | Report, docs, final review, PR | done | see git log "L8:" |
 
 ## Notes
 - 2026-12-04: Solver versions checked on macOS arm64 / Python 3.12: OpenDSSDirect.py 0.9.4 (DSS-Python
   0.15.7), pandapower 3.5.6, power-grid-model 1.13.247 (has `asym_line`).
-- 2026-12-04: Resume scheduled task `trig_01CJNW3HFoqDVQ3UZ8Vurs6G` ("Resume CIM load flow benchmarks",
-  every 3 h at :17 Melbourne time, fires into session_015bssASUdfhbDSRPhvdVUMD). Delete it after L8.
 - L0: extras `opendss`, `pandapower`, `pgm`, `loadflow` added to the root pyproject; the
   `benchmarks/` uv project depends on `cim100-sdk[loadflow]` (editable path source).
-- L1 review (opus, independent): blocker = generated ids (gen0...) of mrid-less objects matched across
+- L1 review (independent): blocker = generated ids (gen0...) of mrid-less objects matched across
   documents when reading SV with a network context; fixed (context keyed by real mrids only, merge
   only on the same class). Also: per-conductor SvPowerFlow definition documented (translators must
   convert delta branch powers S_ab to per-conductor V_k conj(I_k)); empty reference no longer passes;
   missing base voltage reported; voltage angle gated at |V| > 0.01 pu; incomplete/duplicate SV
   handled; external refs warn/raise. Open: warn when a <3-phase node uses the default nominal/sqrt(3)
   base; handle in L7 (SWER) with explicit v_base overrides.
-- L2 review (opus): verified units, cmatrix, kvar, Vsource, B1 Dyn11 angle. Fixed: (1) OpenDSS LeadLag
+- L2 review (independent): verified units, cmatrix, kvar, Vsource, B1 Dyn11 angle. Fixed: (1) OpenDSS LeadLag
   depends on which winding is HV, not on order; it is now chosen from rated voltages. A new numpy
   three-unit transformer test (Dyn11/Dyn1 x HV-first/LV-first) fails with the old rule.
   (2) build_view now raises for magnetising g/b, r0/x0 != r/x, Yn grounded=false, grounding
@@ -58,7 +51,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   |d angle| 0.07 deg (all downstream of 670, explained by the distributed-load lumping); input
   power 3576.7 kW vs 3577.2 kW published. Published package: IEEE PES feeder13.zip (data read from
   the .doc; not committed).
-- L3 review (opus): no data or mapping errors found. Applied: Kersting distributed-load split (2/3 at
+- L3 review (independent): no data or mapping errors found. Applied: Kersting distributed-load split (2/3 at
   670 at 500 ft, 1/3 at 671), which brings OpenDSS vs published to <= 0.0002 pu / 0.01 deg; the
   published test is tightened to 0.0005 pu / 0.03 deg / 0.05 % P / 0.1 % Q; added 692 and a test
   of the published powers of Z/I loads and Cap 611; parent bPerSection is per-phase b. Open: a unit
@@ -73,7 +66,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   phase a = AB (confirmed).
   Runner: `cim100-bench run` writes results/<solver>/<fid>.xml (CIM SV) and compares the CIM
   read back. B1: pandapower PASS (2.5e-8 pu); B2: pandapower unsupported (1- and 2-phase buses).
-- L4 review (opus): mapping confirmed from pandapower source (ext_grid, line shunts, z base, taps,
+- L4 review (independent): mapping confirmed from pandapower source (ext_grid, line shunts, z base, taps,
   mag0, shunts in all sequences, per-conductor branch powers). Applied: only Dyn/YNyn accepted
   (runpp_3ph raises NotImplementedError for YNd/Yyn, which surfaced as "error"); internal source
   bus at the source bus's nominal voltage (EnergySource.nominalVoltage != bus base gave 4.8 %
@@ -97,7 +90,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   (ISO1 on BC with +5 % tap, ISO2 on AB; secondary phase A as in the Australian source data),
   84 km of single-wire earth-return line (1x1 Carson impedance incl. earth return, charging), a
   15 kvar SWER reactor, a 22 kV phase-to-earth "1-colour" unit, single-phase 12.7/0.25 kV
-  distribution transformers, LV services and PQ/Z/I customer loads. 45 node-phases, 0.959 to
+  distribution transformers, LV services and PQ/Z/I customer loads. 46 node-phases, 0.959 to
   1.060 pu. OpenDSS PASS; pandapower and PGM unsupported (single-phase buses).
   Decision: no v_base override. SWER buses use BaseVoltage 22 kV and single-phase LV 433 V
   (line-to-line equivalents, the CIM convention), so per unit is V_pg / (V_nom / sqrt 3) everywhere
@@ -106,7 +99,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   single-phase winding (bus.n1.n2, BC and AB) with reactors on both sides, to 1e-7 pu (closes the
   L3 review item). B4 physics tests: equal and opposite HV currents on isolating transformers,
   SWER current continuity.
-- L5 review (opus): mapping confirmed (line/asym_line conventions, uk/pk, clock = to-side lag,
+- L5 review (independent): mapping confirmed (line/asym_line conventions, uk/pk, clock = to-side lag,
   taps either side, source sk, shunt signs, result sign conventions; cascade and YNyn/Yyn/DD/YY pass).
   Applied: system frequency passed to PGM (60 Hz line charging was silently scaled by 50/60);
   I/Z loads rescaled from the load's nominal to the node's u_rated; clock parity -> Unsupported
@@ -114,7 +107,7 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   the view; PGM load/shunt results only for connected phases; dead code removed. New tests: 60 Hz
   cases, I/Z load with BaseVoltage != bus, inconsistent clock, single-phase load result phases,
   duplicate shunt phases.
-- L6/L7 review (opus): numerically sound and reproducible; OpenDSS Reactor kv semantics and the
+- L6/L7 review (independent): numerically sound and reproducible; OpenDSS Reactor kv semantics and the
   SWER tap direction confirmed by experiment. Applied: B3 realism (lumped 3.2 MW "rest of feeder"
   MV loads so the tail sags to 0.958 pu; boost taps only on DS3/DS5 at -2.5 %; LV now
   0.944-1.103 pu instead of up to 1.16) and wording (LV neutral folded into Z0, not Kron-reduced);
@@ -123,6 +116,13 @@ The plan is in `docs/LOADFLOW_PLAN.md`.
   impedance; small single-phase units z = 3 %, X/R = 1.5; ISO2 +2.5 % tap (far customer 0.962 pu);
   earth electrodes noted as not modelled; single-phase transformer numpy test now covers taps
   (+5 %, -2.5 %) on both polarities.
-- L8 (in progress): report generator (`cim100-bench report`, docs/BENCHMARK_REPORT.md); phase-less
+- L8: report generator (`cim100-bench report`, docs/BENCHMARK_REPORT.md); phase-less
   CGMES summary SV records; benchmarks/README.md with "Deviations from CGMES".
 
+
+- Final review (independent): all requirements met; no silent wrong answers found on the four
+  feeders (extra check: PGM asym_line charging with B x 1000 matches OpenDSS to 1.6e-12 pu).
+  Applied: process notes removed from the docs; shunts without a section count and loads without
+  p/q now raise Unsupported instead of being treated as zero; stale plan statements corrected;
+  docstring fixes (closed switch in B2, base voltage convention, modules not subpackages); the
+  report's "Not supported" section renamed and fails get a detail; README lists `check`.
