@@ -37,3 +37,5 @@ select = ["E", "F", "W", "I", "B", "UP", "RUF"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# informative notes about non-native translations; tests check them with pytest.warns
+filterwarnings = ["ignore::cim100.translators.NonNativeTranslation"]

@@ -34,7 +34,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any
 
-from cim100.translators import Unsupported
+from cim100.translators import Unsupported, warn_non_native
 from cim100.translators.network import PHASES, NetworkView
 from cim100.translators.results import LoadFlowResults
 
@@ -89,6 +89,10 @@ def to_pgm(view: NetworkView) -> PgmModel:
                       "x1": src.z1.imag, "c1": 0.0, "tan1": 0.0, "r0": src.z0.real, "x0": src.z0.imag,
                       "c0": 0.0, "tan0": 0.0})  # fmt: skip
     m.branches[sid] = ("line", "", src.terminal)
+    warn_non_native(
+        "PGM", "source impedance given as Z1/Z0 in ohm", "explicit line from an internal node "
+        "to the source bus, ideal PGM source", exact=True, items=[src.name],
+    )  # fmt: skip
     for ln in view.lines:
         if ln.phases != PHASES:
             raise Unsupported(f"PGM: line {ln.name!r} is not three-phase")
@@ -155,6 +159,13 @@ def to_pgm(view: NetworkView) -> PgmModel:
         m.branches[row["id"]] = ("transformer", w1.terminal, w2.terminal)
 
     loads: list[dict[str, Any]] = []
+    rescaled = [ld.name for ld in view.loads
+                if ld.model != "PQ" and ld.v_nom != view.buses[ld.bus].v_nom]  # fmt: skip
+    if rescaled:
+        warn_non_native(
+            "PGM", "load nominal voltage different from the node's u_rated",
+            "constant current / impedance powers rescaled to u_rated", exact=True, items=rescaled,
+        )  # fmt: skip
     for ld in view.loads:
         if ld.connection != "Y":
             raise Unsupported(f"PGM: delta-connected load {ld.name!r}")

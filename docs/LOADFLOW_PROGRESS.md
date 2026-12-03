@@ -126,3 +126,15 @@ user documentation.
   p/q now raise Unsupported instead of being treated as zero; stale plan statements corrected;
   docstring fixes (closed switch in B2, base voltage convention, modules not subpackages); the
   report's "Not supported" section renamed and fails get a detail; README lists `check`.
+
+- L9: three-phase equivalents and non-native warnings. `cim100.translators.approx` rewrites a view
+  for pandapower / PGM. Phantom phases. Single-wire lines -> Z1 = Z0 = self impedance. Phase-to-earth
+  units -> YNyn0 bank. Phase-to-phase units -> Dyn11 (AB->a, BC->b) / Dyn5 (AC->c), with the island
+  behind relabelled. Banks of single-phase units -> one YNyn0 transformer at the mean tap.
+  Unsupported loads, shunts and phase-matrix line charging -> wye constant power injections,
+  iterated to a fixed point (exact). The only approximations left are the mean bank tap and
+  pandapower's transposed lines. `NonNativeTranslation` warnings for every workaround, including
+  the native translators' (source impedance as a line, rebuilt load powers, I/Z rescaling).
+  Results: B4 exact in both (1.4e-7 pu); B2 max |dV| 1.0 % (pandapower) / 1.1 % (PGM). With equal
+  regulator taps PGM matches OpenDSS on B2 to 2e-8 pu. The Dyn5 path was checked against the numpy
+  model. `cim100-bench approx`, docs/APPROXIMATION_REPORT.md.

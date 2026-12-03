@@ -4,12 +4,26 @@ from __future__ import annotations
 
 import argparse
 import sys
+import warnings
 
 from cim100_benchmarks import suite
 from cim100_benchmarks.feeders import FEEDERS
 
 
+def _show_warning(message, category, filename, lineno, file=None, line=None) -> None:
+    from cim100.translators import NonNativeTranslation
+
+    if issubclass(category, NonNativeTranslation):
+        print(f"WARNING (non-native translation) {message}", file=file or sys.stderr)
+    else:
+        _default_showwarning(message, category, filename, lineno, file, line)
+
+
+_default_showwarning = warnings.showwarning
+
+
 def main(argv: list[str] | None = None) -> int:
+    warnings.showwarning = _show_warning
     parser = argparse.ArgumentParser(prog="cim100-bench", description=__doc__)
     sub = parser.add_subparsers(dest="cmd")
     for name, help_ in (
@@ -24,7 +38,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--solver", action="append", choices=suite.SOLVERS,
                    help="solver(s) to run (default: all)")  # fmt: skip
     sub.add_parser("report", help="run every solver on every feeder, write the report")
+    sub.add_parser(
+        "approx",
+        help="run pandapower and PGM through three-phase equivalents on every feeder, write "
+        "docs/APPROXIMATION_REPORT.md (always exits 0 unless a run errors)",
+    )
     args = parser.parse_args(argv)
+    if args.cmd == "approx":
+        from cim100_benchmarks import approx_report
+
+        outcomes = approx_report.run_all()
+        print(f"wrote {approx_report.write_report(outcomes)}")
+        for o in outcomes:
+            print(f"{o.feeder} / {o.solver}: {o.status}")
+        return 0 if all(o.status != "error" for o in outcomes) else 1
     if args.cmd == "report":
         from cim100_benchmarks.report import write_report
 

@@ -8,12 +8,13 @@ only on the CIM file.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import warnings
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from cim100.serialization import read_cimxml, write_cimxml
 from cim100.serialization._common import CimDocument
-from cim100.translators import opendss
+from cim100.translators import NonNativeTranslation, opendss
 from cim100.translators.compare import Comparison, Tolerances, compare
 from cim100.translators.network import build_view
 from cim100.translators.results import LoadFlowResults, read_results, write_results
@@ -112,6 +113,25 @@ class Outcome:
     status: str  # "pass", "fail", "unsupported" or "error"
     detail: str = ""
     comparison: Comparison | None = None
+    notes: list[str] = field(default_factory=list)  # NonNativeTranslation messages
+    candidate: LoadFlowResults | None = None
+    reference: LoadFlowResults | None = None
+
+
+def _solve_noting(fn, view) -> tuple[LoadFlowResults, list[str]]:
+    """Run `fn(view)`, collect its NonNativeTranslation warnings and re-emit them."""
+    with warnings.catch_warnings(record=True) as rec:
+        warnings.simplefilter("always", NonNativeTranslation)
+        try:
+            res = fn(view)
+        finally:
+            notes = [str(w.message) for w in rec if issubclass(w.category, NonNativeTranslation)]
+            others = [w for w in rec if not issubclass(w.category, NonNativeTranslation)]
+    for n in notes:
+        warnings.warn(n, NonNativeTranslation, stacklevel=2)
+    for w in others:
+        warnings.warn_explicit(w.message, w.category, w.filename, w.lineno)
+    return res, notes
 
 
 def run_solver(fid: str, solver: str, root: Path = ROOT, results: Path = RESULTS) -> Outcome:
@@ -121,8 +141,9 @@ def run_solver(fid: str, solver: str, root: Path = ROOT, results: Path = RESULTS
 
     net = read_network(fid, root)
     path = results / solver / f"{fid}.xml"
+    notes: list[str] = []
     try:
-        res = _solvers()[solver](build_view(net, fid))
+        res, notes = _solve_noting(_solvers()[solver], build_view(net, fid))
     except Unsupported as e:
         path.unlink(missing_ok=True)  # no stale results from an earlier run
         return Outcome(fid, solver, "unsupported", str(e))
@@ -136,4 +157,35 @@ def run_solver(fid: str, solver: str, root: Path = ROOT, results: Path = RESULTS
     )  # fmt: skip
     # Compare what was written, i.e. the CIM results, not the in-memory ones.
     c = check(fid, read_results(path, net), net, root)
-    return Outcome(fid, solver, "pass" if c.passed else "fail", "", c)
+    return Outcome(fid, solver, "pass" if c.passed else "fail", "", c, notes)
+
+
+APPROX_SOLVERS = ("pandapower", "pgm")
+
+
+def run_approx(fid: str, solver: str, root: Path = ROOT, results: Path = RESULTS) -> Outcome:
+    """Like `run_solver`, but through the three-phase equivalent of `cim100.translators.approx`,
+    so feeders with single-/two-phase parts run too. Results go to
+    ``results/<solver>-approx/<fid>.xml``; the outcome's solver is ``<solver>-approx``."""
+    from cim100.translators import Unsupported, approx
+
+    net = read_network(fid, root)
+    name = f"{solver}-approx"
+    path = results / name / f"{fid}.xml"
+    try:
+        res, notes = _solve_noting(lambda v: approx.solve(v, solver), build_view(net, fid))
+    except Unsupported as e:
+        path.unlink(missing_ok=True)
+        return Outcome(fid, name, "unsupported", str(e))
+    except Exception as e:
+        path.unlink(missing_ok=True)
+        return Outcome(fid, name, "error", f"{type(e).__name__}: {e}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_results(
+        res, net, path,
+        header={"created": CREATED, "DependentOn": f"urn:uuid:{_model_id(fid, 'network')}"},
+    )  # fmt: skip
+    cand = read_results(path, net)
+    ref = read_reference(fid, net, root)
+    c = compare(ref, cand, index_network(net))
+    return Outcome(fid, name, "pass" if c.passed else "fail", "", c, notes, cand, ref)

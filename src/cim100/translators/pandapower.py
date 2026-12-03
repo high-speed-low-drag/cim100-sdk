@@ -34,7 +34,7 @@ import warnings
 from dataclasses import dataclass, field
 from typing import Any
 
-from cim100.translators import Unsupported
+from cim100.translators import Unsupported, warn_non_native
 from cim100.translators.network import PHASES, Load, NetworkView, Transformer
 from cim100.translators.results import LoadFlowResults
 
@@ -100,6 +100,10 @@ def to_pandapower(view: NetworkView) -> PpModel:
         r0_ohm_per_km=src.z0.real, x0_ohm_per_km=src.z0.imag, c0_nf_per_km=0.0, name="source Z",
     )  # fmt: skip
     m.source_terminal = src.terminal
+    warn_non_native(
+        "pandapower", "source impedance in the positive sequence (ext_grid is ideal there)",
+        "explicit Z1/Z0 line from an internal slack bus", exact=True, items=[src.name],
+    )  # fmt: skip
 
     w = 2 * math.pi * view.frequency
     for ln in view.lines:
@@ -190,6 +194,12 @@ def to_pandapower(view: NetworkView) -> PpModel:
             name=sh.name,
         )  # fmt: skip
         m.shunts[idx] = sh.terminal
+    if view.loads:
+        warn_non_native(
+            "pandapower", "per-conductor load terminal powers",
+            "rebuilt from the load definition at the solved voltages", exact=True,
+            items=[ld.name for ld in view.loads if not ld.id.startswith("~")],
+        )  # fmt: skip
     return m
 
 

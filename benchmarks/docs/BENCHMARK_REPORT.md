@@ -51,7 +51,9 @@ Tolerances: voltage magnitude 0.0001 pu; voltage angle 0.05 deg where |V| > 0.01
 ## Notes
 
 - pandapower and Power Grid Model have no single-phase or two-phase buses or branches, so
-  B2 (IEEE 13) and B4 (SWER) are out of scope for them.
+  B2 (IEEE 13) and B4 (SWER) are out of scope for them natively. Through three-phase
+  equivalents (`cim100-bench approx`, docs/APPROXIMATION_REPORT.md) B4 is exact in both
+  and B2 is within about 1 %.
 - pandapower takes lines as sequence data only (`runpp_3ph` assumes transposed lines);
   Power Grid Model takes full phase matrices (`asym_line`).
 - The `opendss` column re-solves `network.xml` and checks that the committed reference

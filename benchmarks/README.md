@@ -30,6 +30,7 @@ uv run cim100-bench reference    # feeders/<id>/reference.xml from OpenDSS
 uv run cim100-bench check        # re-solve with OpenDSS and compare with the committed reference
 uv run cim100-bench run [b1 ...] [--solver pgm]   # solve, write results/<solver>/<id>.xml, compare
 uv run cim100-bench report       # all solvers x all feeders -> docs/BENCHMARK_REPORT.md
+uv run cim100-bench approx       # pandapower/PGM via three-phase equivalents -> docs/APPROXIMATION_REPORT.md
 ```
 
 `run` and `report` exit with status 1 if any solver fails or errors. Unsupported cases are reported
@@ -41,7 +42,9 @@ with the reason and do not count as failures.
 feeders/<id>/network.xml       the feeder: EQ + TP + SSH content in one CIM100 CIMXML document
 feeders/<id>/reference.xml     OpenDSS results: SV document that refers into network.xml by mRID
 results/<solver>/<id>.xml      each solver's results, same format
+results/<solver>-approx/<id>.xml  pandapower / PGM results through three-phase equivalents
 docs/BENCHMARK_REPORT.md       generated report
+docs/APPROXIMATION_REPORT.md   generated report: % differences of the three-phase equivalents
 src/cim100_benchmarks/         feeder builders, suite, CLI, report
 ```
 
@@ -55,6 +58,7 @@ The translators are in the SDK itself (`cim100.translators`, extras `cim100-sdk[
 | `results` | `LoadFlowResults`, `write_results` / `read_results` (SV CIMXML), `terminal_currents` |
 | `topology` | `index_network`: nodes, terminals and per-unit bases |
 | `compare` | `compare(reference, candidate, index)` with `Tolerances` |
+| `approx` | `solve(view, "pandapower" \| "pgm")`: three-phase equivalents for single-/two-phase networks (SWER included), mapped back to the CIM phases |
 
 ## Testing another solver
 
@@ -85,6 +89,31 @@ Tolerances (`compare.Tolerances`):
 - **Current angle:** 0.1° (only where |I| > 1 % of the largest current).
 
 Every node and phase, and every terminal and phase, in the reference must be present.
+
+## Non-native translations and three-phase equivalents
+
+When a translator uses a workaround instead of a native solver element it emits a
+`cim100.translators.NonNativeTranslation` warning, e.g.
+
+```
+WARNING (non-native translation) PGM: per-phase taps in a bank not supported natively;
+APPROXIMATION: the mean tap for all phases (Reg C 1.06875, Reg B 1.05000, Reg A 1.06250) [...]
+```
+
+Each message says whether the workaround is an exact equivalent or an APPROXIMATION. Filter with
+`warnings.simplefilter("ignore", NonNativeTranslation)`, or turn the approximations into errors with
+`"error"`.
+
+`cim100.translators.approx` runs pandapower and Power Grid Model on networks they do not support
+natively by rewriting them into three-phase equivalents. A SWER line becomes a three-phase line
+with Z1 = Z0 = the wire's earth-return self impedance. Isolating transformers become Dyn banks,
+phase-to-earth units become YNyn0 banks, and the added phases are left unloaded. Elements the
+solver lacks become constant power loads iterated to the solved voltages, which is exact at
+convergence. `cim100-bench approx` writes `docs/APPROXIMATION_REPORT.md`:
+
+- **B4 (SWER):** exact in both solvers, about 1e-7 pu.
+- **B2 (IEEE 13):** about 1 % off. The regulators share a mean tap in both solvers, and in
+  pandapower the lines are also transposed.
 
 ## Results in CIM
 
