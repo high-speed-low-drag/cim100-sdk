@@ -57,7 +57,7 @@ The translators are in the SDK itself (`cim100.translators`, extras `cim100-sdk[
 
 ## Testing another solver
 
-1. Read `feeders/<id>/network.xml` (`cim100.read_cimxml`, or any CIM100 CIMXML reader).
+1. Read `feeders/<id>/network.xml` (`cim100.serialization.read_cimxml`, or any CIM100 CIMXML reader).
 2. Solve it, and express your results as `LoadFlowResults`, keyed by the CIM mRIDs. Voltages are
    per TopologicalNode and phase: complex phase-to-ground volts. Powers are per Terminal and
    phase: per-conductor S = V_k conj(I_k), flowing into the equipment.
@@ -65,7 +65,7 @@ The translators are in the SDK itself (`cim100.translators`, extras `cim100-sdk[
 4. Compare the CIM:
 
 ```python
-from cim100 import read_cimxml
+from cim100.serialization import read_cimxml
 from cim100.translators.compare import compare
 from cim100.translators.results import read_results
 from cim100.translators.topology import index_network
